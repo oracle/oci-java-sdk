@@ -119,6 +119,13 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
     public String getTargetDatabaseGroupId() {
         return targetDatabaseGroupId;
     }
+    /** An optional filter to return audit trails for the specified target type. */
+    private com.oracle.bmc.datasafe.model.AuditTrail.TargetType targetType;
+
+    /** An optional filter to return audit trails for the specified target type. */
+    public com.oracle.bmc.datasafe.model.AuditTrail.TargetType getTargetType() {
+        return targetType;
+    }
     /**
      * For list pagination. The maximum number of items to return per page in a paginated "List"
      * call. For details about how pagination works, see [List
@@ -389,6 +396,20 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
             return this;
         }
 
+        /** An optional filter to return audit trails for the specified target type. */
+        private com.oracle.bmc.datasafe.model.AuditTrail.TargetType targetType = null;
+
+        /**
+         * An optional filter to return audit trails for the specified target type.
+         *
+         * @param targetType the value to set
+         * @return this builder instance
+         */
+        public Builder targetType(com.oracle.bmc.datasafe.model.AuditTrail.TargetType targetType) {
+            this.targetType = targetType;
+            return this;
+        }
+
         /**
          * For list pagination. The maximum number of items to return per page in a paginated "List"
          * call. For details about how pagination works, see [List
@@ -549,6 +570,7 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
             displayName(o.getDisplayName());
             targetId(o.getTargetId());
             targetDatabaseGroupId(o.getTargetDatabaseGroupId());
+            targetType(o.getTargetType());
             limit(o.getLimit());
             page(o.getPage());
             lifecycleState(o.getLifecycleState());
@@ -597,6 +619,7 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
             request.displayName = displayName;
             request.targetId = targetId;
             request.targetDatabaseGroupId = targetDatabaseGroupId;
+            request.targetType = targetType;
             request.limit = limit;
             request.page = page;
             request.lifecycleState = lifecycleState;
@@ -606,7 +629,7 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
             request.opcRequestId = opcRequestId;
             return request;
             // new ListAuditTrailsRequest(compartmentId, compartmentIdInSubtree, accessLevel,
-            // auditTrailId, displayName, targetId, targetDatabaseGroupId, limit, page,
+            // auditTrailId, displayName, targetId, targetDatabaseGroupId, targetType, limit, page,
             // lifecycleState, status, sortOrder, sortBy, opcRequestId);
         }
     }
@@ -625,6 +648,7 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
                 .displayName(displayName)
                 .targetId(targetId)
                 .targetDatabaseGroupId(targetDatabaseGroupId)
+                .targetType(targetType)
                 .limit(limit)
                 .page(page)
                 .lifecycleState(lifecycleState)
@@ -655,6 +679,7 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
         sb.append(",displayName=").append(String.valueOf(this.displayName));
         sb.append(",targetId=").append(String.valueOf(this.targetId));
         sb.append(",targetDatabaseGroupId=").append(String.valueOf(this.targetDatabaseGroupId));
+        sb.append(",targetType=").append(String.valueOf(this.targetType));
         sb.append(",limit=").append(String.valueOf(this.limit));
         sb.append(",page=").append(String.valueOf(this.page));
         sb.append(",lifecycleState=").append(String.valueOf(this.lifecycleState));
@@ -685,6 +710,7 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.targetId, other.targetId)
                 && java.util.Objects.equals(this.targetDatabaseGroupId, other.targetDatabaseGroupId)
+                && java.util.Objects.equals(this.targetType, other.targetType)
                 && java.util.Objects.equals(this.limit, other.limit)
                 && java.util.Objects.equals(this.page, other.page)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
@@ -715,6 +741,7 @@ public class ListAuditTrailsRequest extends com.oracle.bmc.requests.BmcRequest<j
                         + (this.targetDatabaseGroupId == null
                                 ? 43
                                 : this.targetDatabaseGroupId.hashCode());
+        result = (result * PRIME) + (this.targetType == null ? 43 : this.targetType.hashCode());
         result = (result * PRIME) + (this.limit == null ? 43 : this.limit.hashCode());
         result = (result * PRIME) + (this.page == null ? 43 : this.page.hashCode());
         result =

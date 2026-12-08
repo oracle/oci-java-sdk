@@ -45,6 +45,7 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
         "offlineMonthsSource",
         "paidUsageSource",
         "targetType",
+        "isAuditTrailCollectionContinuedAfterMemberRemoval",
         "freeformTags",
         "definedTags",
         "systemTags"
@@ -70,6 +71,7 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
             String offlineMonthsSource,
             String paidUsageSource,
             AuditProfileTargetType targetType,
+            Boolean isAuditTrailCollectionContinuedAfterMemberRemoval,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
             java.util.Map<String, java.util.Map<String, Object>> systemTags) {
@@ -94,6 +96,8 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
         this.offlineMonthsSource = offlineMonthsSource;
         this.paidUsageSource = paidUsageSource;
         this.targetType = targetType;
+        this.isAuditTrailCollectionContinuedAfterMemberRemoval =
+                isAuditTrailCollectionContinuedAfterMemberRemoval;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
         this.systemTags = systemTags;
@@ -342,7 +346,8 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
         /**
          * Indicates whether audit retention settings like online and offline months set at the
          * target level override both the global settings and the target group level audit retention
-         * settings.
+         * settings or audit retention settings set at target database group level override the
+         * global settings.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("isOverrideGlobalRetentionSetting")
         private Boolean isOverrideGlobalRetentionSetting;
@@ -350,7 +355,8 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
         /**
          * Indicates whether audit retention settings like online and offline months set at the
          * target level override both the global settings and the target group level audit retention
-         * settings.
+         * settings or audit retention settings set at target database group level override the
+         * global settings.
          *
          * @param isOverrideGlobalRetentionSetting the value to set
          * @return this builder
@@ -460,6 +466,30 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
             return this;
         }
         /**
+         * Indicates whether audit collection should continue on a target database audit trail after
+         * the target database is removed from this target database group. This property applies
+         * only to target database group audit profiles.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty(
+                "isAuditTrailCollectionContinuedAfterMemberRemoval")
+        private Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+        /**
+         * Indicates whether audit collection should continue on a target database audit trail after
+         * the target database is removed from this target database group. This property applies
+         * only to target database group audit profiles.
+         *
+         * @param isAuditTrailCollectionContinuedAfterMemberRemoval the value to set
+         * @return this builder
+         */
+        public Builder isAuditTrailCollectionContinuedAfterMemberRemoval(
+                Boolean isAuditTrailCollectionContinuedAfterMemberRemoval) {
+            this.isAuditTrailCollectionContinuedAfterMemberRemoval =
+                    isAuditTrailCollectionContinuedAfterMemberRemoval;
+            this.__explicitlySet__.add("isAuditTrailCollectionContinuedAfterMemberRemoval");
+            return this;
+        }
+        /**
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
          * name, type, or namespace. For more information, see [Resource
          * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
@@ -556,6 +586,7 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
                             this.offlineMonthsSource,
                             this.paidUsageSource,
                             this.targetType,
+                            this.isAuditTrailCollectionContinuedAfterMemberRemoval,
                             this.freeformTags,
                             this.definedTags,
                             this.systemTags);
@@ -626,6 +657,11 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
             }
             if (model.wasPropertyExplicitlySet("targetType")) {
                 this.targetType(model.getTargetType());
+            }
+            if (model.wasPropertyExplicitlySet(
+                    "isAuditTrailCollectionContinuedAfterMemberRemoval")) {
+                this.isAuditTrailCollectionContinuedAfterMemberRemoval(
+                        model.getIsAuditTrailCollectionContinuedAfterMemberRemoval());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -859,14 +895,16 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
 
     /**
      * Indicates whether audit retention settings like online and offline months set at the target
-     * level override both the global settings and the target group level audit retention settings.
+     * level override both the global settings and the target group level audit retention settings
+     * or audit retention settings set at target database group level override the global settings.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("isOverrideGlobalRetentionSetting")
     private final Boolean isOverrideGlobalRetentionSetting;
 
     /**
      * Indicates whether audit retention settings like online and offline months set at the target
-     * level override both the global settings and the target group level audit retention settings.
+     * level override both the global settings and the target group level audit retention settings
+     * or audit retention settings set at target database group level override the global settings.
      *
      * @return the value
      */
@@ -959,6 +997,26 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
      */
     public AuditProfileTargetType getTargetType() {
         return targetType;
+    }
+
+    /**
+     * Indicates whether audit collection should continue on a target database audit trail after the
+     * target database is removed from this target database group. This property applies only to
+     * target database group audit profiles.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty(
+            "isAuditTrailCollectionContinuedAfterMemberRemoval")
+    private final Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+    /**
+     * Indicates whether audit collection should continue on a target database audit trail after the
+     * target database is removed from this target database group. This property applies only to
+     * target database group audit profiles.
+     *
+     * @return the value
+     */
+    public Boolean getIsAuditTrailCollectionContinuedAfterMemberRemoval() {
+        return isAuditTrailCollectionContinuedAfterMemberRemoval;
     }
 
     /**
@@ -1061,6 +1119,8 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
         sb.append(", offlineMonthsSource=").append(String.valueOf(this.offlineMonthsSource));
         sb.append(", paidUsageSource=").append(String.valueOf(this.paidUsageSource));
         sb.append(", targetType=").append(String.valueOf(this.targetType));
+        sb.append(", isAuditTrailCollectionContinuedAfterMemberRemoval=")
+                .append(String.valueOf(this.isAuditTrailCollectionContinuedAfterMemberRemoval));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(", systemTags=").append(String.valueOf(this.systemTags));
@@ -1101,6 +1161,9 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
                 && java.util.Objects.equals(this.offlineMonthsSource, other.offlineMonthsSource)
                 && java.util.Objects.equals(this.paidUsageSource, other.paidUsageSource)
                 && java.util.Objects.equals(this.targetType, other.targetType)
+                && java.util.Objects.equals(
+                        this.isAuditTrailCollectionContinuedAfterMemberRemoval,
+                        other.isAuditTrailCollectionContinuedAfterMemberRemoval)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && java.util.Objects.equals(this.systemTags, other.systemTags)
@@ -1165,6 +1228,12 @@ public final class AuditProfile extends com.oracle.bmc.http.client.internal.Expl
                 (result * PRIME)
                         + (this.paidUsageSource == null ? 43 : this.paidUsageSource.hashCode());
         result = (result * PRIME) + (this.targetType == null ? 43 : this.targetType.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.isAuditTrailCollectionContinuedAfterMemberRemoval == null
+                                ? 43
+                                : this.isAuditTrailCollectionContinuedAfterMemberRemoval
+                                        .hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + (this.systemTags == null ? 43 : this.systemTags.hashCode());

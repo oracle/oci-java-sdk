@@ -13799,6 +13799,124 @@ public class DataSafePaginators {
 
     /**
      * Creates a new iterable which will iterate over the responses received from the
+     * listTrailDeviations operation. This iterable will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListTrailDeviationsResponse> listTrailDeviationsResponseIterator(
+            final ListTrailDeviationsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListTrailDeviationsRequest.Builder,
+                ListTrailDeviationsRequest,
+                ListTrailDeviationsResponse>(
+                new java.util.function.Supplier<ListTrailDeviationsRequest.Builder>() {
+                    @Override
+                    public ListTrailDeviationsRequest.Builder get() {
+                        return ListTrailDeviationsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListTrailDeviationsResponse, String>() {
+                    @Override
+                    public String apply(ListTrailDeviationsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListTrailDeviationsRequest.Builder>,
+                        ListTrailDeviationsRequest>() {
+                    @Override
+                    public ListTrailDeviationsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListTrailDeviationsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListTrailDeviationsRequest, ListTrailDeviationsResponse>() {
+                    @Override
+                    public ListTrailDeviationsResponse apply(ListTrailDeviationsRequest request) {
+                        return client.listTrailDeviations(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.datasafe.model.TrailDeviationSummary} objects contained in responses from the
+     * listTrailDeviations operation. This iterable will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.datasafe.model.TrailDeviationSummary} objects contained in responses
+     *     received from the service.
+     */
+    public Iterable<com.oracle.bmc.datasafe.model.TrailDeviationSummary>
+            listTrailDeviationsRecordIterator(final ListTrailDeviationsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListTrailDeviationsRequest.Builder,
+                ListTrailDeviationsRequest,
+                ListTrailDeviationsResponse,
+                com.oracle.bmc.datasafe.model.TrailDeviationSummary>(
+                new java.util.function.Supplier<ListTrailDeviationsRequest.Builder>() {
+                    @Override
+                    public ListTrailDeviationsRequest.Builder get() {
+                        return ListTrailDeviationsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListTrailDeviationsResponse, String>() {
+                    @Override
+                    public String apply(ListTrailDeviationsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListTrailDeviationsRequest.Builder>,
+                        ListTrailDeviationsRequest>() {
+                    @Override
+                    public ListTrailDeviationsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListTrailDeviationsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListTrailDeviationsRequest, ListTrailDeviationsResponse>() {
+                    @Override
+                    public ListTrailDeviationsResponse apply(ListTrailDeviationsRequest request) {
+                        return client.listTrailDeviations(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListTrailDeviationsResponse,
+                        java.util.List<com.oracle.bmc.datasafe.model.TrailDeviationSummary>>() {
+                    @Override
+                    public java.util.List<com.oracle.bmc.datasafe.model.TrailDeviationSummary>
+                            apply(ListTrailDeviationsResponse response) {
+                        return response.getTrailDeviationCollection().getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
      * listUnifiedAuditPolicies operation. This iterable will fetch more data from the server as
      * needed.
      *

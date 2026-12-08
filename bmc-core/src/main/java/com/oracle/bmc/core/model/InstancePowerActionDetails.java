@@ -30,7 +30,10 @@ package com.oracle.bmc.core.model;
             name = "rebootMigrate"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(
             value = SoftResetActionDetails.class,
-            name = "softreset")
+            name = "softreset"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(
+            value = DiagnosticRebootActionDetails.class,
+            name = "diagnosticReboot")
 })
 @com.fasterxml.jackson.annotation.JsonFilter(
         com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel.EXPLICITLY_SET_FILTER_NAME)

@@ -23,6 +23,9 @@ public enum OperationType implements com.oracle.bmc.http.internal.BmcEnum {
     DeleteLongTermBackup("DELETE_LONG_TERM_BACKUP"),
     UpdateLongTermBackup("UPDATE_LONG_TERM_BACKUP"),
     CancelLongTermBackup("CANCEL_LONG_TERM_BACKUP"),
+    CreateProtectedDatabaseReplica("CREATE_PROTECTED_DATABASE_REPLICA"),
+    UpdateProtectedDatabaseReplica("UPDATE_PROTECTED_DATABASE_REPLICA"),
+    DeleteProtectedDatabaseReplica("DELETE_PROTECTED_DATABASE_REPLICA"),
 
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

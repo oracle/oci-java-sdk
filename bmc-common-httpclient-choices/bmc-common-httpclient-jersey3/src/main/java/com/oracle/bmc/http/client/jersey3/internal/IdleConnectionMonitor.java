@@ -16,6 +16,26 @@ import java.util.concurrent.TimeUnit;
 public class IdleConnectionMonitor extends Thread {
     public static int DEFAULT_IDLE_CONNECTION_MONITOR_THREAD_WAIT_TIME_IN_SECONDS = 5;
 
+    // Keep hook failure tests independent of whether Runtime is final.
+    interface ShutdownHooks {
+        void addShutdownHook(Thread hook);
+
+        boolean removeShutdownHook(Thread hook);
+    }
+
+    static final ShutdownHooks RUNTIME_SHUTDOWN_HOOKS =
+            new ShutdownHooks() {
+                @Override
+                public void addShutdownHook(Thread hook) {
+                    Runtime.getRuntime().addShutdownHook(hook);
+                }
+
+                @Override
+                public boolean removeShutdownHook(Thread hook) {
+                    return Runtime.getRuntime().removeShutdownHook(hook);
+                }
+            };
+
     private static final Logger LOG =
             org.slf4j.LoggerFactory.getLogger(IdleConnectionMonitor.class);
     /** The connection managers to be monitored for expired and idle connections. */
@@ -69,7 +89,7 @@ public class IdleConnectionMonitor extends Thread {
         IdleConnectionMonitor monitor = instance;
         if (monitor == null) {
             monitor = new IdleConnectionMonitor(waitTimeInSeconds);
-            startMonitor(monitor, Runtime.getRuntime());
+            startMonitor(monitor, RUNTIME_SHUTDOWN_HOOKS);
         }
         monitor.waitTimeInSeconds = Math.min(monitor.waitTimeInSeconds, waitTimeInSeconds);
         Runnable hook = beforeRegisterConnectionManagerPutHookForTest;
@@ -178,22 +198,23 @@ public class IdleConnectionMonitor extends Thread {
      * properly shut down when the JVM exits. The hook only stops the monitor that registered it.
      */
     protected static synchronized void registerShutdownHook() {
-        registerShutdownHook(Runtime.getRuntime());
+        registerShutdownHook(RUNTIME_SHUTDOWN_HOOKS);
     }
 
     // @VisibleForTesting
-    static synchronized void startMonitor(IdleConnectionMonitor monitor, Runtime runtime) {
+    static synchronized void startMonitor(
+            IdleConnectionMonitor monitor, ShutdownHooks shutdownHooks) {
         instance = monitor;
         try {
-            registerShutdownHook(runtime);
+            registerShutdownHook(shutdownHooks);
             monitor.start();
         } catch (RuntimeException | Error ex) {
-            clearIfCurrentMonitor(monitor, runtime);
+            clearIfCurrentMonitor(monitor, shutdownHooks);
             throw ex;
         }
     }
 
-    private static void registerShutdownHook(Runtime runtime) {
+    private static void registerShutdownHook(ShutdownHooks shutdownHooks) {
         IdleConnectionMonitor monitor = instance;
         if (monitor == null || monitor.shutdownHook != null) {
             return;
@@ -210,16 +231,16 @@ public class IdleConnectionMonitor extends Thread {
                             }
                         },
                         "idle-connection-monitor-shutdown-hook");
-        runtime.addShutdownHook(hook);
+        shutdownHooks.addShutdownHook(hook);
         monitor.shutdownHook = hook;
     }
 
-    private void removeShutdownHook(Runtime runtime) {
+    private void removeShutdownHook(ShutdownHooks shutdownHooks) {
         if (shutdownHook == null) {
             return;
         }
         try {
-            runtime.removeShutdownHook(shutdownHook);
+            shutdownHooks.removeShutdownHook(shutdownHook);
         } catch (IllegalStateException ex) {
             // Hooks cannot be removed once JVM shutdown has begun.
             LOG.debug("JVM shutdown is already in progress", ex);
@@ -248,34 +269,34 @@ public class IdleConnectionMonitor extends Thread {
      *     false}.
      */
     public static synchronized boolean shutdown() {
-        return shutdown(Runtime.getRuntime());
+        return shutdown(RUNTIME_SHUTDOWN_HOOKS);
     }
 
     // @VisibleForTesting
-    static synchronized boolean shutdown(Runtime runtime) {
+    static synchronized boolean shutdown(ShutdownHooks shutdownHooks) {
         IdleConnectionMonitor monitor = instance;
         if (monitor == null) {
             return false;
         }
-        clearIfCurrentMonitor(monitor, runtime);
+        clearIfCurrentMonitor(monitor, shutdownHooks);
         monitor.interrupt();
         return true;
     }
 
     // Call only while holding the IdleConnectionMonitor.class monitor.
     private static void clearIfCurrentMonitor(IdleConnectionMonitor expectedMonitor) {
-        clearIfCurrentMonitor(expectedMonitor, Runtime.getRuntime());
+        clearIfCurrentMonitor(expectedMonitor, RUNTIME_SHUTDOWN_HOOKS);
     }
 
     private static void clearIfCurrentMonitor(
-            IdleConnectionMonitor expectedMonitor, Runtime runtime) {
+            IdleConnectionMonitor expectedMonitor, ShutdownHooks shutdownHooks) {
         // Only the active singleton may clear shared monitor state.
         if (instance != expectedMonitor) {
             return;
         }
         LOG.info("Shutting down IdleConnectionMonitor");
         expectedMonitor.markShuttingDown();
-        expectedMonitor.removeShutdownHook(runtime);
+        expectedMonitor.removeShutdownHook(shutdownHooks);
         connectionManagers.clear();
         cleanStaleReferences();
         instance = null;

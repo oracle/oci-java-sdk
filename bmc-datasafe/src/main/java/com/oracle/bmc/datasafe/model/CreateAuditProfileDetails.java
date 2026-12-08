@@ -33,6 +33,8 @@ public final class CreateAuditProfileDetails
         "onlineMonths",
         "offlineMonths",
         "isOverrideGlobalPaidUsage",
+        "isOverrideGlobalRetentionSetting",
+        "isAuditTrailCollectionContinuedAfterMemberRemoval",
         "freeformTags",
         "definedTags"
     })
@@ -46,6 +48,8 @@ public final class CreateAuditProfileDetails
             Integer onlineMonths,
             Integer offlineMonths,
             Boolean isOverrideGlobalPaidUsage,
+            Boolean isOverrideGlobalRetentionSetting,
+            Boolean isAuditTrailCollectionContinuedAfterMemberRemoval,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
@@ -58,6 +62,9 @@ public final class CreateAuditProfileDetails
         this.onlineMonths = onlineMonths;
         this.offlineMonths = offlineMonths;
         this.isOverrideGlobalPaidUsage = isOverrideGlobalPaidUsage;
+        this.isOverrideGlobalRetentionSetting = isOverrideGlobalRetentionSetting;
+        this.isAuditTrailCollectionContinuedAfterMemberRemoval =
+                isAuditTrailCollectionContinuedAfterMemberRemoval;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -238,6 +245,53 @@ public final class CreateAuditProfileDetails
             return this;
         }
         /**
+         * Indicates whether audit retention settings specified at the target database or target
+         * database group level override the global retention settings. Target database group level
+         * retention settings will only override the target database level retention settings if
+         * isOverrideGlobalRetentionSetting is not set at target database level.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("isOverrideGlobalRetentionSetting")
+        private Boolean isOverrideGlobalRetentionSetting;
+
+        /**
+         * Indicates whether audit retention settings specified at the target database or target
+         * database group level override the global retention settings. Target database group level
+         * retention settings will only override the target database level retention settings if
+         * isOverrideGlobalRetentionSetting is not set at target database level.
+         *
+         * @param isOverrideGlobalRetentionSetting the value to set
+         * @return this builder
+         */
+        public Builder isOverrideGlobalRetentionSetting(Boolean isOverrideGlobalRetentionSetting) {
+            this.isOverrideGlobalRetentionSetting = isOverrideGlobalRetentionSetting;
+            this.__explicitlySet__.add("isOverrideGlobalRetentionSetting");
+            return this;
+        }
+        /**
+         * Indicates whether audit collection should continue on a target database audit trail after
+         * the target database is removed from this target database group. This property applies
+         * only to target database group audit profiles.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty(
+                "isAuditTrailCollectionContinuedAfterMemberRemoval")
+        private Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+        /**
+         * Indicates whether audit collection should continue on a target database audit trail after
+         * the target database is removed from this target database group. This property applies
+         * only to target database group audit profiles.
+         *
+         * @param isAuditTrailCollectionContinuedAfterMemberRemoval the value to set
+         * @return this builder
+         */
+        public Builder isAuditTrailCollectionContinuedAfterMemberRemoval(
+                Boolean isAuditTrailCollectionContinuedAfterMemberRemoval) {
+            this.isAuditTrailCollectionContinuedAfterMemberRemoval =
+                    isAuditTrailCollectionContinuedAfterMemberRemoval;
+            this.__explicitlySet__.add("isAuditTrailCollectionContinuedAfterMemberRemoval");
+            return this;
+        }
+        /**
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
          * name, type, or namespace. For more information, see [Resource
          * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
@@ -302,6 +356,8 @@ public final class CreateAuditProfileDetails
                             this.onlineMonths,
                             this.offlineMonths,
                             this.isOverrideGlobalPaidUsage,
+                            this.isOverrideGlobalRetentionSetting,
+                            this.isAuditTrailCollectionContinuedAfterMemberRemoval,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -338,6 +394,14 @@ public final class CreateAuditProfileDetails
             }
             if (model.wasPropertyExplicitlySet("isOverrideGlobalPaidUsage")) {
                 this.isOverrideGlobalPaidUsage(model.getIsOverrideGlobalPaidUsage());
+            }
+            if (model.wasPropertyExplicitlySet("isOverrideGlobalRetentionSetting")) {
+                this.isOverrideGlobalRetentionSetting(model.getIsOverrideGlobalRetentionSetting());
+            }
+            if (model.wasPropertyExplicitlySet(
+                    "isAuditTrailCollectionContinuedAfterMemberRemoval")) {
+                this.isAuditTrailCollectionContinuedAfterMemberRemoval(
+                        model.getIsAuditTrailCollectionContinuedAfterMemberRemoval());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -512,6 +576,47 @@ public final class CreateAuditProfileDetails
     }
 
     /**
+     * Indicates whether audit retention settings specified at the target database or target
+     * database group level override the global retention settings. Target database group level
+     * retention settings will only override the target database level retention settings if
+     * isOverrideGlobalRetentionSetting is not set at target database level.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("isOverrideGlobalRetentionSetting")
+    private final Boolean isOverrideGlobalRetentionSetting;
+
+    /**
+     * Indicates whether audit retention settings specified at the target database or target
+     * database group level override the global retention settings. Target database group level
+     * retention settings will only override the target database level retention settings if
+     * isOverrideGlobalRetentionSetting is not set at target database level.
+     *
+     * @return the value
+     */
+    public Boolean getIsOverrideGlobalRetentionSetting() {
+        return isOverrideGlobalRetentionSetting;
+    }
+
+    /**
+     * Indicates whether audit collection should continue on a target database audit trail after the
+     * target database is removed from this target database group. This property applies only to
+     * target database group audit profiles.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty(
+            "isAuditTrailCollectionContinuedAfterMemberRemoval")
+    private final Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+    /**
+     * Indicates whether audit collection should continue on a target database audit trail after the
+     * target database is removed from this target database group. This property applies only to
+     * target database group audit profiles.
+     *
+     * @return the value
+     */
+    public Boolean getIsAuditTrailCollectionContinuedAfterMemberRemoval() {
+        return isAuditTrailCollectionContinuedAfterMemberRemoval;
+    }
+
+    /**
      * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
      * name, type, or namespace. For more information, see [Resource
      * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
@@ -580,6 +685,10 @@ public final class CreateAuditProfileDetails
         sb.append(", offlineMonths=").append(String.valueOf(this.offlineMonths));
         sb.append(", isOverrideGlobalPaidUsage=")
                 .append(String.valueOf(this.isOverrideGlobalPaidUsage));
+        sb.append(", isOverrideGlobalRetentionSetting=")
+                .append(String.valueOf(this.isOverrideGlobalRetentionSetting));
+        sb.append(", isAuditTrailCollectionContinuedAfterMemberRemoval=")
+                .append(String.valueOf(this.isAuditTrailCollectionContinuedAfterMemberRemoval));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -606,6 +715,12 @@ public final class CreateAuditProfileDetails
                 && java.util.Objects.equals(this.offlineMonths, other.offlineMonths)
                 && java.util.Objects.equals(
                         this.isOverrideGlobalPaidUsage, other.isOverrideGlobalPaidUsage)
+                && java.util.Objects.equals(
+                        this.isOverrideGlobalRetentionSetting,
+                        other.isOverrideGlobalRetentionSetting)
+                && java.util.Objects.equals(
+                        this.isAuditTrailCollectionContinuedAfterMemberRemoval,
+                        other.isAuditTrailCollectionContinuedAfterMemberRemoval)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -636,6 +751,17 @@ public final class CreateAuditProfileDetails
                         + (this.isOverrideGlobalPaidUsage == null
                                 ? 43
                                 : this.isOverrideGlobalPaidUsage.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.isOverrideGlobalRetentionSetting == null
+                                ? 43
+                                : this.isOverrideGlobalRetentionSetting.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.isAuditTrailCollectionContinuedAfterMemberRemoval == null
+                                ? 43
+                                : this.isAuditTrailCollectionContinuedAfterMemberRemoval
+                                        .hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

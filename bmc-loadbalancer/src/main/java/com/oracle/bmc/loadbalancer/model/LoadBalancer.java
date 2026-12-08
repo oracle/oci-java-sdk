@@ -44,6 +44,7 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
         "shapeDetails",
         "isPrivate",
         "isDeleteProtectionEnabled",
+        "icmpConfig",
         "isRequestIdEnabled",
         "requestIdHeader",
         "subnetIds",
@@ -74,6 +75,7 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
             ShapeDetails shapeDetails,
             Boolean isPrivate,
             Boolean isDeleteProtectionEnabled,
+            IcmpConfig icmpConfig,
             Boolean isRequestIdEnabled,
             String requestIdHeader,
             java.util.List<String> subnetIds,
@@ -103,6 +105,7 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
         this.shapeDetails = shapeDetails;
         this.isPrivate = isPrivate;
         this.isDeleteProtectionEnabled = isDeleteProtectionEnabled;
+        this.icmpConfig = icmpConfig;
         this.isRequestIdEnabled = isRequestIdEnabled;
         this.requestIdHeader = requestIdHeader;
         this.subnetIds = subnetIds;
@@ -355,6 +358,21 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
         public Builder isDeleteProtectionEnabled(Boolean isDeleteProtectionEnabled) {
             this.isDeleteProtectionEnabled = isDeleteProtectionEnabled;
             this.__explicitlySet__.add("isDeleteProtectionEnabled");
+            return this;
+        }
+        /** The ICMP ping response configuration for the load balancer. */
+        @com.fasterxml.jackson.annotation.JsonProperty("icmpConfig")
+        private IcmpConfig icmpConfig;
+
+        /**
+         * The ICMP ping response configuration for the load balancer.
+         *
+         * @param icmpConfig the value to set
+         * @return this builder
+         */
+        public Builder icmpConfig(IcmpConfig icmpConfig) {
+            this.icmpConfig = icmpConfig;
+            this.__explicitlySet__.add("icmpConfig");
             return this;
         }
         /**
@@ -724,6 +742,7 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
                             this.shapeDetails,
                             this.isPrivate,
                             this.isDeleteProtectionEnabled,
+                            this.icmpConfig,
                             this.isRequestIdEnabled,
                             this.requestIdHeader,
                             this.subnetIds,
@@ -781,6 +800,9 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
             }
             if (model.wasPropertyExplicitlySet("isDeleteProtectionEnabled")) {
                 this.isDeleteProtectionEnabled(model.getIsDeleteProtectionEnabled());
+            }
+            if (model.wasPropertyExplicitlySet("icmpConfig")) {
+                this.icmpConfig(model.getIcmpConfig());
             }
             if (model.wasPropertyExplicitlySet("isRequestIdEnabled")) {
                 this.isRequestIdEnabled(model.getIsRequestIdEnabled());
@@ -1102,6 +1124,19 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
      */
     public Boolean getIsDeleteProtectionEnabled() {
         return isDeleteProtectionEnabled;
+    }
+
+    /** The ICMP ping response configuration for the load balancer. */
+    @com.fasterxml.jackson.annotation.JsonProperty("icmpConfig")
+    private final IcmpConfig icmpConfig;
+
+    /**
+     * The ICMP ping response configuration for the load balancer.
+     *
+     * @return the value
+     */
+    public IcmpConfig getIcmpConfig() {
+        return icmpConfig;
     }
 
     /**
@@ -1495,6 +1530,7 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
         sb.append(", isPrivate=").append(String.valueOf(this.isPrivate));
         sb.append(", isDeleteProtectionEnabled=")
                 .append(String.valueOf(this.isDeleteProtectionEnabled));
+        sb.append(", icmpConfig=").append(String.valueOf(this.icmpConfig));
         sb.append(", isRequestIdEnabled=").append(String.valueOf(this.isRequestIdEnabled));
         sb.append(", requestIdHeader=").append(String.valueOf(this.requestIdHeader));
         sb.append(", subnetIds=").append(String.valueOf(this.subnetIds));
@@ -1539,6 +1575,7 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
                 && java.util.Objects.equals(this.isPrivate, other.isPrivate)
                 && java.util.Objects.equals(
                         this.isDeleteProtectionEnabled, other.isDeleteProtectionEnabled)
+                && java.util.Objects.equals(this.icmpConfig, other.icmpConfig)
                 && java.util.Objects.equals(this.isRequestIdEnabled, other.isRequestIdEnabled)
                 && java.util.Objects.equals(this.requestIdHeader, other.requestIdHeader)
                 && java.util.Objects.equals(this.subnetIds, other.subnetIds)
@@ -1587,6 +1624,7 @@ public final class LoadBalancer extends com.oracle.bmc.http.client.internal.Expl
                         + (this.isDeleteProtectionEnabled == null
                                 ? 43
                                 : this.isDeleteProtectionEnabled.hashCode());
+        result = (result * PRIME) + (this.icmpConfig == null ? 43 : this.icmpConfig.hashCode());
         result =
                 (result * PRIME)
                         + (this.isRequestIdEnabled == null

@@ -5,7 +5,20 @@
 package com.oracle.bmc.generativeaiinference.model;
 
 /**
- * Details of the conversation for the model to respond. <br>
+ * Details of the conversation for the model to respond.
+ *
+ * <p>To use a region-only routing profile, set {@code servingMode.servingType} to {@code ON_DEMAND}
+ * and {@code servingMode.modelId} to {@code <routing-profile-ocid>/<model-id>}. The profile's
+ * allowed regions constrain every execution attempt; their order is not a routing priority. The
+ * service selects an eligible region using the requested model and routing signals. It does not
+ * substitute another model or fall back to a region outside the profile. The entry region can
+ * execute the request only when it is allowed and eligible.
+ *
+ * <p>The caller must be authorized to use the profile in its own compartment and to invoke the
+ * requested model under the existing inference authorization rules. {@code compartmentId} remains
+ * the inference request compartment; it is not replaced by the profile's compartment. Routing
+ * inputs cannot widen the profile's allowed regions. The allowed regions constrain inference
+ * execution, not the location of request ingress or all service processing. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a

@@ -73,6 +73,8 @@ public enum OperationTypes implements com.oracle.bmc.http.internal.BmcEnum {
     CreateCertConfig("CREATE_CERT_CONFIG"),
     SetDefaultCertConfig("SET_DEFAULT_CERT_CONFIG"),
     DeleteCertConfig("DELETE_CERT_CONFIG"),
+    MoveInstancesOutOfCapacityReservation("MOVE_INSTANCES_OUT_OF_CAPACITY_RESERVATION"),
+    MoveInstancesIntoCapacityReservation("MOVE_INSTANCES_INTO_CAPACITY_RESERVATION"),
 
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

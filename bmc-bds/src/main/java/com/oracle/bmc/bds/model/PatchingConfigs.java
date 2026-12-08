@@ -31,6 +31,9 @@ package com.oracle.bmc.bds.model;
             value = DowntimeBasedPatchingConfigs.class,
             name = "DOWNTIME_BASED"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(
+            value = NodeBasedPatchingConfigs.class,
+            name = "NODE_BASED"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(
             value = DomainBasedPatchingConfigs.class,
             name = "DOMAIN_BASED")
 })
@@ -88,6 +91,7 @@ public class PatchingConfigs extends com.oracle.bmc.http.client.internal.Explici
         DowntimeBased("DOWNTIME_BASED"),
         BatchingBased("BATCHING_BASED"),
         DomainBased("DOMAIN_BASED"),
+        NodeBased("NODE_BASED"),
         ;
 
         private final String value;

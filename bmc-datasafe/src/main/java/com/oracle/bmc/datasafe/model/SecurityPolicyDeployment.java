@@ -32,6 +32,7 @@ public final class SecurityPolicyDeployment
         "targetType",
         "timeDeployed",
         "securityPolicyId",
+        "overridePolicyConditions",
         "timeCreated",
         "timeUpdated",
         "lifecycleState",
@@ -49,6 +50,8 @@ public final class SecurityPolicyDeployment
             TargetType targetType,
             java.util.Date timeDeployed,
             String securityPolicyId,
+            java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                    overridePolicyConditions,
             java.util.Date timeCreated,
             java.util.Date timeUpdated,
             SecurityPolicyDeploymentLifecycleState lifecycleState,
@@ -65,6 +68,7 @@ public final class SecurityPolicyDeployment
         this.targetType = targetType;
         this.timeDeployed = timeDeployed;
         this.securityPolicyId = securityPolicyId;
+        this.overridePolicyConditions = overridePolicyConditions;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
         this.lifecycleState = lifecycleState;
@@ -202,6 +206,26 @@ public final class SecurityPolicyDeployment
         public Builder securityPolicyId(String securityPolicyId) {
             this.securityPolicyId = securityPolicyId;
             this.__explicitlySet__.add("securityPolicyId");
+            return this;
+        }
+        /**
+         * Specifies the policy conditions that can be overridden on the target during deployment.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("overridePolicyConditions")
+        private java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                overridePolicyConditions;
+
+        /**
+         * Specifies the policy conditions that can be overridden on the target during deployment.
+         *
+         * @param overridePolicyConditions the value to set
+         * @return this builder
+         */
+        public Builder overridePolicyConditions(
+                java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                        overridePolicyConditions) {
+            this.overridePolicyConditions = overridePolicyConditions;
+            this.__explicitlySet__.add("overridePolicyConditions");
             return this;
         }
         /**
@@ -357,6 +381,7 @@ public final class SecurityPolicyDeployment
                             this.targetType,
                             this.timeDeployed,
                             this.securityPolicyId,
+                            this.overridePolicyConditions,
                             this.timeCreated,
                             this.timeUpdated,
                             this.lifecycleState,
@@ -395,6 +420,9 @@ public final class SecurityPolicyDeployment
             }
             if (model.wasPropertyExplicitlySet("securityPolicyId")) {
                 this.securityPolicyId(model.getSecurityPolicyId());
+            }
+            if (model.wasPropertyExplicitlySet("overridePolicyConditions")) {
+                this.overridePolicyConditions(model.getOverridePolicyConditions());
             }
             if (model.wasPropertyExplicitlySet("timeCreated")) {
                 this.timeCreated(model.getTimeCreated());
@@ -589,6 +617,21 @@ public final class SecurityPolicyDeployment
         return securityPolicyId;
     }
 
+    /** Specifies the policy conditions that can be overridden on the target during deployment. */
+    @com.fasterxml.jackson.annotation.JsonProperty("overridePolicyConditions")
+    private final java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+            overridePolicyConditions;
+
+    /**
+     * Specifies the policy conditions that can be overridden on the target during deployment.
+     *
+     * @return the value
+     */
+    public java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+            getOverridePolicyConditions() {
+        return overridePolicyConditions;
+    }
+
     /**
      * The time that the security policy deployment was created, in the format defined by RFC3339.
      */
@@ -733,6 +776,8 @@ public final class SecurityPolicyDeployment
         sb.append(", targetType=").append(String.valueOf(this.targetType));
         sb.append(", timeDeployed=").append(String.valueOf(this.timeDeployed));
         sb.append(", securityPolicyId=").append(String.valueOf(this.securityPolicyId));
+        sb.append(", overridePolicyConditions=")
+                .append(String.valueOf(this.overridePolicyConditions));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
@@ -762,6 +807,8 @@ public final class SecurityPolicyDeployment
                 && java.util.Objects.equals(this.targetType, other.targetType)
                 && java.util.Objects.equals(this.timeDeployed, other.timeDeployed)
                 && java.util.Objects.equals(this.securityPolicyId, other.securityPolicyId)
+                && java.util.Objects.equals(
+                        this.overridePolicyConditions, other.overridePolicyConditions)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
@@ -788,6 +835,11 @@ public final class SecurityPolicyDeployment
         result =
                 (result * PRIME)
                         + (this.securityPolicyId == null ? 43 : this.securityPolicyId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.overridePolicyConditions == null
+                                ? 43
+                                : this.overridePolicyConditions.hashCode());
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());
         result =

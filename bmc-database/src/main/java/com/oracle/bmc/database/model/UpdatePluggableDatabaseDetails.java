@@ -26,13 +26,15 @@ package com.oracle.bmc.database.model;
 public final class UpdatePluggableDatabaseDetails
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"freeformTags", "definedTags"})
+    @java.beans.ConstructorProperties({"freeformTags", "definedTags", "workloadIdentityConfig"})
     public UpdatePluggableDatabaseDetails(
             java.util.Map<String, String> freeformTags,
-            java.util.Map<String, java.util.Map<String, Object>> definedTags) {
+            java.util.Map<String, java.util.Map<String, Object>> definedTags,
+            WorkloadIdentityConfigDetails workloadIdentityConfig) {
         super();
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
+        this.workloadIdentityConfig = workloadIdentityConfig;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -85,12 +87,23 @@ public final class UpdatePluggableDatabaseDetails
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("workloadIdentityConfig")
+        private WorkloadIdentityConfigDetails workloadIdentityConfig;
+
+        public Builder workloadIdentityConfig(
+                WorkloadIdentityConfigDetails workloadIdentityConfig) {
+            this.workloadIdentityConfig = workloadIdentityConfig;
+            this.__explicitlySet__.add("workloadIdentityConfig");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
         public UpdatePluggableDatabaseDetails build() {
             UpdatePluggableDatabaseDetails model =
-                    new UpdatePluggableDatabaseDetails(this.freeformTags, this.definedTags);
+                    new UpdatePluggableDatabaseDetails(
+                            this.freeformTags, this.definedTags, this.workloadIdentityConfig);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -104,6 +117,9 @@ public final class UpdatePluggableDatabaseDetails
             }
             if (model.wasPropertyExplicitlySet("definedTags")) {
                 this.definedTags(model.getDefinedTags());
+            }
+            if (model.wasPropertyExplicitlySet("workloadIdentityConfig")) {
+                this.workloadIdentityConfig(model.getWorkloadIdentityConfig());
             }
             return this;
         }
@@ -160,6 +176,13 @@ public final class UpdatePluggableDatabaseDetails
         return definedTags;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("workloadIdentityConfig")
+    private final WorkloadIdentityConfigDetails workloadIdentityConfig;
+
+    public WorkloadIdentityConfigDetails getWorkloadIdentityConfig() {
+        return workloadIdentityConfig;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -177,6 +200,7 @@ public final class UpdatePluggableDatabaseDetails
         sb.append("super=").append(super.toString());
         sb.append("freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
+        sb.append(", workloadIdentityConfig=").append(String.valueOf(this.workloadIdentityConfig));
         sb.append(")");
         return sb.toString();
     }
@@ -193,6 +217,8 @@ public final class UpdatePluggableDatabaseDetails
         UpdatePluggableDatabaseDetails other = (UpdatePluggableDatabaseDetails) o;
         return java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
+                && java.util.Objects.equals(
+                        this.workloadIdentityConfig, other.workloadIdentityConfig)
                 && super.equals(other);
     }
 
@@ -202,6 +228,11 @@ public final class UpdatePluggableDatabaseDetails
         int result = 1;
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.workloadIdentityConfig == null
+                                ? 43
+                                : this.workloadIdentityConfig.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

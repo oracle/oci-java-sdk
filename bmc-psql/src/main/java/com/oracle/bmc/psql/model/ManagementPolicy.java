@@ -22,12 +22,21 @@ package com.oracle.bmc.psql.model;
 public final class ManagementPolicy
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"maintenanceWindowStart", "backupPolicy", "pitrPolicy"})
+    @java.beans.ConstructorProperties({
+        "maintenanceWindowStart",
+        "backupPolicy",
+        "autoscalingPolicy",
+        "pitrPolicy"
+    })
     public ManagementPolicy(
-            String maintenanceWindowStart, BackupPolicy backupPolicy, PitrPolicy pitrPolicy) {
+            String maintenanceWindowStart,
+            BackupPolicy backupPolicy,
+            AutoscalingPolicy autoscalingPolicy,
+            PitrPolicy pitrPolicy) {
         super();
         this.maintenanceWindowStart = maintenanceWindowStart;
         this.backupPolicy = backupPolicy;
+        this.autoscalingPolicy = autoscalingPolicy;
         this.pitrPolicy = pitrPolicy;
     }
 
@@ -58,6 +67,15 @@ public final class ManagementPolicy
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("autoscalingPolicy")
+        private AutoscalingPolicy autoscalingPolicy;
+
+        public Builder autoscalingPolicy(AutoscalingPolicy autoscalingPolicy) {
+            this.autoscalingPolicy = autoscalingPolicy;
+            this.__explicitlySet__.add("autoscalingPolicy");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonProperty("pitrPolicy")
         private PitrPolicy pitrPolicy;
 
@@ -73,7 +91,10 @@ public final class ManagementPolicy
         public ManagementPolicy build() {
             ManagementPolicy model =
                     new ManagementPolicy(
-                            this.maintenanceWindowStart, this.backupPolicy, this.pitrPolicy);
+                            this.maintenanceWindowStart,
+                            this.backupPolicy,
+                            this.autoscalingPolicy,
+                            this.pitrPolicy);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -87,6 +108,9 @@ public final class ManagementPolicy
             }
             if (model.wasPropertyExplicitlySet("backupPolicy")) {
                 this.backupPolicy(model.getBackupPolicy());
+            }
+            if (model.wasPropertyExplicitlySet("autoscalingPolicy")) {
+                this.autoscalingPolicy(model.getAutoscalingPolicy());
             }
             if (model.wasPropertyExplicitlySet("pitrPolicy")) {
                 this.pitrPolicy(model.getPitrPolicy());
@@ -124,6 +148,13 @@ public final class ManagementPolicy
         return backupPolicy;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("autoscalingPolicy")
+    private final AutoscalingPolicy autoscalingPolicy;
+
+    public AutoscalingPolicy getAutoscalingPolicy() {
+        return autoscalingPolicy;
+    }
+
     @com.fasterxml.jackson.annotation.JsonProperty("pitrPolicy")
     private final PitrPolicy pitrPolicy;
 
@@ -148,6 +179,7 @@ public final class ManagementPolicy
         sb.append("super=").append(super.toString());
         sb.append("maintenanceWindowStart=").append(String.valueOf(this.maintenanceWindowStart));
         sb.append(", backupPolicy=").append(String.valueOf(this.backupPolicy));
+        sb.append(", autoscalingPolicy=").append(String.valueOf(this.autoscalingPolicy));
         sb.append(", pitrPolicy=").append(String.valueOf(this.pitrPolicy));
         sb.append(")");
         return sb.toString();
@@ -165,6 +197,7 @@ public final class ManagementPolicy
         ManagementPolicy other = (ManagementPolicy) o;
         return java.util.Objects.equals(this.maintenanceWindowStart, other.maintenanceWindowStart)
                 && java.util.Objects.equals(this.backupPolicy, other.backupPolicy)
+                && java.util.Objects.equals(this.autoscalingPolicy, other.autoscalingPolicy)
                 && java.util.Objects.equals(this.pitrPolicy, other.pitrPolicy)
                 && super.equals(other);
     }
@@ -179,6 +212,9 @@ public final class ManagementPolicy
                                 ? 43
                                 : this.maintenanceWindowStart.hashCode());
         result = (result * PRIME) + (this.backupPolicy == null ? 43 : this.backupPolicy.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.autoscalingPolicy == null ? 43 : this.autoscalingPolicy.hashCode());
         result = (result * PRIME) + (this.pitrPolicy == null ? 43 : this.pitrPolicy.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;

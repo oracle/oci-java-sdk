@@ -63,7 +63,7 @@ public interface DatabaseRecoveryAsync extends AutoCloseable {
      * Cancels a long-term backup that is being created or scheduled to be created. You must specify
      * the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel
      * a long-term backup only if the current state of the backup resource is
-     * WAITING_FOR_BACKUP_FROM_DB, or SCHEDULED_FOR_ARCHIVAL, or ARCHIVAL_IN_PROGRESS.
+     * `WAITING_FOR_BACKUP_FROM_DB`, or `SCHEDULED_FOR_ARCHIVAL`, or `ARCHIVAL_IN_PROGRESS`.
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -193,6 +193,12 @@ public interface DatabaseRecoveryAsync extends AutoCloseable {
     /**
      * Creates a new Protected Database.
      *
+     * <p>When a Protected Database is created using a protection policy that has cross-region
+     * replication enabled, Recovery Service allocates the Protected Database in the source region
+     * and automatically creates a replica in the target region. Replication begins automatically.
+     *
+     * <p>If replica creation in the target region fails, the create operation fails.
+     *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
      * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
@@ -240,7 +246,7 @@ public interface DatabaseRecoveryAsync extends AutoCloseable {
 
     /**
      * Deletes a long-term backup. You can delete a long-term backup only if the current state of
-     * the backup is ACTIVE, FAILED, or CANCELED.
+     * the backup is `ACTIVE`, `FAILED`, or `CANCELED`.
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -543,7 +549,31 @@ public interface DatabaseRecoveryAsync extends AutoCloseable {
                             handler);
 
     /**
-     * Updates the specified long term backup.
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a
+     * specified compartment.
+     *
+     * <p>For example: `{ \"items\": [ { \"dimensions\": { \"protectionPolicyId\":
+     * \"ocid1.policy.silver..\" }, \"metricName\": \"count\", \"value\": 21, \"metadata\": {
+     * \"displayName\": \"Silver\", \"retentionDays\": 35, \"isPredefinedPolicy\": true } }, ... ]
+     * }`
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<SummarizeProtectedDatabaseAnalyticsResponse>
+            summarizeProtectedDatabaseAnalytics(
+                    SummarizeProtectedDatabaseAnalyticsRequest request,
+                    com.oracle.bmc.responses.AsyncHandler<
+                                    SummarizeProtectedDatabaseAnalyticsRequest,
+                                    SummarizeProtectedDatabaseAnalyticsResponse>
+                            handler);
+
+    /**
+     * Performs an update of a specified long-term backup.
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -559,7 +589,9 @@ public interface DatabaseRecoveryAsync extends AutoCloseable {
                     handler);
 
     /**
-     * Updates the Protected Database
+     * Updates the Protected Database. Updating an existing Protected Database from a policy without
+     * replication to a policy with replication is supported. In that case, a replica is
+     * automatically created in the target region and replication begins automatically.
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.

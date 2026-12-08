@@ -34,6 +34,7 @@ public final class ReportDefinition
         "timeCreated",
         "timeUpdated",
         "scimFilter",
+        "attestations",
         "columnInfo",
         "columnFilters",
         "columnSortings",
@@ -65,6 +66,7 @@ public final class ReportDefinition
             java.util.Date timeCreated,
             java.util.Date timeUpdated,
             String scimFilter,
+            java.util.List<ReportDefinitionAttestation> attestations,
             java.util.List<Column> columnInfo,
             java.util.List<ColumnFilter> columnFilters,
             java.util.List<ColumnSorting> columnSortings,
@@ -95,6 +97,7 @@ public final class ReportDefinition
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
         this.scimFilter = scimFilter;
+        this.attestations = attestations;
         this.columnInfo = columnInfo;
         this.columnFilters = columnFilters;
         this.columnSortings = columnSortings;
@@ -292,6 +295,21 @@ public final class ReportDefinition
         public Builder scimFilter(String scimFilter) {
             this.scimFilter = scimFilter;
             this.__explicitlySet__.add("scimFilter");
+            return this;
+        }
+        /** Ordered attestation statements to persist with the report definition. */
+        @com.fasterxml.jackson.annotation.JsonProperty("attestations")
+        private java.util.List<ReportDefinitionAttestation> attestations;
+
+        /**
+         * Ordered attestation statements to persist with the report definition.
+         *
+         * @param attestations the value to set
+         * @return this builder
+         */
+        public Builder attestations(java.util.List<ReportDefinitionAttestation> attestations) {
+            this.attestations = attestations;
+            this.__explicitlySet__.add("attestations");
             return this;
         }
         /**
@@ -683,6 +701,7 @@ public final class ReportDefinition
                             this.timeCreated,
                             this.timeUpdated,
                             this.scimFilter,
+                            this.attestations,
                             this.columnInfo,
                             this.columnFilters,
                             this.columnSortings,
@@ -741,6 +760,9 @@ public final class ReportDefinition
             }
             if (model.wasPropertyExplicitlySet("scimFilter")) {
                 this.scimFilter(model.getScimFilter());
+            }
+            if (model.wasPropertyExplicitlySet("attestations")) {
+                this.attestations(model.getAttestations());
             }
             if (model.wasPropertyExplicitlySet("columnInfo")) {
                 this.columnInfo(model.getColumnInfo());
@@ -1013,6 +1035,19 @@ public final class ReportDefinition
      */
     public String getScimFilter() {
         return scimFilter;
+    }
+
+    /** Ordered attestation statements to persist with the report definition. */
+    @com.fasterxml.jackson.annotation.JsonProperty("attestations")
+    private final java.util.List<ReportDefinitionAttestation> attestations;
+
+    /**
+     * Ordered attestation statements to persist with the report definition.
+     *
+     * @return the value
+     */
+    public java.util.List<ReportDefinitionAttestation> getAttestations() {
+        return attestations;
     }
 
     /**
@@ -1420,6 +1455,7 @@ public final class ReportDefinition
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
         sb.append(", scimFilter=").append(String.valueOf(this.scimFilter));
+        sb.append(", attestations=").append(String.valueOf(this.attestations));
         sb.append(", columnInfo=").append(String.valueOf(this.columnInfo));
         sb.append(", columnFilters=").append(String.valueOf(this.columnFilters));
         sb.append(", columnSortings=").append(String.valueOf(this.columnSortings));
@@ -1467,6 +1503,7 @@ public final class ReportDefinition
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
                 && java.util.Objects.equals(this.scimFilter, other.scimFilter)
+                && java.util.Objects.equals(this.attestations, other.attestations)
                 && java.util.Objects.equals(this.columnInfo, other.columnInfo)
                 && java.util.Objects.equals(this.columnFilters, other.columnFilters)
                 && java.util.Objects.equals(this.columnSortings, other.columnSortings)
@@ -1507,6 +1544,7 @@ public final class ReportDefinition
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());
         result = (result * PRIME) + (this.scimFilter == null ? 43 : this.scimFilter.hashCode());
+        result = (result * PRIME) + (this.attestations == null ? 43 : this.attestations.hashCode());
         result = (result * PRIME) + (this.columnInfo == null ? 43 : this.columnInfo.hashCode());
         result =
                 (result * PRIME)

@@ -95,12 +95,12 @@ public final class LongTermBackupSummary
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** The Long Term Backup OCID. */
+        /** The OCID of the long-term backup. */
         @com.fasterxml.jackson.annotation.JsonProperty("id")
         private String id;
 
         /**
-         * The Long Term Backup OCID.
+         * The OCID of the long-term backup.
          *
          * @param id the value to set
          * @return this builder
@@ -110,16 +110,12 @@ public final class LongTermBackupSummary
             this.__explicitlySet__.add("id");
             return this;
         }
-        /**
-         * The long term backup name. You can change the displayName. Avoid entering confidential
-         * information.
-         */
+        /** The user-provided name for the long-term backup. */
         @com.fasterxml.jackson.annotation.JsonProperty("displayName")
         private String displayName;
 
         /**
-         * The long term backup name. You can change the displayName. Avoid entering confidential
-         * information.
+         * The user-provided name for the long-term backup.
          *
          * @param displayName the value to set
          * @return this builder
@@ -129,12 +125,12 @@ public final class LongTermBackupSummary
             this.__explicitlySet__.add("displayName");
             return this;
         }
-        /** The OCID of the compartment that contains the long term backup. */
+        /** The OCID of the compartment containing the long-term backup. */
         @com.fasterxml.jackson.annotation.JsonProperty("compartmentId")
         private String compartmentId;
 
         /**
-         * The OCID of the compartment that contains the long term backup.
+         * The OCID of the compartment containing the long-term backup.
          *
          * @param compartmentId the value to set
          * @return this builder
@@ -144,12 +140,12 @@ public final class LongTermBackupSummary
             this.__explicitlySet__.add("compartmentId");
             return this;
         }
-        /** The protected database ocid. */
+        /** The OCID of the protected database associated with the long-term backup. */
         @com.fasterxml.jackson.annotation.JsonProperty("protectedDatabaseId")
         private String protectedDatabaseId;
 
         /**
-         * The protected database ocid.
+         * The OCID of the protected database associated with the long-term backup.
          *
          * @param protectedDatabaseId the value to set
          * @return this builder
@@ -159,12 +155,16 @@ public final class LongTermBackupSummary
             this.__explicitlySet__.add("protectedDatabaseId");
             return this;
         }
-        /** System Change Number (SCN) to which backup is consistent. */
+        /**
+         * The unique system change number (SCN) or the target point in the database until which the
+         * long-term backup is consistent.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("retentionScn")
         private Integer retentionScn;
 
         /**
-         * System Change Number (SCN) to which backup is consistent.
+         * The unique system change number (SCN) or the target point in the database until which the
+         * long-term backup is consistent.
          *
          * @param retentionScn the value to set
          * @return this builder
@@ -175,15 +175,15 @@ public final class LongTermBackupSummary
             return this;
         }
         /**
-         * An RFC3339 formatted datetime string that indicates the time for a long term backup to be
-         * initiated.
+         * An RFC3339 formatted datetime string that indicates the target point in time until which
+         * the long-term backup is consistent. For example: '2020-05-22T21:10:29.600Z'.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("retentionPointInTime")
         private java.util.Date retentionPointInTime;
 
         /**
-         * An RFC3339 formatted datetime string that indicates the time for a long term backup to be
-         * initiated.
+         * An RFC3339 formatted datetime string that indicates the target point in time until which
+         * the long-term backup is consistent. For example: '2020-05-22T21:10:29.600Z'.
          *
          * @param retentionPointInTime the value to set
          * @return this builder
@@ -194,15 +194,15 @@ public final class LongTermBackupSummary
             return this;
         }
         /**
-         * An RFC3339 formatted datetime string that indicates the time when the backup was actually
-         * taken. For example '2020-05-22T21:10:29.600Z'
+         * An RFC3339 formatted datetime string that indicates the time when the long-term backup
+         * was created. For example '2020-05-22T21:10:29.600Z'
          */
         @com.fasterxml.jackson.annotation.JsonProperty("timeBackupInitiated")
         private java.util.Date timeBackupInitiated;
 
         /**
-         * An RFC3339 formatted datetime string that indicates the time when the backup was actually
-         * taken. For example '2020-05-22T21:10:29.600Z'
+         * An RFC3339 formatted datetime string that indicates the time when the long-term backup
+         * was created. For example '2020-05-22T21:10:29.600Z'
          *
          * @param timeBackupInitiated the value to set
          * @return this builder
@@ -213,14 +213,14 @@ public final class LongTermBackupSummary
             return this;
         }
         /**
-         * An RFC3339 formatted datetime string that indicates the time when the backup was actually
+         * An RFC3339 formatted datetime string that indicates the time when the long-term backup
          * completed. For example '2020-05-22T21:10:29.600Z'
          */
         @com.fasterxml.jackson.annotation.JsonProperty("timeBackupCompleted")
         private java.util.Date timeBackupCompleted;
 
         /**
-         * An RFC3339 formatted datetime string that indicates the time when the backup was actually
+         * An RFC3339 formatted datetime string that indicates the time when the long-term backup
          * completed. For example '2020-05-22T21:10:29.600Z'
          *
          * @param timeBackupCompleted the value to set
@@ -231,12 +231,16 @@ public final class LongTermBackupSummary
             this.__explicitlySet__.add("timeBackupCompleted");
             return this;
         }
-        /** Retain the long-term backup as per the backup retention period specified */
+        /**
+         * The maximum number of DAYS or YEARS to store the long-term backup. You can retain a
+         * long-term backup for a period ranging from 90-3650 days or 1-10 years.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("retentionPeriod")
         private java.util.List<RetentionPeriodValue> retentionPeriod;
 
         /**
-         * Retain the long-term backup as per the backup retention period specified
+         * The maximum number of DAYS or YEARS to store the long-term backup. You can retain a
+         * long-term backup for a period ranging from 90-3650 days or 1-10 years.
          *
          * @param retentionPeriod the value to set
          * @return this builder
@@ -247,17 +251,15 @@ public final class LongTermBackupSummary
             return this;
         }
         /**
-         * An RFC3339 formatted datetime string that indicates the time after which the long term
-         * backup will be deleted. For example '2020-05-22T21:10:29.600Z'. This timestamp has to be
-         * 95 days-10 years from the current timestamp
+         * Indicates that Recovery Service must retain the backup for the specified long-term
+         * retention period.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("retentionUntilDateTime")
         private java.util.Date retentionUntilDateTime;
 
         /**
-         * An RFC3339 formatted datetime string that indicates the time after which the long term
-         * backup will be deleted. For example '2020-05-22T21:10:29.600Z'. This timestamp has to be
-         * 95 days-10 years from the current timestamp
+         * Indicates that Recovery Service must retain the backup for the specified long-term
+         * retention period.
          *
          * @param retentionUntilDateTime the value to set
          * @return this builder
@@ -286,12 +288,12 @@ public final class LongTermBackupSummary
             this.__explicitlySet__.add("databaseIdentifier");
             return this;
         }
-        /** Database size */
+        /** The size of the Database, in gigabytes. */
         @com.fasterxml.jackson.annotation.JsonProperty("databaseSizeInGBs")
         private Integer databaseSizeInGBs;
 
         /**
-         * Database size
+         * The size of the Database, in gigabytes.
          *
          * @param databaseSizeInGBs the value to set
          * @return this builder
@@ -302,15 +304,15 @@ public final class LongTermBackupSummary
             return this;
         }
         /**
-         * An RFC3339 formatted datetime string that indicates the created time for the long term
-         * backup. For example: '2020-05-22T21:10:29.600Z'.
+         * An RFC3339 formatted datetime string that indicates the time when the long term backup
+         * was created. For example: '2020-05-22T21:10:29.600Z'.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("timeCreated")
         private java.util.Date timeCreated;
 
         /**
-         * An RFC3339 formatted datetime string that indicates the created time for the long term
-         * backup. For example: '2020-05-22T21:10:29.600Z'.
+         * An RFC3339 formatted datetime string that indicates the time when the long term backup
+         * was created. For example: '2020-05-22T21:10:29.600Z'.
          *
          * @param timeCreated the value to set
          * @return this builder
@@ -321,15 +323,15 @@ public final class LongTermBackupSummary
             return this;
         }
         /**
-         * An RFC3339 formatted datetime string that indicates the updated time for the long term
-         * backup. For example: '2020-05-22T21:10:29.600Z'.
+         * An RFC3339 formatted datetime string that indicates the time when the long term backup
+         * was last updated. For example: '2020-05-22T21:10:29.600Z'.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("timeUpdated")
         private java.util.Date timeUpdated;
 
         /**
-         * An RFC3339 formatted datetime string that indicates the updated time for the long term
-         * backup. For example: '2020-05-22T21:10:29.600Z'.
+         * An RFC3339 formatted datetime string that indicates the time when the long term backup
+         * was last updated. For example: '2020-05-22T21:10:29.600Z'.
          *
          * @param timeUpdated the value to set
          * @return this builder
@@ -369,18 +371,12 @@ public final class LongTermBackupSummary
             this.__explicitlySet__.add("lifecycleSubstate");
             return this;
         }
-        /**
-         * Detailed description about the current lifecycle state of the long term backup. For
-         * example, it can be used to provide actionable information for a resource in a Failed
-         * state.
-         */
+        /** A detailed message about the current lifecycle state of the long-term backup. */
         @com.fasterxml.jackson.annotation.JsonProperty("lifecycleDetails")
         private String lifecycleDetails;
 
         /**
-         * Detailed description about the current lifecycle state of the long term backup. For
-         * example, it can be used to provide actionable information for a resource in a Failed
-         * state.
+         * A detailed message about the current lifecycle state of the long-term backup.
          *
          * @param lifecycleDetails the value to set
          * @return this builder
@@ -406,15 +402,19 @@ public final class LongTermBackupSummary
             return this;
         }
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists
-         * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+         * name, type, or namespace. For more information, see [Resource
+         * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+         * Example: {@code {"Department": "Finance"}}
          */
         @com.fasterxml.jackson.annotation.JsonProperty("freeformTags")
         private java.util.Map<String, String> freeformTags;
 
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists
-         * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+         * name, type, or namespace. For more information, see [Resource
+         * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+         * Example: {@code {"Department": "Finance"}}
          *
          * @param freeformTags the value to set
          * @return this builder
@@ -581,12 +581,12 @@ public final class LongTermBackupSummary
         return new Builder().copy(this);
     }
 
-    /** The Long Term Backup OCID. */
+    /** The OCID of the long-term backup. */
     @com.fasterxml.jackson.annotation.JsonProperty("id")
     private final String id;
 
     /**
-     * The Long Term Backup OCID.
+     * The OCID of the long-term backup.
      *
      * @return the value
      */
@@ -594,16 +594,12 @@ public final class LongTermBackupSummary
         return id;
     }
 
-    /**
-     * The long term backup name. You can change the displayName. Avoid entering confidential
-     * information.
-     */
+    /** The user-provided name for the long-term backup. */
     @com.fasterxml.jackson.annotation.JsonProperty("displayName")
     private final String displayName;
 
     /**
-     * The long term backup name. You can change the displayName. Avoid entering confidential
-     * information.
+     * The user-provided name for the long-term backup.
      *
      * @return the value
      */
@@ -611,12 +607,12 @@ public final class LongTermBackupSummary
         return displayName;
     }
 
-    /** The OCID of the compartment that contains the long term backup. */
+    /** The OCID of the compartment containing the long-term backup. */
     @com.fasterxml.jackson.annotation.JsonProperty("compartmentId")
     private final String compartmentId;
 
     /**
-     * The OCID of the compartment that contains the long term backup.
+     * The OCID of the compartment containing the long-term backup.
      *
      * @return the value
      */
@@ -624,12 +620,12 @@ public final class LongTermBackupSummary
         return compartmentId;
     }
 
-    /** The protected database ocid. */
+    /** The OCID of the protected database associated with the long-term backup. */
     @com.fasterxml.jackson.annotation.JsonProperty("protectedDatabaseId")
     private final String protectedDatabaseId;
 
     /**
-     * The protected database ocid.
+     * The OCID of the protected database associated with the long-term backup.
      *
      * @return the value
      */
@@ -637,12 +633,16 @@ public final class LongTermBackupSummary
         return protectedDatabaseId;
     }
 
-    /** System Change Number (SCN) to which backup is consistent. */
+    /**
+     * The unique system change number (SCN) or the target point in the database until which the
+     * long-term backup is consistent.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("retentionScn")
     private final Integer retentionScn;
 
     /**
-     * System Change Number (SCN) to which backup is consistent.
+     * The unique system change number (SCN) or the target point in the database until which the
+     * long-term backup is consistent.
      *
      * @return the value
      */
@@ -651,15 +651,15 @@ public final class LongTermBackupSummary
     }
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time for a long term backup to be
-     * initiated.
+     * An RFC3339 formatted datetime string that indicates the target point in time until which the
+     * long-term backup is consistent. For example: '2020-05-22T21:10:29.600Z'.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("retentionPointInTime")
     private final java.util.Date retentionPointInTime;
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time for a long term backup to be
-     * initiated.
+     * An RFC3339 formatted datetime string that indicates the target point in time until which the
+     * long-term backup is consistent. For example: '2020-05-22T21:10:29.600Z'.
      *
      * @return the value
      */
@@ -668,15 +668,15 @@ public final class LongTermBackupSummary
     }
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time when the backup was actually
-     * taken. For example '2020-05-22T21:10:29.600Z'
+     * An RFC3339 formatted datetime string that indicates the time when the long-term backup was
+     * created. For example '2020-05-22T21:10:29.600Z'
      */
     @com.fasterxml.jackson.annotation.JsonProperty("timeBackupInitiated")
     private final java.util.Date timeBackupInitiated;
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time when the backup was actually
-     * taken. For example '2020-05-22T21:10:29.600Z'
+     * An RFC3339 formatted datetime string that indicates the time when the long-term backup was
+     * created. For example '2020-05-22T21:10:29.600Z'
      *
      * @return the value
      */
@@ -685,14 +685,14 @@ public final class LongTermBackupSummary
     }
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time when the backup was actually
+     * An RFC3339 formatted datetime string that indicates the time when the long-term backup
      * completed. For example '2020-05-22T21:10:29.600Z'
      */
     @com.fasterxml.jackson.annotation.JsonProperty("timeBackupCompleted")
     private final java.util.Date timeBackupCompleted;
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time when the backup was actually
+     * An RFC3339 formatted datetime string that indicates the time when the long-term backup
      * completed. For example '2020-05-22T21:10:29.600Z'
      *
      * @return the value
@@ -701,12 +701,16 @@ public final class LongTermBackupSummary
         return timeBackupCompleted;
     }
 
-    /** Retain the long-term backup as per the backup retention period specified */
+    /**
+     * The maximum number of DAYS or YEARS to store the long-term backup. You can retain a long-term
+     * backup for a period ranging from 90-3650 days or 1-10 years.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("retentionPeriod")
     private final java.util.List<RetentionPeriodValue> retentionPeriod;
 
     /**
-     * Retain the long-term backup as per the backup retention period specified
+     * The maximum number of DAYS or YEARS to store the long-term backup. You can retain a long-term
+     * backup for a period ranging from 90-3650 days or 1-10 years.
      *
      * @return the value
      */
@@ -715,17 +719,15 @@ public final class LongTermBackupSummary
     }
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time after which the long term backup
-     * will be deleted. For example '2020-05-22T21:10:29.600Z'. This timestamp has to be 95 days-10
-     * years from the current timestamp
+     * Indicates that Recovery Service must retain the backup for the specified long-term retention
+     * period.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("retentionUntilDateTime")
     private final java.util.Date retentionUntilDateTime;
 
     /**
-     * An RFC3339 formatted datetime string that indicates the time after which the long term backup
-     * will be deleted. For example '2020-05-22T21:10:29.600Z'. This timestamp has to be 95 days-10
-     * years from the current timestamp
+     * Indicates that Recovery Service must retain the backup for the specified long-term retention
+     * period.
      *
      * @return the value
      */
@@ -748,12 +750,12 @@ public final class LongTermBackupSummary
         return databaseIdentifier;
     }
 
-    /** Database size */
+    /** The size of the Database, in gigabytes. */
     @com.fasterxml.jackson.annotation.JsonProperty("databaseSizeInGBs")
     private final Integer databaseSizeInGBs;
 
     /**
-     * Database size
+     * The size of the Database, in gigabytes.
      *
      * @return the value
      */
@@ -762,15 +764,15 @@ public final class LongTermBackupSummary
     }
 
     /**
-     * An RFC3339 formatted datetime string that indicates the created time for the long term
-     * backup. For example: '2020-05-22T21:10:29.600Z'.
+     * An RFC3339 formatted datetime string that indicates the time when the long term backup was
+     * created. For example: '2020-05-22T21:10:29.600Z'.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("timeCreated")
     private final java.util.Date timeCreated;
 
     /**
-     * An RFC3339 formatted datetime string that indicates the created time for the long term
-     * backup. For example: '2020-05-22T21:10:29.600Z'.
+     * An RFC3339 formatted datetime string that indicates the time when the long term backup was
+     * created. For example: '2020-05-22T21:10:29.600Z'.
      *
      * @return the value
      */
@@ -779,15 +781,15 @@ public final class LongTermBackupSummary
     }
 
     /**
-     * An RFC3339 formatted datetime string that indicates the updated time for the long term
-     * backup. For example: '2020-05-22T21:10:29.600Z'.
+     * An RFC3339 formatted datetime string that indicates the time when the long term backup was
+     * last updated. For example: '2020-05-22T21:10:29.600Z'.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("timeUpdated")
     private final java.util.Date timeUpdated;
 
     /**
-     * An RFC3339 formatted datetime string that indicates the updated time for the long term
-     * backup. For example: '2020-05-22T21:10:29.600Z'.
+     * An RFC3339 formatted datetime string that indicates the time when the long term backup was
+     * last updated. For example: '2020-05-22T21:10:29.600Z'.
      *
      * @return the value
      */
@@ -821,16 +823,12 @@ public final class LongTermBackupSummary
         return lifecycleSubstate;
     }
 
-    /**
-     * Detailed description about the current lifecycle state of the long term backup. For example,
-     * it can be used to provide actionable information for a resource in a Failed state.
-     */
+    /** A detailed message about the current lifecycle state of the long-term backup. */
     @com.fasterxml.jackson.annotation.JsonProperty("lifecycleDetails")
     private final String lifecycleDetails;
 
     /**
-     * Detailed description about the current lifecycle state of the long term backup. For example,
-     * it can be used to provide actionable information for a resource in a Failed state.
+     * A detailed message about the current lifecycle state of the long-term backup.
      *
      * @return the value
      */
@@ -852,15 +850,19 @@ public final class LongTermBackupSummary
     }
 
     /**
-     * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
-     * cross-compatibility only. Example: {@code {"bar-key": "value"}}
+     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+     * name, type, or namespace. For more information, see [Resource
+     * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example:
+     * {@code {"Department": "Finance"}}
      */
     @com.fasterxml.jackson.annotation.JsonProperty("freeformTags")
     private final java.util.Map<String, String> freeformTags;
 
     /**
-     * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
-     * cross-compatibility only. Example: {@code {"bar-key": "value"}}
+     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+     * name, type, or namespace. For more information, see [Resource
+     * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example:
+     * {@code {"Department": "Finance"}}
      *
      * @return the value
      */

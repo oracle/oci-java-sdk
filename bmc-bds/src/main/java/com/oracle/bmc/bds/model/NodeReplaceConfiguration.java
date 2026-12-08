@@ -30,6 +30,7 @@ public final class NodeReplaceConfiguration
         "secretId",
         "levelTypeDetails",
         "lifecycleState",
+        "shape",
         "timeCreated",
         "timeUpdated",
         "metricType",
@@ -42,6 +43,7 @@ public final class NodeReplaceConfiguration
             String secretId,
             LevelTypeDetails levelTypeDetails,
             LifecycleState lifecycleState,
+            String shape,
             java.util.Date timeCreated,
             java.util.Date timeUpdated,
             MetricType metricType,
@@ -53,6 +55,7 @@ public final class NodeReplaceConfiguration
         this.secretId = secretId;
         this.levelTypeDetails = levelTypeDetails;
         this.lifecycleState = lifecycleState;
+        this.shape = shape;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
         this.metricType = metricType;
@@ -151,6 +154,21 @@ public final class NodeReplaceConfiguration
             this.__explicitlySet__.add("lifecycleState");
             return this;
         }
+        /** Shape to be used for node replacement */
+        @com.fasterxml.jackson.annotation.JsonProperty("shape")
+        private String shape;
+
+        /**
+         * Shape to be used for node replacement
+         *
+         * @param shape the value to set
+         * @return this builder
+         */
+        public Builder shape(String shape) {
+            this.shape = shape;
+            this.__explicitlySet__.add("shape");
+            return this;
+        }
         /**
          * The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted
          * datetime string.
@@ -236,6 +254,7 @@ public final class NodeReplaceConfiguration
                             this.secretId,
                             this.levelTypeDetails,
                             this.lifecycleState,
+                            this.shape,
                             this.timeCreated,
                             this.timeUpdated,
                             this.metricType,
@@ -265,6 +284,9 @@ public final class NodeReplaceConfiguration
             }
             if (model.wasPropertyExplicitlySet("lifecycleState")) {
                 this.lifecycleState(model.getLifecycleState());
+            }
+            if (model.wasPropertyExplicitlySet("shape")) {
+                this.shape(model.getShape());
             }
             if (model.wasPropertyExplicitlySet("timeCreated")) {
                 this.timeCreated(model.getTimeCreated());
@@ -417,6 +439,19 @@ public final class NodeReplaceConfiguration
         return lifecycleState;
     }
 
+    /** Shape to be used for node replacement */
+    @com.fasterxml.jackson.annotation.JsonProperty("shape")
+    private final String shape;
+
+    /**
+     * Shape to be used for node replacement
+     *
+     * @return the value
+     */
+    public String getShape() {
+        return shape;
+    }
+
     /**
      * The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime
      * string.
@@ -548,6 +583,7 @@ public final class NodeReplaceConfiguration
         sb.append(", secretId=").append(String.valueOf(this.secretId));
         sb.append(", levelTypeDetails=").append(String.valueOf(this.levelTypeDetails));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
+        sb.append(", shape=").append(String.valueOf(this.shape));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
         sb.append(", metricType=").append(String.valueOf(this.metricType));
@@ -572,6 +608,7 @@ public final class NodeReplaceConfiguration
                 && java.util.Objects.equals(this.secretId, other.secretId)
                 && java.util.Objects.equals(this.levelTypeDetails, other.levelTypeDetails)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
+                && java.util.Objects.equals(this.shape, other.shape)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
                 && java.util.Objects.equals(this.metricType, other.metricType)
@@ -595,6 +632,7 @@ public final class NodeReplaceConfiguration
         result =
                 (result * PRIME)
                         + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());
+        result = (result * PRIME) + (this.shape == null ? 43 : this.shape.hashCode());
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());
         result = (result * PRIME) + (this.metricType == null ? 43 : this.metricType.hashCode());

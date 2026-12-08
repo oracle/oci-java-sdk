@@ -51,6 +51,7 @@ public final class PluggableDatabaseSummary
         "refreshableCloneConfig",
         "pdbNodeLevelDetails",
         "patchVersion",
+        "workloadIdentityConfig",
         "dataSafeState"
     })
     public PluggableDatabaseSummary(
@@ -73,6 +74,7 @@ public final class PluggableDatabaseSummary
             PluggableDatabaseRefreshableCloneConfig refreshableCloneConfig,
             java.util.List<PluggableDatabaseNodeLevelDetails> pdbNodeLevelDetails,
             String patchVersion,
+            WorkloadIdentityConfigDetails workloadIdentityConfig,
             DataSafeState dataSafeState) {
         super();
         this.id = id;
@@ -94,6 +96,7 @@ public final class PluggableDatabaseSummary
         this.refreshableCloneConfig = refreshableCloneConfig;
         this.pdbNodeLevelDetails = pdbNodeLevelDetails;
         this.patchVersion = patchVersion;
+        this.workloadIdentityConfig = workloadIdentityConfig;
         this.dataSafeState = dataSafeState;
     }
 
@@ -446,6 +449,16 @@ public final class PluggableDatabaseSummary
             this.__explicitlySet__.add("patchVersion");
             return this;
         }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("workloadIdentityConfig")
+        private WorkloadIdentityConfigDetails workloadIdentityConfig;
+
+        public Builder workloadIdentityConfig(
+                WorkloadIdentityConfigDetails workloadIdentityConfig) {
+            this.workloadIdentityConfig = workloadIdentityConfig;
+            this.__explicitlySet__.add("workloadIdentityConfig");
+            return this;
+        }
         /** The Data Safe status of the pluggable database. */
         @com.fasterxml.jackson.annotation.JsonProperty("dataSafeState")
         private DataSafeState dataSafeState;
@@ -487,6 +500,7 @@ public final class PluggableDatabaseSummary
                             this.refreshableCloneConfig,
                             this.pdbNodeLevelDetails,
                             this.patchVersion,
+                            this.workloadIdentityConfig,
                             this.dataSafeState);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
@@ -553,6 +567,9 @@ public final class PluggableDatabaseSummary
             }
             if (model.wasPropertyExplicitlySet("patchVersion")) {
                 this.patchVersion(model.getPatchVersion());
+            }
+            if (model.wasPropertyExplicitlySet("workloadIdentityConfig")) {
+                this.workloadIdentityConfig(model.getWorkloadIdentityConfig());
             }
             if (model.wasPropertyExplicitlySet("dataSafeState")) {
                 this.dataSafeState(model.getDataSafeState());
@@ -984,6 +1001,13 @@ public final class PluggableDatabaseSummary
         return patchVersion;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("workloadIdentityConfig")
+    private final WorkloadIdentityConfigDetails workloadIdentityConfig;
+
+    public WorkloadIdentityConfigDetails getWorkloadIdentityConfig() {
+        return workloadIdentityConfig;
+    }
+
     /** The Data Safe status of the pluggable database. */
     public enum DataSafeState implements com.oracle.bmc.http.internal.BmcEnum {
         Enabled("ENABLED"),
@@ -1079,6 +1103,7 @@ public final class PluggableDatabaseSummary
         sb.append(", refreshableCloneConfig=").append(String.valueOf(this.refreshableCloneConfig));
         sb.append(", pdbNodeLevelDetails=").append(String.valueOf(this.pdbNodeLevelDetails));
         sb.append(", patchVersion=").append(String.valueOf(this.patchVersion));
+        sb.append(", workloadIdentityConfig=").append(String.valueOf(this.workloadIdentityConfig));
         sb.append(", dataSafeState=").append(String.valueOf(this.dataSafeState));
         sb.append(")");
         return sb.toString();
@@ -1116,6 +1141,8 @@ public final class PluggableDatabaseSummary
                         this.refreshableCloneConfig, other.refreshableCloneConfig)
                 && java.util.Objects.equals(this.pdbNodeLevelDetails, other.pdbNodeLevelDetails)
                 && java.util.Objects.equals(this.patchVersion, other.patchVersion)
+                && java.util.Objects.equals(
+                        this.workloadIdentityConfig, other.workloadIdentityConfig)
                 && java.util.Objects.equals(this.dataSafeState, other.dataSafeState)
                 && super.equals(other);
     }
@@ -1169,6 +1196,11 @@ public final class PluggableDatabaseSummary
                                 ? 43
                                 : this.pdbNodeLevelDetails.hashCode());
         result = (result * PRIME) + (this.patchVersion == null ? 43 : this.patchVersion.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.workloadIdentityConfig == null
+                                ? 43
+                                : this.workloadIdentityConfig.hashCode());
         result =
                 (result * PRIME)
                         + (this.dataSafeState == null ? 43 : this.dataSafeState.hashCode());

@@ -83,6 +83,9 @@ public class ChatContent extends com.oracle.bmc.http.client.internal.ExplicitlyS
     public enum Type implements com.oracle.bmc.http.internal.BmcEnum {
         Text("TEXT"),
         Image("IMAGE"),
+        Video("VIDEO"),
+        Audio("AUDIO"),
+        Document("DOCUMENT"),
 
         /**
          * This value is used if a service returns a value for this enum that is not recognized by
