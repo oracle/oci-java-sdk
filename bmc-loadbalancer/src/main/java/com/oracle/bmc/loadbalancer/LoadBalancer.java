@@ -538,6 +538,21 @@ public interface LoadBalancer extends AutoCloseable {
     GetHostnameResponse getHostname(GetHostnameRequest request);
 
     /**
+     * Gets the ICMP ping response configuration for the specified load balancer.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation will not retry by default, users
+     *     can also use RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION provided by the SDK to
+     *     enable retries for it. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/loadbalancer/GetIcmpConfigExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use GetIcmpConfig API.
+     */
+    GetIcmpConfigResponse getIcmpConfig(GetIcmpConfigRequest request);
+
+    /**
      * Gets the specified load balancer's configuration information.
      *
      * @param request The request object containing the details to send
@@ -946,6 +961,23 @@ public interface LoadBalancer extends AutoCloseable {
      *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use UpdateHostname API.
      */
     UpdateHostnameResponse updateHostname(UpdateHostnameRequest request);
+
+    /**
+     * Updates the backend set selection used to control whether the load balancer responds to ICMP
+     * echo (ping) requests.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation will not retry by default, users
+     *     can also use RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION provided by the SDK to
+     *     enable retries for it. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/loadbalancer/UpdateIcmpConfigExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use UpdateIcmpConfig
+     *     API.
+     */
+    UpdateIcmpConfigResponse updateIcmpConfig(UpdateIcmpConfigRequest request);
 
     /**
      * Updates a listener for a given load balancer.

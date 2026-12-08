@@ -3038,6 +3038,70 @@ public class BdsClient extends com.oracle.bmc.http.internal.BaseSyncClient imple
     }
 
     @Override
+    public MoveInstancesIntoCapacityReservationResponse moveInstancesIntoCapacityReservation(
+            MoveInstancesIntoCapacityReservationRequest request) {
+
+        Validate.notBlank(request.getBdsInstanceId(), "bdsInstanceId must not be blank");
+
+        return clientCall(request, MoveInstancesIntoCapacityReservationResponse::builder)
+                .logger(LOG, "moveInstancesIntoCapacityReservation")
+                .serviceDetails(
+                        "Bds",
+                        "MoveInstancesIntoCapacityReservation",
+                        "https://docs.oracle.com/iaas/api/#/en/bigdata/20190531/BdsInstance/MoveInstancesIntoCapacityReservation")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(MoveInstancesIntoCapacityReservationRequest::builder)
+                .basePath("/20190531")
+                .appendPathParam("bdsInstances")
+                .appendPathParam(request.getBdsInstanceId())
+                .appendPathParam("actions")
+                .appendPathParam("moveInstancesIntoCapacityReservation")
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        MoveInstancesIntoCapacityReservationResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-work-request-id",
+                        MoveInstancesIntoCapacityReservationResponse.Builder::opcWorkRequestId)
+                .callSync();
+    }
+
+    @Override
+    public MoveInstancesOutOfCapacityReservationResponse moveInstancesOutOfCapacityReservation(
+            MoveInstancesOutOfCapacityReservationRequest request) {
+
+        Validate.notBlank(request.getBdsInstanceId(), "bdsInstanceId must not be blank");
+
+        return clientCall(request, MoveInstancesOutOfCapacityReservationResponse::builder)
+                .logger(LOG, "moveInstancesOutOfCapacityReservation")
+                .serviceDetails(
+                        "Bds",
+                        "MoveInstancesOutOfCapacityReservation",
+                        "https://docs.oracle.com/iaas/api/#/en/bigdata/20190531/BdsInstance/MoveInstancesOutOfCapacityReservation")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(MoveInstancesOutOfCapacityReservationRequest::builder)
+                .basePath("/20190531")
+                .appendPathParam("bdsInstances")
+                .appendPathParam(request.getBdsInstanceId())
+                .appendPathParam("actions")
+                .appendPathParam("moveInstancesOutOfCapacityReservation")
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        MoveInstancesOutOfCapacityReservationResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-work-request-id",
+                        MoveInstancesOutOfCapacityReservationResponse.Builder::opcWorkRequestId)
+                .callSync();
+    }
+
+    @Override
     public RefreshConfidentialApplicationResponse refreshConfidentialApplication(
             RefreshConfidentialApplicationRequest request) {
 

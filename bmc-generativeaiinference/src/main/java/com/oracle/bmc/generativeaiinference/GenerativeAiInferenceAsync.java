@@ -8,32 +8,22 @@ import com.oracle.bmc.generativeaiinference.requests.*;
 import com.oracle.bmc.generativeaiinference.responses.*;
 
 /**
- * OCI Generative AI is a fully managed service that provides a set of state-of-the-art,
- * customizable large language models (LLMs) that cover a wide range of use cases for text
- * generation, summarization, and text embeddings.
+ * OCI Generative AI is Oracle Cloud Infrastructure's Enterprise AI platform for building,
+ * deploying, and governing AI applications at scale. It provides access to foundational models,
+ * imported models, and fine-tuned custom models, along with agent-development capabilities and
+ * governance controls for production AI workloads.
  *
- * <p>Use the Generative AI service inference API to access your custom model endpoints, or to try
- * the out-of-the-box models to {@link
- * #eNGenerative-ai-inferenceLatestChatResultChat(ENGenerative-ai-inferenceLatestChatResultChatRequest)
- * eNGenerative-ai-inferenceLatestChatResultChat}, {@link
- * #eNGenerative-ai-inferenceLatestGenerateTextResultGenerateText(ENGenerative-ai-inferenceLatestGenerateTextResultGenerateTextRequest)
- * eNGenerative-ai-inferenceLatestGenerateTextResultGenerateText}, {@link
- * #eNGenerative-ai-inferenceLatestSummarizeTextResultSummarizeText(ENGenerative-ai-inferenceLatestSummarizeTextResultSummarizeTextRequest)
- * eNGenerative-ai-inferenceLatestSummarizeTextResultSummarizeText}, and {@link
- * #eNGenerative-ai-inferenceLatestEmbedTextResultEmbedText(ENGenerative-ai-inferenceLatestEmbedTextResultEmbedTextRequest)
- * eNGenerative-ai-inferenceLatestEmbedTextResultEmbedText}.
+ * <p>Use the OCI Generative AI service inference API to invoke on-demand foundational models and
+ * endpoints hosted on dedicated AI clusters. Dedicated endpoints can serve foundational, imported,
+ * or fine-tuned custom models. You can use the API to chat with models, embed and rerank text, and
+ * apply guardrails to evaluate and help control model inputs and outputs.
  *
- * <p>To use a Generative AI custom model for inference, you must first create an endpoint for that
- * model. Use the {@link #eNGenerative-aiLatest(ENGenerative-aiLatestRequest) eNGenerative-aiLatest}
- * to {@link #eNGenerative-aiLatestModel(ENGenerative-aiLatestModelRequest)
- * eNGenerative-aiLatestModel} by fine-tuning an out-of-the-box model, or a previous version of a
- * custom model, using your own data. Fine-tune the custom model on a {@link
- * #eNGenerative-aiLatestDedicatedAiCluster(ENGenerative-aiLatestDedicatedAiClusterRequest)
- * eNGenerative-aiLatestDedicatedAiCluster}. Then, create a {@link
- * #eNGenerative-aiLatestDedicatedAiCluster(ENGenerative-aiLatestDedicatedAiClusterRequest)
- * eNGenerative-aiLatestDedicatedAiCluster} with an {@link Endpoint} to host your custom model. For
- * resource management in the Generative AI service, use the {@link
- * #eNGenerative-aiLatest(ENGenerative-aiLatestRequest) eNGenerative-aiLatest}.
+ * <p>Use the {@link #eNGenerative-aiLatest(ENGenerative-aiLatestRequest) eNGenerative-aiLatest} to
+ * create and manage Generative AI resources, including imported models, custom models, dedicated AI
+ * clusters, endpoints, guardrails, hosted applications, semantic stores, and vector stores.
+ *
+ * <p>For Enterprise AI NL2SQL, see the [NL2SQL
+ * API](https://docs.oracle.com/iaas/api/#/en/generative-ai-nl2sql/latest/).
  *
  * <p>To learn more about the service, see the [Generative AI
  * documentation](https://docs.oracle.com/iaas/Content/generative-ai/home.htm).
@@ -41,6 +31,12 @@ import com.oracle.bmc.generativeaiinference.responses.*;
  * <p>*Important:** The IP addresses behind each DNS endpoint might change over time. Always use the
  * DNS hostname listed under the following **API Endpoints** section and avoid using hard-coded
  * fixed IP addresses.
+ *
+ * <p>*IPv6 Endpoints:** The Generative AI Service API provides both IPv4 and dual-stack (IPv4 and
+ * IPv6) endpoints. By default, OCI-published SDKs and the CLI use IPv4-only endpoints. Use the
+ * dual-stack API endpoint to connect over IPv6 while remaining compatible with IPv4-only endpoints.
+ * Dual-stack endpoints use the dual-stack API endpoint format: <code>
+ * https://{service}.{region}.ds.oci.{secondLevelDomain}</code>.
  */
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20231130")
 public interface GenerativeAiInferenceAsync extends AutoCloseable {
@@ -105,7 +101,19 @@ public interface GenerativeAiInferenceAsync extends AutoCloseable {
 
     /**
      * Applies guardrails to the input content, including content moderation, PII detection, and
-     * prompt injection protection. Case 1: Use `input` when the customer wants simple single-text
+     * prompt injection protection. Topic moderation evaluates the request against customer-defined
+     * topics supplied in `guardrailConfigs.topicConfig`. The topic configuration is request-scoped
+     * and is not stored as a reusable customer resource. When topic moderation is configured, the
+     * response contains one classification result for every supplied topic, in the same order as
+     * the request. When topic moderation is configured, `input` must be omitted, `multimodalInput`
+     * must contain exactly one text item, and `guardrailVersionConfig.guardrailVersion` must
+     * specify a topic-supported guardrail version. The text item's `languageCode` is optional; when
+     * provided, it must be `en` or an English regional variant. Images in a mixed request are
+     * ignored by topic moderation. Supplying `input`, an image-only request, multiple text items,
+     * an invalid or non-English language code, or an unsupported guardrail version results in a 400
+     * response. Topic validation failures use one of these error codes: `INVALID_TOPIC`,
+     * `DUPLICATE_TOPIC`, `TOPIC_LIMIT_EXCEEDED`, `INVALID_TOPIC_EXAMPLE`, `UNSUPPORTED_LANGUAGE`,
+     * or `UNSUPPORTED_TOPIC_INPUT`. Case 1: Use `input` when the customer wants simple single-text
      * moderation. Existing customers can continue to use this field without changing their current
      * integration. Case 2: Use `multimodalInput` when the customer wants moderation over text,
      * image, or a combination of both. `multimodalInput` supports a single text item, an array of

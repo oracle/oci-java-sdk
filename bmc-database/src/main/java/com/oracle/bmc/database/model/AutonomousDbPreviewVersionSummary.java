@@ -94,15 +94,14 @@ public final class AutonomousDbPreviewVersionSummary
             return this;
         }
         /**
-         * The Autonomous AI Database workload type. The following values are valid: - OLTP -
-         * indicates an Autonomous AI Transaction Processing database - DW - indicates an Autonomous
-         * AI Lakehouse database - AJD - indicates an Autonomous AI JSON Database - APEX - indicates
-         * an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
-         * - LH - indicates an Oracle Autonomous AI Lakehouse database
+         * The Autonomous AI Database workload type. The following values are valid:
          *
-         * <p>*Note** Starting December 2026, DW will not be supported as a valid value for this
-         * parameter. When creating an Autonomous AI Database, if this parameter is not specified,
-         * the default value is {@code OLTP}.
+         * <p>- OLTP - indicates an Autonomous AI Transaction Processing database - DW - indicates
+         * an Autonomous AI Lakehouse database - AJD - indicates an Autonomous AI JSON Database -
+         * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development
+         * workload type. - LH - indicates an Oracle Autonomous AI Lakehouse database - VEC -
+         * indicates an Autonomous AI Vector Database When creating an Autonomous AI Database, if
+         * this parameter is not specified, the default value is {@code OLTP}.
          *
          * <p>This cannot be updated in parallel with any of the following: licenseModel, dbEdition,
          * cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps,
@@ -113,15 +112,14 @@ public final class AutonomousDbPreviewVersionSummary
         private DbWorkload dbWorkload;
 
         /**
-         * The Autonomous AI Database workload type. The following values are valid: - OLTP -
-         * indicates an Autonomous AI Transaction Processing database - DW - indicates an Autonomous
-         * AI Lakehouse database - AJD - indicates an Autonomous AI JSON Database - APEX - indicates
-         * an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
-         * - LH - indicates an Oracle Autonomous AI Lakehouse database
+         * The Autonomous AI Database workload type. The following values are valid:
          *
-         * <p>*Note** Starting December 2026, DW will not be supported as a valid value for this
-         * parameter. When creating an Autonomous AI Database, if this parameter is not specified,
-         * the default value is {@code OLTP}.
+         * <p>- OLTP - indicates an Autonomous AI Transaction Processing database - DW - indicates
+         * an Autonomous AI Lakehouse database - AJD - indicates an Autonomous AI JSON Database -
+         * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development
+         * workload type. - LH - indicates an Oracle Autonomous AI Lakehouse database - VEC -
+         * indicates an Autonomous AI Vector Database When creating an Autonomous AI Database, if
+         * this parameter is not specified, the default value is {@code OLTP}.
          *
          * <p>This cannot be updated in parallel with any of the following: licenseModel, dbEdition,
          * cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps,
@@ -239,15 +237,14 @@ public final class AutonomousDbPreviewVersionSummary
     }
 
     /**
-     * The Autonomous AI Database workload type. The following values are valid: - OLTP - indicates
-     * an Autonomous AI Transaction Processing database - DW - indicates an Autonomous AI Lakehouse
-     * database - AJD - indicates an Autonomous AI JSON Database - APEX - indicates an Autonomous AI
-     * Database with the Oracle APEX AI Application Development workload type. - LH - indicates an
-     * Oracle Autonomous AI Lakehouse database
+     * The Autonomous AI Database workload type. The following values are valid:
      *
-     * <p>*Note** Starting December 2026, DW will not be supported as a valid value for this
-     * parameter. When creating an Autonomous AI Database, if this parameter is not specified, the
-     * default value is {@code OLTP}.
+     * <p>- OLTP - indicates an Autonomous AI Transaction Processing database - DW - indicates an
+     * Autonomous AI Lakehouse database - AJD - indicates an Autonomous AI JSON Database - APEX -
+     * indicates an Autonomous AI Database with the Oracle APEX Application Development workload
+     * type. - LH - indicates an Oracle Autonomous AI Lakehouse database - VEC - indicates an
+     * Autonomous AI Vector Database When creating an Autonomous AI Database, if this parameter is
+     * not specified, the default value is {@code OLTP}.
      *
      * <p>This cannot be updated in parallel with any of the following: licenseModel, dbEdition,
      * cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps,
@@ -260,6 +257,7 @@ public final class AutonomousDbPreviewVersionSummary
         Ajd("AJD"),
         Apex("APEX"),
         Lh("LH"),
+        Vec("VEC"),
 
         /**
          * This value is used if a service returns a value for this enum that is not recognized by
@@ -303,15 +301,14 @@ public final class AutonomousDbPreviewVersionSummary
         }
     };
     /**
-     * The Autonomous AI Database workload type. The following values are valid: - OLTP - indicates
-     * an Autonomous AI Transaction Processing database - DW - indicates an Autonomous AI Lakehouse
-     * database - AJD - indicates an Autonomous AI JSON Database - APEX - indicates an Autonomous AI
-     * Database with the Oracle APEX AI Application Development workload type. - LH - indicates an
-     * Oracle Autonomous AI Lakehouse database
+     * The Autonomous AI Database workload type. The following values are valid:
      *
-     * <p>*Note** Starting December 2026, DW will not be supported as a valid value for this
-     * parameter. When creating an Autonomous AI Database, if this parameter is not specified, the
-     * default value is {@code OLTP}.
+     * <p>- OLTP - indicates an Autonomous AI Transaction Processing database - DW - indicates an
+     * Autonomous AI Lakehouse database - AJD - indicates an Autonomous AI JSON Database - APEX -
+     * indicates an Autonomous AI Database with the Oracle APEX Application Development workload
+     * type. - LH - indicates an Oracle Autonomous AI Lakehouse database - VEC - indicates an
+     * Autonomous AI Vector Database When creating an Autonomous AI Database, if this parameter is
+     * not specified, the default value is {@code OLTP}.
      *
      * <p>This cannot be updated in parallel with any of the following: licenseModel, dbEdition,
      * cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps,
@@ -322,15 +319,14 @@ public final class AutonomousDbPreviewVersionSummary
     private final DbWorkload dbWorkload;
 
     /**
-     * The Autonomous AI Database workload type. The following values are valid: - OLTP - indicates
-     * an Autonomous AI Transaction Processing database - DW - indicates an Autonomous AI Lakehouse
-     * database - AJD - indicates an Autonomous AI JSON Database - APEX - indicates an Autonomous AI
-     * Database with the Oracle APEX AI Application Development workload type. - LH - indicates an
-     * Oracle Autonomous AI Lakehouse database
+     * The Autonomous AI Database workload type. The following values are valid:
      *
-     * <p>*Note** Starting December 2026, DW will not be supported as a valid value for this
-     * parameter. When creating an Autonomous AI Database, if this parameter is not specified, the
-     * default value is {@code OLTP}.
+     * <p>- OLTP - indicates an Autonomous AI Transaction Processing database - DW - indicates an
+     * Autonomous AI Lakehouse database - AJD - indicates an Autonomous AI JSON Database - APEX -
+     * indicates an Autonomous AI Database with the Oracle APEX Application Development workload
+     * type. - LH - indicates an Oracle Autonomous AI Lakehouse database - VEC - indicates an
+     * Autonomous AI Vector Database When creating an Autonomous AI Database, if this parameter is
+     * not specified, the default value is {@code OLTP}.
      *
      * <p>This cannot be updated in parallel with any of the following: licenseModel, dbEdition,
      * cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps,

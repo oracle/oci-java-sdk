@@ -23,15 +23,24 @@ package com.oracle.bmc.datasafe.model;
 public final class UpdateSecurityPolicyDeploymentDetails
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"displayName", "description", "freeformTags", "definedTags"})
+    @java.beans.ConstructorProperties({
+        "displayName",
+        "description",
+        "overridePolicyConditions",
+        "freeformTags",
+        "definedTags"
+    })
     public UpdateSecurityPolicyDeploymentDetails(
             String displayName,
             String description,
+            java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                    overridePolicyConditions,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
         this.displayName = displayName;
         this.description = description;
+        this.overridePolicyConditions = overridePolicyConditions;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -70,6 +79,26 @@ public final class UpdateSecurityPolicyDeploymentDetails
         public Builder description(String description) {
             this.description = description;
             this.__explicitlySet__.add("description");
+            return this;
+        }
+        /**
+         * Specifies the policy conditions that can be overridden on the target during deployment.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("overridePolicyConditions")
+        private java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                overridePolicyConditions;
+
+        /**
+         * Specifies the policy conditions that can be overridden on the target during deployment.
+         *
+         * @param overridePolicyConditions the value to set
+         * @return this builder
+         */
+        public Builder overridePolicyConditions(
+                java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                        overridePolicyConditions) {
+            this.overridePolicyConditions = overridePolicyConditions;
+            this.__explicitlySet__.add("overridePolicyConditions");
             return this;
         }
         /**
@@ -130,6 +159,7 @@ public final class UpdateSecurityPolicyDeploymentDetails
                     new UpdateSecurityPolicyDeploymentDetails(
                             this.displayName,
                             this.description,
+                            this.overridePolicyConditions,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -145,6 +175,9 @@ public final class UpdateSecurityPolicyDeploymentDetails
             }
             if (model.wasPropertyExplicitlySet("description")) {
                 this.description(model.getDescription());
+            }
+            if (model.wasPropertyExplicitlySet("overridePolicyConditions")) {
+                this.overridePolicyConditions(model.getOverridePolicyConditions());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -193,6 +226,21 @@ public final class UpdateSecurityPolicyDeploymentDetails
      */
     public String getDescription() {
         return description;
+    }
+
+    /** Specifies the policy conditions that can be overridden on the target during deployment. */
+    @com.fasterxml.jackson.annotation.JsonProperty("overridePolicyConditions")
+    private final java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+            overridePolicyConditions;
+
+    /**
+     * Specifies the policy conditions that can be overridden on the target during deployment.
+     *
+     * @return the value
+     */
+    public java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+            getOverridePolicyConditions() {
+        return overridePolicyConditions;
     }
 
     /**
@@ -256,6 +304,8 @@ public final class UpdateSecurityPolicyDeploymentDetails
         sb.append("super=").append(super.toString());
         sb.append("displayName=").append(String.valueOf(this.displayName));
         sb.append(", description=").append(String.valueOf(this.description));
+        sb.append(", overridePolicyConditions=")
+                .append(String.valueOf(this.overridePolicyConditions));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -274,6 +324,8 @@ public final class UpdateSecurityPolicyDeploymentDetails
         UpdateSecurityPolicyDeploymentDetails other = (UpdateSecurityPolicyDeploymentDetails) o;
         return java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.description, other.description)
+                && java.util.Objects.equals(
+                        this.overridePolicyConditions, other.overridePolicyConditions)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -285,6 +337,11 @@ public final class UpdateSecurityPolicyDeploymentDetails
         int result = 1;
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.overridePolicyConditions == null
+                                ? 43
+                                : this.overridePolicyConditions.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

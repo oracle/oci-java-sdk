@@ -67,7 +67,7 @@ public interface DatabaseRecovery extends AutoCloseable {
      * Cancels a long-term backup that is being created or scheduled to be created. You must specify
      * the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel
      * a long-term backup only if the current state of the backup resource is
-     * WAITING_FOR_BACKUP_FROM_DB, or SCHEDULED_FOR_ARCHIVAL, or ARCHIVAL_IN_PROGRESS.
+     * `WAITING_FOR_BACKUP_FROM_DB`, or `SCHEDULED_FOR_ARCHIVAL`, or `ARCHIVAL_IN_PROGRESS`.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -192,6 +192,12 @@ public interface DatabaseRecovery extends AutoCloseable {
     /**
      * Creates a new Protected Database.
      *
+     * <p>When a Protected Database is created using a protection policy that has cross-region
+     * replication enabled, Recovery Service allocates the Protected Database in the source region
+     * and automatically creates a replica in the target region. Replication begins automatically.
+     *
+     * <p>If replica creation in the target region fails, the create operation fails.
+     *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs. This operation uses
@@ -240,7 +246,7 @@ public interface DatabaseRecovery extends AutoCloseable {
 
     /**
      * Deletes a long-term backup. You can delete a long-term backup only if the current state of
-     * the backup is ACTIVE, FAILED, or CANCELED.
+     * the backup is `ACTIVE`, `FAILED`, or `CANCELED`.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -545,7 +551,30 @@ public interface DatabaseRecovery extends AutoCloseable {
             ScheduleProtectedDatabaseDeletionRequest request);
 
     /**
-     * Updates the specified long term backup.
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a
+     * specified compartment.
+     *
+     * <p>For example: `{ \"items\": [ { \"dimensions\": { \"protectionPolicyId\":
+     * \"ocid1.policy.silver..\" }, \"metricName\": \"count\", \"value\": 21, \"metadata\": {
+     * \"displayName\": \"Silver\", \"retentionDays\": 35, \"isPredefinedPolicy\": true } }, ... ]
+     * }`
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/recovery/SummarizeProtectedDatabaseAnalyticsExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     SummarizeProtectedDatabaseAnalytics API.
+     */
+    SummarizeProtectedDatabaseAnalyticsResponse summarizeProtectedDatabaseAnalytics(
+            SummarizeProtectedDatabaseAnalyticsRequest request);
+
+    /**
+     * Performs an update of a specified long-term backup.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -561,7 +590,9 @@ public interface DatabaseRecovery extends AutoCloseable {
     UpdateLongTermBackupResponse updateLongTermBackup(UpdateLongTermBackupRequest request);
 
     /**
-     * Updates the Protected Database
+     * Updates the Protected Database. Updating an existing Protected Database from a policy without
+     * replication to a policy with replication is supported. In that case, a replica is
+     * automatically created in the target region and replication begins automatically.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation

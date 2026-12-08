@@ -28,15 +28,55 @@ public final class OnDemandServingMode extends ServingMode {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
         /**
-         * The unique ID of a model to use. You can use the {@link #listModels(ListModelsRequest)
-         * listModels} API to list the available models.
+         * The ID of the on-demand model or routing profile to use. Use ListModels to list available
+         * models and ListRoutingProfiles to list available routing profiles.
+         *
+         * <p>For Chat, EmbedText, and RerankText, a region-only routing profile requires {@code
+         * <routing-profile-ocid>/<model-id>}. The routing profile must belong to the region
+         * receiving the request. The model ID selects the model for this request; it does not
+         * change the stored profile. The separator is the first {@code /} after the complete
+         * routing profile OCID. The remaining model ID is preserved, including any {@code /}
+         * characters. Do not URL-encode this value. A direct model ID, including a
+         * provider-qualified ID containing {@code /}, remains a direct model ID and is not
+         * interpreted as a routing profile reference.
+         *
+         * <p>Use a model-bound routing profile's OCID without a model suffix to select its stored
+         * model. A region-only profile without a model suffix, a model-bound profile with a model
+         * suffix, an empty suffix, and a suffix referencing another routing profile or a dedicated
+         * endpoint are invalid. The compound form is supported for Chat, EmbedText, and RerankText
+         * only; it does not enable unsupported API/model combinations or other operations using
+         * this serving mode. The profile's allowed regions constrain every execution attempt.
+         * Providing both a routing profile and the opc-genai-preferred-routing-regions header
+         * returns HTTP 400, even if their regions match. Existing profile READ and
+         * operation-specific model authorization still apply; the inference compartment is not
+         * replaced by the profile's compartment.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("modelId")
         private String modelId;
 
         /**
-         * The unique ID of a model to use. You can use the {@link #listModels(ListModelsRequest)
-         * listModels} API to list the available models.
+         * The ID of the on-demand model or routing profile to use. Use ListModels to list available
+         * models and ListRoutingProfiles to list available routing profiles.
+         *
+         * <p>For Chat, EmbedText, and RerankText, a region-only routing profile requires {@code
+         * <routing-profile-ocid>/<model-id>}. The routing profile must belong to the region
+         * receiving the request. The model ID selects the model for this request; it does not
+         * change the stored profile. The separator is the first {@code /} after the complete
+         * routing profile OCID. The remaining model ID is preserved, including any {@code /}
+         * characters. Do not URL-encode this value. A direct model ID, including a
+         * provider-qualified ID containing {@code /}, remains a direct model ID and is not
+         * interpreted as a routing profile reference.
+         *
+         * <p>Use a model-bound routing profile's OCID without a model suffix to select its stored
+         * model. A region-only profile without a model suffix, a model-bound profile with a model
+         * suffix, an empty suffix, and a suffix referencing another routing profile or a dedicated
+         * endpoint are invalid. The compound form is supported for Chat, EmbedText, and RerankText
+         * only; it does not enable unsupported API/model combinations or other operations using
+         * this serving mode. The profile's allowed regions constrain every execution attempt.
+         * Providing both a routing profile and the opc-genai-preferred-routing-regions header
+         * returns HTTP 400, even if their regions match. Existing profile READ and
+         * operation-specific model authorization still apply; the inference compartment is not
+         * replaced by the profile's compartment.
          *
          * @param modelId the value to set
          * @return this builder
@@ -83,15 +123,51 @@ public final class OnDemandServingMode extends ServingMode {
     }
 
     /**
-     * The unique ID of a model to use. You can use the {@link #listModels(ListModelsRequest)
-     * listModels} API to list the available models.
+     * The ID of the on-demand model or routing profile to use. Use ListModels to list available
+     * models and ListRoutingProfiles to list available routing profiles.
+     *
+     * <p>For Chat, EmbedText, and RerankText, a region-only routing profile requires {@code
+     * <routing-profile-ocid>/<model-id>}. The routing profile must belong to the region receiving
+     * the request. The model ID selects the model for this request; it does not change the stored
+     * profile. The separator is the first {@code /} after the complete routing profile OCID. The
+     * remaining model ID is preserved, including any {@code /} characters. Do not URL-encode this
+     * value. A direct model ID, including a provider-qualified ID containing {@code /}, remains a
+     * direct model ID and is not interpreted as a routing profile reference.
+     *
+     * <p>Use a model-bound routing profile's OCID without a model suffix to select its stored
+     * model. A region-only profile without a model suffix, a model-bound profile with a model
+     * suffix, an empty suffix, and a suffix referencing another routing profile or a dedicated
+     * endpoint are invalid. The compound form is supported for Chat, EmbedText, and RerankText
+     * only; it does not enable unsupported API/model combinations or other operations using this
+     * serving mode. The profile's allowed regions constrain every execution attempt. Providing both
+     * a routing profile and the opc-genai-preferred-routing-regions header returns HTTP 400, even
+     * if their regions match. Existing profile READ and operation-specific model authorization
+     * still apply; the inference compartment is not replaced by the profile's compartment.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("modelId")
     private final String modelId;
 
     /**
-     * The unique ID of a model to use. You can use the {@link #listModels(ListModelsRequest)
-     * listModels} API to list the available models.
+     * The ID of the on-demand model or routing profile to use. Use ListModels to list available
+     * models and ListRoutingProfiles to list available routing profiles.
+     *
+     * <p>For Chat, EmbedText, and RerankText, a region-only routing profile requires {@code
+     * <routing-profile-ocid>/<model-id>}. The routing profile must belong to the region receiving
+     * the request. The model ID selects the model for this request; it does not change the stored
+     * profile. The separator is the first {@code /} after the complete routing profile OCID. The
+     * remaining model ID is preserved, including any {@code /} characters. Do not URL-encode this
+     * value. A direct model ID, including a provider-qualified ID containing {@code /}, remains a
+     * direct model ID and is not interpreted as a routing profile reference.
+     *
+     * <p>Use a model-bound routing profile's OCID without a model suffix to select its stored
+     * model. A region-only profile without a model suffix, a model-bound profile with a model
+     * suffix, an empty suffix, and a suffix referencing another routing profile or a dedicated
+     * endpoint are invalid. The compound form is supported for Chat, EmbedText, and RerankText
+     * only; it does not enable unsupported API/model combinations or other operations using this
+     * serving mode. The profile's allowed regions constrain every execution attempt. Providing both
+     * a routing profile and the opc-genai-preferred-routing-regions header returns HTTP 400, even
+     * if their regions match. Existing profile READ and operation-specific model authorization
+     * still apply; the inference compartment is not replaced by the profile's compartment.
      *
      * @return the value
      */

@@ -4,6 +4,7 @@
  */
 package com.oracle.bmc.http.client.jersey.internal;
 
+import com.oracle.bmc.http.client.jersey.internal.IdleConnectionMonitor.ShutdownHooks;
 import org.apache.http.conn.HttpClientConnectionManager;
 import org.apache.http.impl.conn.BasicHttpClientConnectionManager;
 import org.junit.After;
@@ -153,19 +154,19 @@ public class IdleConnectionMonitorShutdownHookTest {
     }
 
     private void assertRemovalFailureStillCleansUp(RuntimeException failure) throws Exception {
-        Runtime runtime = mock(Runtime.class);
+        ShutdownHooks shutdownHooks = mock(ShutdownHooks.class);
         HttpClientConnectionManager manager = new BasicHttpClientConnectionManager();
         IdleConnectionMonitor.registerConnectionManager(manager, 60, 60);
         IdleConnectionMonitor monitor = IdleConnectionMonitor.getInstance();
         Thread hook = monitor.getShutdownHook();
-        when(runtime.removeShutdownHook(hook)).thenThrow(failure);
+        when(shutdownHooks.removeShutdownHook(hook)).thenThrow(failure);
         try {
-            assertTrue(IdleConnectionMonitor.shutdown(runtime));
+            assertTrue(IdleConnectionMonitor.shutdown(shutdownHooks));
             assertNull(IdleConnectionMonitor.getInstance());
             assertNull(monitor.getShutdownHook());
             assertTrue(monitor.isIdleMonitorThreadShutdown());
             assertEquals(0, IdleConnectionMonitor.idleConnectionMonitorThreadSize());
-            verify(runtime).removeShutdownHook(hook);
+            verify(shutdownHooks).removeShutdownHook(hook);
             joinMonitor(monitor);
         } finally {
             Runtime.getRuntime().removeShutdownHook(hook);
@@ -175,22 +176,22 @@ public class IdleConnectionMonitorShutdownHookTest {
 
     @Test
     public void registrationFailureRollsBackBeforeWorkerStarts() {
-        Runtime runtime = mock(Runtime.class);
+        ShutdownHooks shutdownHooks = mock(ShutdownHooks.class);
         SecurityException failure = new SecurityException("Hook registration denied");
-        doThrow(failure).when(runtime).addShutdownHook(any(Thread.class));
+        doThrow(failure).when(shutdownHooks).addShutdownHook(any(Thread.class));
         IdleConnectionMonitor monitor = new IdleConnectionMonitor(60);
 
         assertSame(
                 failure,
                 assertThrows(
                         SecurityException.class,
-                        () -> IdleConnectionMonitor.startMonitor(monitor, runtime)));
+                        () -> IdleConnectionMonitor.startMonitor(monitor, shutdownHooks)));
 
         assertNull(IdleConnectionMonitor.getInstance());
         assertNull(monitor.getShutdownHook());
         assertEquals(Thread.State.NEW, monitor.getState());
         assertTrue(monitor.isIdleMonitorThreadShutdown());
-        verify(runtime, never()).removeShutdownHook(any(Thread.class));
+        verify(shutdownHooks, never()).removeShutdownHook(any(Thread.class));
     }
 
     @Test
@@ -210,7 +211,9 @@ public class IdleConnectionMonitorShutdownHookTest {
                 failure,
                 assertThrows(
                         OutOfMemoryError.class,
-                        () -> IdleConnectionMonitor.startMonitor(monitor, Runtime.getRuntime())));
+                        () ->
+                                IdleConnectionMonitor.startMonitor(
+                                        monitor, IdleConnectionMonitor.RUNTIME_SHUTDOWN_HOOKS)));
 
         assertNotNull(registeredHook.get());
         assertFalse(Runtime.getRuntime().removeShutdownHook(registeredHook.get()));

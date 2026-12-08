@@ -539,6 +539,15 @@ public final class CreateAutonomousDatabaseDetails extends CreateAutonomousDatab
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("vectorUserConfig")
+        private VectorUserConfig vectorUserConfig;
+
+        public Builder vectorUserConfig(VectorUserConfig vectorUserConfig) {
+            this.vectorUserConfig = vectorUserConfig;
+            this.__explicitlySet__.add("vectorUserConfig");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
@@ -600,7 +609,8 @@ public final class CreateAutonomousDatabaseDetails extends CreateAutonomousDatab
                             this.isBackupRetentionLocked,
                             this.secretId,
                             this.secretVersionNumber,
-                            this.transportableTablespace);
+                            this.transportableTablespace,
+                            this.vectorUserConfig);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -780,6 +790,9 @@ public final class CreateAutonomousDatabaseDetails extends CreateAutonomousDatab
             if (model.wasPropertyExplicitlySet("transportableTablespace")) {
                 this.transportableTablespace(model.getTransportableTablespace());
             }
+            if (model.wasPropertyExplicitlySet("vectorUserConfig")) {
+                this.vectorUserConfig(model.getVectorUserConfig());
+            }
             return this;
         }
     }
@@ -850,7 +863,8 @@ public final class CreateAutonomousDatabaseDetails extends CreateAutonomousDatab
             Boolean isBackupRetentionLocked,
             String secretId,
             Integer secretVersionNumber,
-            ImportTransportableTablespaceDetails transportableTablespace) {
+            ImportTransportableTablespaceDetails transportableTablespace,
+            VectorUserConfig vectorUserConfig) {
         super(
                 subscriptionId,
                 compartmentId,
@@ -908,6 +922,14 @@ public final class CreateAutonomousDatabaseDetails extends CreateAutonomousDatab
                 secretId,
                 secretVersionNumber,
                 transportableTablespace);
+        this.vectorUserConfig = vectorUserConfig;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("vectorUserConfig")
+    private final VectorUserConfig vectorUserConfig;
+
+    public VectorUserConfig getVectorUserConfig() {
+        return vectorUserConfig;
     }
 
     @Override
@@ -925,6 +947,7 @@ public final class CreateAutonomousDatabaseDetails extends CreateAutonomousDatab
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("CreateAutonomousDatabaseDetails(");
         sb.append("super=").append(super.toString(includeByteArrayContents));
+        sb.append(", vectorUserConfig=").append(String.valueOf(this.vectorUserConfig));
         sb.append(")");
         return sb.toString();
     }
@@ -939,13 +962,17 @@ public final class CreateAutonomousDatabaseDetails extends CreateAutonomousDatab
         }
 
         CreateAutonomousDatabaseDetails other = (CreateAutonomousDatabaseDetails) o;
-        return super.equals(other);
+        return java.util.Objects.equals(this.vectorUserConfig, other.vectorUserConfig)
+                && super.equals(other);
     }
 
     @Override
     public int hashCode() {
         final int PRIME = 59;
         int result = super.hashCode();
+        result =
+                (result * PRIME)
+                        + (this.vectorUserConfig == null ? 43 : this.vectorUserConfig.hashCode());
         return result;
     }
 }

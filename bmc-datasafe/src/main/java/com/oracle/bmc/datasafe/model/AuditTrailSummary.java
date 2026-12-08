@@ -34,6 +34,7 @@ public final class AuditTrailSummary
         "trailLocation",
         "compartmentId",
         "targetId",
+        "targetType",
         "lifecycleState",
         "lifecycleDetails",
         "isAutoPurgeEnabled",
@@ -53,6 +54,7 @@ public final class AuditTrailSummary
             String trailLocation,
             String compartmentId,
             String targetId,
+            AuditTrail.TargetType targetType,
             AuditTrailLifecycleState lifecycleState,
             String lifecycleDetails,
             Boolean isAutoPurgeEnabled,
@@ -71,6 +73,7 @@ public final class AuditTrailSummary
         this.trailLocation = trailLocation;
         this.compartmentId = compartmentId;
         this.targetId = targetId;
+        this.targetType = targetType;
         this.lifecycleState = lifecycleState;
         this.lifecycleDetails = lifecycleDetails;
         this.isAutoPurgeEnabled = isAutoPurgeEnabled;
@@ -221,12 +224,16 @@ public final class AuditTrailSummary
             this.__explicitlySet__.add("compartmentId");
             return this;
         }
-        /** The OCID of the Data Safe target for which the audit trail is created. */
+        /**
+         * The OCID of the target database or target database group for which the audit trail is
+         * created.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("targetId")
         private String targetId;
 
         /**
-         * The OCID of the Data Safe target for which the audit trail is created.
+         * The OCID of the target database or target database group for which the audit trail is
+         * created.
          *
          * @param targetId the value to set
          * @return this builder
@@ -234,6 +241,21 @@ public final class AuditTrailSummary
         public Builder targetId(String targetId) {
             this.targetId = targetId;
             this.__explicitlySet__.add("targetId");
+            return this;
+        }
+        /** The resource type that is represented by the audit trail. */
+        @com.fasterxml.jackson.annotation.JsonProperty("targetType")
+        private AuditTrail.TargetType targetType;
+
+        /**
+         * The resource type that is represented by the audit trail.
+         *
+         * @param targetType the value to set
+         * @return this builder
+         */
+        public Builder targetType(AuditTrail.TargetType targetType) {
+            this.targetType = targetType;
+            this.__explicitlySet__.add("targetType");
             return this;
         }
         /** The current state of the audit trail. */
@@ -391,6 +413,7 @@ public final class AuditTrailSummary
                             this.trailLocation,
                             this.compartmentId,
                             this.targetId,
+                            this.targetType,
                             this.lifecycleState,
                             this.lifecycleDetails,
                             this.isAutoPurgeEnabled,
@@ -435,6 +458,9 @@ public final class AuditTrailSummary
             }
             if (model.wasPropertyExplicitlySet("targetId")) {
                 this.targetId(model.getTargetId());
+            }
+            if (model.wasPropertyExplicitlySet("targetType")) {
+                this.targetType(model.getTargetType());
             }
             if (model.wasPropertyExplicitlySet("lifecycleState")) {
                 this.lifecycleState(model.getLifecycleState());
@@ -591,17 +617,34 @@ public final class AuditTrailSummary
         return compartmentId;
     }
 
-    /** The OCID of the Data Safe target for which the audit trail is created. */
+    /**
+     * The OCID of the target database or target database group for which the audit trail is
+     * created.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("targetId")
     private final String targetId;
 
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is
+     * created.
      *
      * @return the value
      */
     public String getTargetId() {
         return targetId;
+    }
+
+    /** The resource type that is represented by the audit trail. */
+    @com.fasterxml.jackson.annotation.JsonProperty("targetType")
+    private final AuditTrail.TargetType targetType;
+
+    /**
+     * The resource type that is represented by the audit trail.
+     *
+     * @return the value
+     */
+    public AuditTrail.TargetType getTargetType() {
+        return targetType;
     }
 
     /** The current state of the audit trail. */
@@ -752,6 +795,7 @@ public final class AuditTrailSummary
         sb.append(", trailLocation=").append(String.valueOf(this.trailLocation));
         sb.append(", compartmentId=").append(String.valueOf(this.compartmentId));
         sb.append(", targetId=").append(String.valueOf(this.targetId));
+        sb.append(", targetType=").append(String.valueOf(this.targetType));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(", lifecycleDetails=").append(String.valueOf(this.lifecycleDetails));
         sb.append(", isAutoPurgeEnabled=").append(String.valueOf(this.isAutoPurgeEnabled));
@@ -784,6 +828,7 @@ public final class AuditTrailSummary
                 && java.util.Objects.equals(this.trailLocation, other.trailLocation)
                 && java.util.Objects.equals(this.compartmentId, other.compartmentId)
                 && java.util.Objects.equals(this.targetId, other.targetId)
+                && java.util.Objects.equals(this.targetType, other.targetType)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
                 && java.util.Objects.equals(this.lifecycleDetails, other.lifecycleDetails)
                 && java.util.Objects.equals(this.isAutoPurgeEnabled, other.isAutoPurgeEnabled)
@@ -815,6 +860,7 @@ public final class AuditTrailSummary
                 (result * PRIME)
                         + (this.compartmentId == null ? 43 : this.compartmentId.hashCode());
         result = (result * PRIME) + (this.targetId == null ? 43 : this.targetId.hashCode());
+        result = (result * PRIME) + (this.targetType == null ? 43 : this.targetType.hashCode());
         result =
                 (result * PRIME)
                         + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());

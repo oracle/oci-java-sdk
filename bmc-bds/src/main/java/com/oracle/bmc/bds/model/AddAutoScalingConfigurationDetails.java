@@ -29,6 +29,7 @@ public final class AddAutoScalingConfigurationDetails
             Boolean isEnabled,
             String clusterAdminPassword,
             String secretId,
+            String shape,
             AutoScalePolicy policy,
             AddAutoScalePolicyDetails policyDetails) {
         super();
@@ -38,6 +39,7 @@ public final class AddAutoScalingConfigurationDetails
         this.clusterAdminPassword =
                 clusterAdminPassword != null ? clusterAdminPassword.toCharArray() : null;
         this.secretId = secretId;
+        this.shape = shape;
         this.policy = policy;
         this.policyDetails = policyDetails;
     }
@@ -50,6 +52,7 @@ public final class AddAutoScalingConfigurationDetails
         "isEnabled",
         "clusterAdminPassword",
         "secretId",
+        "shape",
         "policy",
         "policyDetails"
     })
@@ -59,6 +62,7 @@ public final class AddAutoScalingConfigurationDetails
             Boolean isEnabled,
             char[] clusterAdminPassword,
             String secretId,
+            String shape,
             AutoScalePolicy policy,
             AddAutoScalePolicyDetails policyDetails) {
         super();
@@ -67,6 +71,7 @@ public final class AddAutoScalingConfigurationDetails
         this.isEnabled = isEnabled;
         this.clusterAdminPassword = clusterAdminPassword;
         this.secretId = secretId;
+        this.shape = shape;
         this.policy = policy;
         this.policyDetails = policyDetails;
     }
@@ -163,6 +168,21 @@ public final class AddAutoScalingConfigurationDetails
             this.__explicitlySet__.add("secretId");
             return this;
         }
+        /** Shape to be used for autoscale */
+        @com.fasterxml.jackson.annotation.JsonProperty("shape")
+        private String shape;
+
+        /**
+         * Shape to be used for autoscale
+         *
+         * @param shape the value to set
+         * @return this builder
+         */
+        public Builder shape(String shape) {
+            this.shape = shape;
+            this.__explicitlySet__.add("shape");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonProperty("policy")
         private AutoScalePolicy policy;
@@ -193,6 +213,7 @@ public final class AddAutoScalingConfigurationDetails
                             this.isEnabled,
                             this.clusterAdminPassword,
                             this.secretId,
+                            this.shape,
                             this.policy,
                             this.policyDetails);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -217,6 +238,9 @@ public final class AddAutoScalingConfigurationDetails
             }
             if (model.wasPropertyExplicitlySet("secretId")) {
                 this.secretId(model.getSecretId());
+            }
+            if (model.wasPropertyExplicitlySet("shape")) {
+                this.shape(model.getShape());
             }
             if (model.wasPropertyExplicitlySet("policy")) {
                 this.policy(model.getPolicy());
@@ -323,6 +347,19 @@ public final class AddAutoScalingConfigurationDetails
         return secretId;
     }
 
+    /** Shape to be used for autoscale */
+    @com.fasterxml.jackson.annotation.JsonProperty("shape")
+    private final String shape;
+
+    /**
+     * Shape to be used for autoscale
+     *
+     * @return the value
+     */
+    public String getShape() {
+        return shape;
+    }
+
     @com.fasterxml.jackson.annotation.JsonProperty("policy")
     private final AutoScalePolicy policy;
 
@@ -357,6 +394,7 @@ public final class AddAutoScalingConfigurationDetails
         sb.append(", isEnabled=").append(String.valueOf(this.isEnabled));
         sb.append(", clusterAdminPassword=").append("<redacted>");
         sb.append(", secretId=").append(String.valueOf(this.secretId));
+        sb.append(", shape=").append(String.valueOf(this.shape));
         sb.append(", policy=").append(String.valueOf(this.policy));
         sb.append(", policyDetails=").append(String.valueOf(this.policyDetails));
         sb.append(")");
@@ -378,6 +416,7 @@ public final class AddAutoScalingConfigurationDetails
                 && java.util.Objects.equals(this.isEnabled, other.isEnabled)
                 && java.util.Objects.equals(this.clusterAdminPassword, other.clusterAdminPassword)
                 && java.util.Objects.equals(this.secretId, other.secretId)
+                && java.util.Objects.equals(this.shape, other.shape)
                 && java.util.Objects.equals(this.policy, other.policy)
                 && java.util.Objects.equals(this.policyDetails, other.policyDetails)
                 && super.equals(other);
@@ -396,6 +435,7 @@ public final class AddAutoScalingConfigurationDetails
                                 ? 43
                                 : this.clusterAdminPassword.hashCode());
         result = (result * PRIME) + (this.secretId == null ? 43 : this.secretId.hashCode());
+        result = (result * PRIME) + (this.shape == null ? 43 : this.shape.hashCode());
         result = (result * PRIME) + (this.policy == null ? 43 : this.policy.hashCode());
         result =
                 (result * PRIME)

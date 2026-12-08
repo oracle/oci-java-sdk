@@ -990,6 +990,38 @@ public class LoadBalancerAsyncClient extends com.oracle.bmc.http.internal.BaseAs
     }
 
     @Override
+    public java.util.concurrent.Future<GetIcmpConfigResponse> getIcmpConfig(
+            GetIcmpConfigRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<GetIcmpConfigRequest, GetIcmpConfigResponse>
+                    handler) {
+
+        Validate.notBlank(request.getLoadBalancerId(), "loadBalancerId must not be blank");
+
+        return clientCall(request, GetIcmpConfigResponse::builder)
+                .logger(LOG, "getIcmpConfig")
+                .serviceDetails(
+                        "LoadBalancer",
+                        "GetIcmpConfig",
+                        "https://docs.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancer/GetIcmpConfig")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetIcmpConfigRequest::builder)
+                .basePath("/20170115")
+                .appendPathParam("loadBalancers")
+                .appendPathParam(request.getLoadBalancerId())
+                .appendPathParam("icmpConfig")
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("if-none-match", request.getIfNoneMatch())
+                .handleBody(
+                        com.oracle.bmc.loadbalancer.model.IcmpConfig.class,
+                        GetIcmpConfigResponse.Builder::icmpConfig)
+                .handleResponseHeaderString(
+                        "opc-request-id", GetIcmpConfigResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("eTag", GetIcmpConfigResponse.Builder::eTag)
+                .callAsync(handler);
+    }
+
+    @Override
     public java.util.concurrent.Future<GetLoadBalancerResponse> getLoadBalancer(
             GetLoadBalancerRequest request,
             final com.oracle.bmc.responses.AsyncHandler<
@@ -1876,6 +1908,41 @@ public class LoadBalancerAsyncClient extends com.oracle.bmc.http.internal.BaseAs
                         "opc-work-request-id", UpdateHostnameResponse.Builder::opcWorkRequestId)
                 .handleResponseHeaderString(
                         "opc-request-id", UpdateHostnameResponse.Builder::opcRequestId)
+                .callAsync(handler);
+    }
+
+    @Override
+    public java.util.concurrent.Future<UpdateIcmpConfigResponse> updateIcmpConfig(
+            UpdateIcmpConfigRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<
+                            UpdateIcmpConfigRequest, UpdateIcmpConfigResponse>
+                    handler) {
+
+        Validate.notBlank(request.getLoadBalancerId(), "loadBalancerId must not be blank");
+        Objects.requireNonNull(
+                request.getUpdateIcmpConfigDetails(), "updateIcmpConfigDetails is required");
+
+        return clientCall(request, UpdateIcmpConfigResponse::builder)
+                .logger(LOG, "updateIcmpConfig")
+                .serviceDetails(
+                        "LoadBalancer",
+                        "UpdateIcmpConfig",
+                        "https://docs.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancer/UpdateIcmpConfig")
+                .method(com.oracle.bmc.http.client.Method.PUT)
+                .requestBuilder(UpdateIcmpConfigRequest::builder)
+                .basePath("/20170115")
+                .appendPathParam("loadBalancers")
+                .appendPathParam(request.getLoadBalancerId())
+                .appendPathParam("icmpConfig")
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("if-match", request.getIfMatch())
+                .hasBody()
+                .handleResponseHeaderString(
+                        "opc-work-request-id", UpdateIcmpConfigResponse.Builder::opcWorkRequestId)
+                .handleResponseHeaderString(
+                        "opc-request-id", UpdateIcmpConfigResponse.Builder::opcRequestId)
                 .callAsync(handler);
     }
 

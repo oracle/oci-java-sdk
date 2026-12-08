@@ -254,7 +254,7 @@ public class IdleConnectionMonitorConcurrencyTest {
         IdleConnectionMonitor monitor = new IdleConnectionMonitor(1);
         IdleConnectionMonitor.instance = monitor;
         IdleConnectionMonitor.registerConnectionManager(manager, 1, 60);
-        IdleConnectionMonitor.startMonitor(monitor, Runtime.getRuntime());
+        IdleConnectionMonitor.startMonitor(monitor, IdleConnectionMonitor.RUNTIME_SHUTDOWN_HOOKS);
         Thread hook = monitor.getShutdownHook();
         Thread shutdownThread =
                 new Thread(

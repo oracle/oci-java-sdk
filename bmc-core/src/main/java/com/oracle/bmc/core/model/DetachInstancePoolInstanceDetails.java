@@ -23,13 +23,22 @@ package com.oracle.bmc.core.model;
 public final class DetachInstancePoolInstanceDetails
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"instanceId", "isDecrementSize", "isAutoTerminate"})
+    @java.beans.ConstructorProperties({
+        "instanceId",
+        "isDecrementSize",
+        "isAutoTerminate",
+        "detachMode"
+    })
     public DetachInstancePoolInstanceDetails(
-            String instanceId, Boolean isDecrementSize, Boolean isAutoTerminate) {
+            String instanceId,
+            Boolean isDecrementSize,
+            Boolean isAutoTerminate,
+            DetachMode detachMode) {
         super();
         this.instanceId = instanceId;
         this.isDecrementSize = isDecrementSize;
         this.isAutoTerminate = isAutoTerminate;
+        this.detachMode = detachMode;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -95,6 +104,27 @@ public final class DetachInstancePoolInstanceDetails
             this.__explicitlySet__.add("isAutoTerminate");
             return this;
         }
+        /**
+         * The detach mode. {@code STANDARD} preserves the existing detach behavior. {@code
+         * RECOVERY} permits recovery detach for an enabled tenancy and an eligible non-running pool
+         * instance. Default is {@code STANDARD}.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("detachMode")
+        private DetachMode detachMode;
+
+        /**
+         * The detach mode. {@code STANDARD} preserves the existing detach behavior. {@code
+         * RECOVERY} permits recovery detach for an enabled tenancy and an eligible non-running pool
+         * instance. Default is {@code STANDARD}.
+         *
+         * @param detachMode the value to set
+         * @return this builder
+         */
+        public Builder detachMode(DetachMode detachMode) {
+            this.detachMode = detachMode;
+            this.__explicitlySet__.add("detachMode");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -102,7 +132,10 @@ public final class DetachInstancePoolInstanceDetails
         public DetachInstancePoolInstanceDetails build() {
             DetachInstancePoolInstanceDetails model =
                     new DetachInstancePoolInstanceDetails(
-                            this.instanceId, this.isDecrementSize, this.isAutoTerminate);
+                            this.instanceId,
+                            this.isDecrementSize,
+                            this.isAutoTerminate,
+                            this.detachMode);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -119,6 +152,9 @@ public final class DetachInstancePoolInstanceDetails
             }
             if (model.wasPropertyExplicitlySet("isAutoTerminate")) {
                 this.isAutoTerminate(model.getIsAutoTerminate());
+            }
+            if (model.wasPropertyExplicitlySet("detachMode")) {
+                this.detachMode(model.getDetachMode());
             }
             return this;
         }
@@ -188,6 +224,62 @@ public final class DetachInstancePoolInstanceDetails
         return isAutoTerminate;
     }
 
+    /**
+     * The detach mode. {@code STANDARD} preserves the existing detach behavior. {@code RECOVERY}
+     * permits recovery detach for an enabled tenancy and an eligible non-running pool instance.
+     * Default is {@code STANDARD}.
+     */
+    public enum DetachMode implements com.oracle.bmc.http.internal.BmcEnum {
+        Standard("STANDARD"),
+        Recovery("RECOVERY"),
+        ;
+
+        private final String value;
+        private static java.util.Map<String, DetachMode> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (DetachMode v : DetachMode.values()) {
+                map.put(v.getValue(), v);
+            }
+        }
+
+        DetachMode(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static DetachMode create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            throw new IllegalArgumentException("Invalid DetachMode: " + key);
+        }
+    };
+    /**
+     * The detach mode. {@code STANDARD} preserves the existing detach behavior. {@code RECOVERY}
+     * permits recovery detach for an enabled tenancy and an eligible non-running pool instance.
+     * Default is {@code STANDARD}.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("detachMode")
+    private final DetachMode detachMode;
+
+    /**
+     * The detach mode. {@code STANDARD} preserves the existing detach behavior. {@code RECOVERY}
+     * permits recovery detach for an enabled tenancy and an eligible non-running pool instance.
+     * Default is {@code STANDARD}.
+     *
+     * @return the value
+     */
+    public DetachMode getDetachMode() {
+        return detachMode;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -206,6 +298,7 @@ public final class DetachInstancePoolInstanceDetails
         sb.append("instanceId=").append(String.valueOf(this.instanceId));
         sb.append(", isDecrementSize=").append(String.valueOf(this.isDecrementSize));
         sb.append(", isAutoTerminate=").append(String.valueOf(this.isAutoTerminate));
+        sb.append(", detachMode=").append(String.valueOf(this.detachMode));
         sb.append(")");
         return sb.toString();
     }
@@ -223,6 +316,7 @@ public final class DetachInstancePoolInstanceDetails
         return java.util.Objects.equals(this.instanceId, other.instanceId)
                 && java.util.Objects.equals(this.isDecrementSize, other.isDecrementSize)
                 && java.util.Objects.equals(this.isAutoTerminate, other.isAutoTerminate)
+                && java.util.Objects.equals(this.detachMode, other.detachMode)
                 && super.equals(other);
     }
 
@@ -237,6 +331,7 @@ public final class DetachInstancePoolInstanceDetails
         result =
                 (result * PRIME)
                         + (this.isAutoTerminate == null ? 43 : this.isAutoTerminate.hashCode());
+        result = (result * PRIME) + (this.detachMode == null ? 43 : this.detachMode.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

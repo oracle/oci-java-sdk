@@ -30,6 +30,7 @@ public final class CreateSecurityPolicyDeploymentDetails
         "targetId",
         "targetType",
         "securityPolicyId",
+        "overridePolicyConditions",
         "freeformTags",
         "definedTags"
     })
@@ -40,6 +41,8 @@ public final class CreateSecurityPolicyDeploymentDetails
             String targetId,
             SecurityPolicyDeployment.TargetType targetType,
             String securityPolicyId,
+            java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                    overridePolicyConditions,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
@@ -49,6 +52,7 @@ public final class CreateSecurityPolicyDeploymentDetails
         this.targetId = targetId;
         this.targetType = targetType;
         this.securityPolicyId = securityPolicyId;
+        this.overridePolicyConditions = overridePolicyConditions;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -154,6 +158,26 @@ public final class CreateSecurityPolicyDeploymentDetails
             return this;
         }
         /**
+         * Specifies the policy conditions that can be overridden on the target during deployment.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("overridePolicyConditions")
+        private java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                overridePolicyConditions;
+
+        /**
+         * Specifies the policy conditions that can be overridden on the target during deployment.
+         *
+         * @param overridePolicyConditions the value to set
+         * @return this builder
+         */
+        public Builder overridePolicyConditions(
+                java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+                        overridePolicyConditions) {
+            this.overridePolicyConditions = overridePolicyConditions;
+            this.__explicitlySet__.add("overridePolicyConditions");
+            return this;
+        }
+        /**
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
          * name, type, or namespace. For more information, see [Resource
          * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
@@ -215,6 +239,7 @@ public final class CreateSecurityPolicyDeploymentDetails
                             this.targetId,
                             this.targetType,
                             this.securityPolicyId,
+                            this.overridePolicyConditions,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -242,6 +267,9 @@ public final class CreateSecurityPolicyDeploymentDetails
             }
             if (model.wasPropertyExplicitlySet("securityPolicyId")) {
                 this.securityPolicyId(model.getSecurityPolicyId());
+            }
+            if (model.wasPropertyExplicitlySet("overridePolicyConditions")) {
+                this.overridePolicyConditions(model.getOverridePolicyConditions());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -348,6 +376,21 @@ public final class CreateSecurityPolicyDeploymentDetails
         return securityPolicyId;
     }
 
+    /** Specifies the policy conditions that can be overridden on the target during deployment. */
+    @com.fasterxml.jackson.annotation.JsonProperty("overridePolicyConditions")
+    private final java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+            overridePolicyConditions;
+
+    /**
+     * Specifies the policy conditions that can be overridden on the target during deployment.
+     *
+     * @return the value
+     */
+    public java.util.List<SecurityPolicyDeploymentOverridePolicyCondition>
+            getOverridePolicyConditions() {
+        return overridePolicyConditions;
+    }
+
     /**
      * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
      * name, type, or namespace. For more information, see [Resource
@@ -413,6 +456,8 @@ public final class CreateSecurityPolicyDeploymentDetails
         sb.append(", targetId=").append(String.valueOf(this.targetId));
         sb.append(", targetType=").append(String.valueOf(this.targetType));
         sb.append(", securityPolicyId=").append(String.valueOf(this.securityPolicyId));
+        sb.append(", overridePolicyConditions=")
+                .append(String.valueOf(this.overridePolicyConditions));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -435,6 +480,8 @@ public final class CreateSecurityPolicyDeploymentDetails
                 && java.util.Objects.equals(this.targetId, other.targetId)
                 && java.util.Objects.equals(this.targetType, other.targetType)
                 && java.util.Objects.equals(this.securityPolicyId, other.securityPolicyId)
+                && java.util.Objects.equals(
+                        this.overridePolicyConditions, other.overridePolicyConditions)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -454,6 +501,11 @@ public final class CreateSecurityPolicyDeploymentDetails
         result =
                 (result * PRIME)
                         + (this.securityPolicyId == null ? 43 : this.securityPolicyId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.overridePolicyConditions == null
+                                ? 43
+                                : this.overridePolicyConditions.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

@@ -27,6 +27,7 @@ public final class AutoScalingConfigurationSummary
         "id",
         "displayName",
         "lifecycleState",
+        "shape",
         "nodeType",
         "timeCreated",
         "timeUpdated",
@@ -37,6 +38,7 @@ public final class AutoScalingConfigurationSummary
             String id,
             String displayName,
             AutoScalingConfiguration.LifecycleState lifecycleState,
+            String shape,
             Node.NodeType nodeType,
             java.util.Date timeCreated,
             java.util.Date timeUpdated,
@@ -46,6 +48,7 @@ public final class AutoScalingConfigurationSummary
         this.id = id;
         this.displayName = displayName;
         this.lifecycleState = lifecycleState;
+        this.shape = shape;
         this.nodeType = nodeType;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
@@ -102,6 +105,21 @@ public final class AutoScalingConfigurationSummary
         public Builder lifecycleState(AutoScalingConfiguration.LifecycleState lifecycleState) {
             this.lifecycleState = lifecycleState;
             this.__explicitlySet__.add("lifecycleState");
+            return this;
+        }
+        /** Shape to be used for autoscale */
+        @com.fasterxml.jackson.annotation.JsonProperty("shape")
+        private String shape;
+
+        /**
+         * Shape to be used for autoscale
+         *
+         * @param shape the value to set
+         * @return this builder
+         */
+        public Builder shape(String shape) {
+            this.shape = shape;
+            this.__explicitlySet__.add("shape");
             return this;
         }
         /**
@@ -185,6 +203,7 @@ public final class AutoScalingConfigurationSummary
                             this.id,
                             this.displayName,
                             this.lifecycleState,
+                            this.shape,
                             this.nodeType,
                             this.timeCreated,
                             this.timeUpdated,
@@ -206,6 +225,9 @@ public final class AutoScalingConfigurationSummary
             }
             if (model.wasPropertyExplicitlySet("lifecycleState")) {
                 this.lifecycleState(model.getLifecycleState());
+            }
+            if (model.wasPropertyExplicitlySet("shape")) {
+                this.shape(model.getShape());
             }
             if (model.wasPropertyExplicitlySet("nodeType")) {
                 this.nodeType(model.getNodeType());
@@ -276,6 +298,19 @@ public final class AutoScalingConfigurationSummary
      */
     public AutoScalingConfiguration.LifecycleState getLifecycleState() {
         return lifecycleState;
+    }
+
+    /** Shape to be used for autoscale */
+    @com.fasterxml.jackson.annotation.JsonProperty("shape")
+    private final String shape;
+
+    /**
+     * Shape to be used for autoscale
+     *
+     * @return the value
+     */
+    public String getShape() {
+        return shape;
     }
 
     /**
@@ -357,6 +392,7 @@ public final class AutoScalingConfigurationSummary
         sb.append("id=").append(String.valueOf(this.id));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
+        sb.append(", shape=").append(String.valueOf(this.shape));
         sb.append(", nodeType=").append(String.valueOf(this.nodeType));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
@@ -379,6 +415,7 @@ public final class AutoScalingConfigurationSummary
         return java.util.Objects.equals(this.id, other.id)
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
+                && java.util.Objects.equals(this.shape, other.shape)
                 && java.util.Objects.equals(this.nodeType, other.nodeType)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
@@ -396,6 +433,7 @@ public final class AutoScalingConfigurationSummary
         result =
                 (result * PRIME)
                         + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());
+        result = (result * PRIME) + (this.shape == null ? 43 : this.shape.hashCode());
         result = (result * PRIME) + (this.nodeType == null ? 43 : this.nodeType.hashCode());
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());

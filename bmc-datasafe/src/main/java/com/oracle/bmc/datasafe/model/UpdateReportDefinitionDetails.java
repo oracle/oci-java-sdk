@@ -30,6 +30,7 @@ public final class UpdateReportDefinitionDetails
         "columnFilters",
         "columnSortings",
         "summary",
+        "attestations",
         "freeformTags",
         "definedTags"
     })
@@ -40,6 +41,7 @@ public final class UpdateReportDefinitionDetails
             java.util.List<ColumnFilter> columnFilters,
             java.util.List<ColumnSorting> columnSortings,
             java.util.List<Summary> summary,
+            java.util.List<ReportDefinitionAttestation> attestations,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
@@ -49,6 +51,7 @@ public final class UpdateReportDefinitionDetails
         this.columnFilters = columnFilters;
         this.columnSortings = columnSortings;
         this.summary = summary;
+        this.attestations = attestations;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -173,6 +176,21 @@ public final class UpdateReportDefinitionDetails
             this.__explicitlySet__.add("summary");
             return this;
         }
+        /** Ordered attestation statements to persist with the report definition. */
+        @com.fasterxml.jackson.annotation.JsonProperty("attestations")
+        private java.util.List<ReportDefinitionAttestation> attestations;
+
+        /**
+         * Ordered attestation statements to persist with the report definition.
+         *
+         * @param attestations the value to set
+         * @return this builder
+         */
+        public Builder attestations(java.util.List<ReportDefinitionAttestation> attestations) {
+            this.attestations = attestations;
+            this.__explicitlySet__.add("attestations");
+            return this;
+        }
         /**
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
          * name, type, or namespace. For more information, see [Resource
@@ -235,6 +253,7 @@ public final class UpdateReportDefinitionDetails
                             this.columnFilters,
                             this.columnSortings,
                             this.summary,
+                            this.attestations,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -262,6 +281,9 @@ public final class UpdateReportDefinitionDetails
             }
             if (model.wasPropertyExplicitlySet("summary")) {
                 this.summary(model.getSummary());
+            }
+            if (model.wasPropertyExplicitlySet("attestations")) {
+                this.attestations(model.getAttestations());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -388,6 +410,19 @@ public final class UpdateReportDefinitionDetails
         return summary;
     }
 
+    /** Ordered attestation statements to persist with the report definition. */
+    @com.fasterxml.jackson.annotation.JsonProperty("attestations")
+    private final java.util.List<ReportDefinitionAttestation> attestations;
+
+    /**
+     * Ordered attestation statements to persist with the report definition.
+     *
+     * @return the value
+     */
+    public java.util.List<ReportDefinitionAttestation> getAttestations() {
+        return attestations;
+    }
+
     /**
      * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
      * name, type, or namespace. For more information, see [Resource
@@ -453,6 +488,7 @@ public final class UpdateReportDefinitionDetails
         sb.append(", columnFilters=").append(String.valueOf(this.columnFilters));
         sb.append(", columnSortings=").append(String.valueOf(this.columnSortings));
         sb.append(", summary=").append(String.valueOf(this.summary));
+        sb.append(", attestations=").append(String.valueOf(this.attestations));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -475,6 +511,7 @@ public final class UpdateReportDefinitionDetails
                 && java.util.Objects.equals(this.columnFilters, other.columnFilters)
                 && java.util.Objects.equals(this.columnSortings, other.columnSortings)
                 && java.util.Objects.equals(this.summary, other.summary)
+                && java.util.Objects.equals(this.attestations, other.attestations)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -494,6 +531,7 @@ public final class UpdateReportDefinitionDetails
                 (result * PRIME)
                         + (this.columnSortings == null ? 43 : this.columnSortings.hashCode());
         result = (result * PRIME) + (this.summary == null ? 43 : this.summary.hashCode());
+        result = (result * PRIME) + (this.attestations == null ? 43 : this.attestations.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

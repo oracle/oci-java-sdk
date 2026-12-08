@@ -57,6 +57,24 @@ public class ListProtectedDatabasesRequest
     public String getRecoveryServiceSubnetId() {
         return recoveryServiceSubnetId;
     }
+    /** A filter to return only the resources that match the specified health. */
+    private com.oracle.bmc.recovery.model.Health health;
+
+    /** A filter to return only the resources that match the specified health. */
+    public com.oracle.bmc.recovery.model.Health getHealth() {
+        return health;
+    }
+    /**
+     * Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+     */
+    private Boolean isRedoLogsEnabled;
+
+    /**
+     * Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+     */
+    public Boolean getIsRedoLogsEnabled() {
+        return isRedoLogsEnabled;
+    }
     /** Filter for cloud location of protected database. */
     private com.oracle.bmc.recovery.model.BackupCloudLocation backupCloudLocation;
 
@@ -251,6 +269,38 @@ public class ListProtectedDatabasesRequest
             return this;
         }
 
+        /** A filter to return only the resources that match the specified health. */
+        private com.oracle.bmc.recovery.model.Health health = null;
+
+        /**
+         * A filter to return only the resources that match the specified health.
+         *
+         * @param health the value to set
+         * @return this builder instance
+         */
+        public Builder health(com.oracle.bmc.recovery.model.Health health) {
+            this.health = health;
+            return this;
+        }
+
+        /**
+         * Optional filter to return only resources whose isRedoLogsEnabled matches the specified
+         * value.
+         */
+        private Boolean isRedoLogsEnabled = null;
+
+        /**
+         * Optional filter to return only resources whose isRedoLogsEnabled matches the specified
+         * value.
+         *
+         * @param isRedoLogsEnabled the value to set
+         * @return this builder instance
+         */
+        public Builder isRedoLogsEnabled(Boolean isRedoLogsEnabled) {
+            this.isRedoLogsEnabled = isRedoLogsEnabled;
+            return this;
+        }
+
         /** Filter for cloud location of protected database. */
         private com.oracle.bmc.recovery.model.BackupCloudLocation backupCloudLocation = null;
 
@@ -388,6 +438,8 @@ public class ListProtectedDatabasesRequest
             id(o.getId());
             protectionPolicyId(o.getProtectionPolicyId());
             recoveryServiceSubnetId(o.getRecoveryServiceSubnetId());
+            health(o.getHealth());
+            isRedoLogsEnabled(o.getIsRedoLogsEnabled());
             backupCloudLocation(o.getBackupCloudLocation());
             limit(o.getLimit());
             page(o.getPage());
@@ -434,6 +486,8 @@ public class ListProtectedDatabasesRequest
             request.id = id;
             request.protectionPolicyId = protectionPolicyId;
             request.recoveryServiceSubnetId = recoveryServiceSubnetId;
+            request.health = health;
+            request.isRedoLogsEnabled = isRedoLogsEnabled;
             request.backupCloudLocation = backupCloudLocation;
             request.limit = limit;
             request.page = page;
@@ -442,8 +496,8 @@ public class ListProtectedDatabasesRequest
             request.opcRequestId = opcRequestId;
             return request;
             // new ListProtectedDatabasesRequest(compartmentId, lifecycleState, displayName, id,
-            // protectionPolicyId, recoveryServiceSubnetId, backupCloudLocation, limit, page,
-            // sortOrder, sortBy, opcRequestId);
+            // protectionPolicyId, recoveryServiceSubnetId, health, isRedoLogsEnabled,
+            // backupCloudLocation, limit, page, sortOrder, sortBy, opcRequestId);
         }
     }
 
@@ -460,6 +514,8 @@ public class ListProtectedDatabasesRequest
                 .id(id)
                 .protectionPolicyId(protectionPolicyId)
                 .recoveryServiceSubnetId(recoveryServiceSubnetId)
+                .health(health)
+                .isRedoLogsEnabled(isRedoLogsEnabled)
                 .backupCloudLocation(backupCloudLocation)
                 .limit(limit)
                 .page(page)
@@ -488,6 +544,8 @@ public class ListProtectedDatabasesRequest
         sb.append(",id=").append(String.valueOf(this.id));
         sb.append(",protectionPolicyId=").append(String.valueOf(this.protectionPolicyId));
         sb.append(",recoveryServiceSubnetId=").append(String.valueOf(this.recoveryServiceSubnetId));
+        sb.append(",health=").append(String.valueOf(this.health));
+        sb.append(",isRedoLogsEnabled=").append(String.valueOf(this.isRedoLogsEnabled));
         sb.append(",backupCloudLocation=").append(String.valueOf(this.backupCloudLocation));
         sb.append(",limit=").append(String.valueOf(this.limit));
         sb.append(",page=").append(String.valueOf(this.page));
@@ -516,6 +574,8 @@ public class ListProtectedDatabasesRequest
                 && java.util.Objects.equals(this.protectionPolicyId, other.protectionPolicyId)
                 && java.util.Objects.equals(
                         this.recoveryServiceSubnetId, other.recoveryServiceSubnetId)
+                && java.util.Objects.equals(this.health, other.health)
+                && java.util.Objects.equals(this.isRedoLogsEnabled, other.isRedoLogsEnabled)
                 && java.util.Objects.equals(this.backupCloudLocation, other.backupCloudLocation)
                 && java.util.Objects.equals(this.limit, other.limit)
                 && java.util.Objects.equals(this.page, other.page)
@@ -546,6 +606,10 @@ public class ListProtectedDatabasesRequest
                         + (this.recoveryServiceSubnetId == null
                                 ? 43
                                 : this.recoveryServiceSubnetId.hashCode());
+        result = (result * PRIME) + (this.health == null ? 43 : this.health.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.isRedoLogsEnabled == null ? 43 : this.isRedoLogsEnabled.hashCode());
         result =
                 (result * PRIME)
                         + (this.backupCloudLocation == null

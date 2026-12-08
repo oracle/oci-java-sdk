@@ -156,6 +156,7 @@ public class GenerativeAiInferenceAsyncClient extends com.oracle.bmc.http.intern
                 .accept("application/json, text/event-stream")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("opc-guardrail-metadata", request.getOpcGuardrailMetadata())
                 .hasBody()
                 .handleBody(
                         com.oracle.bmc.generativeaiinference.model.ChatResult.class,

@@ -5,7 +5,8 @@
 package com.oracle.bmc.generativeaiinference.model;
 
 /**
- * Usage statistics for the completion request. <br>
+ * Token usage statistics for a model inference request. Token counts can represent text or media,
+ * depending on the model. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -44,12 +45,16 @@ public final class Usage extends com.oracle.bmc.http.client.internal.ExplicitlyS
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** Number of tokens in the generated completion. */
+        /**
+         * Number of tokens in the generated completion, including text and media tokens when
+         * reported by the model.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("completionTokens")
         private Integer completionTokens;
 
         /**
-         * Number of tokens in the generated completion.
+         * Number of tokens in the generated completion, including text and media tokens when
+         * reported by the model.
          *
          * @param completionTokens the value to set
          * @return this builder
@@ -59,12 +64,16 @@ public final class Usage extends com.oracle.bmc.http.client.internal.ExplicitlyS
             this.__explicitlySet__.add("completionTokens");
             return this;
         }
-        /** Number of tokens in the prompt. */
+        /**
+         * Number of tokens in the prompt, including text and media tokens when reported by the
+         * model.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("promptTokens")
         private Integer promptTokens;
 
         /**
-         * Number of tokens in the prompt.
+         * Number of tokens in the prompt, including text and media tokens when reported by the
+         * model.
          *
          * @param promptTokens the value to set
          * @return this builder
@@ -155,12 +164,16 @@ public final class Usage extends com.oracle.bmc.http.client.internal.ExplicitlyS
         return new Builder().copy(this);
     }
 
-    /** Number of tokens in the generated completion. */
+    /**
+     * Number of tokens in the generated completion, including text and media tokens when reported
+     * by the model.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("completionTokens")
     private final Integer completionTokens;
 
     /**
-     * Number of tokens in the generated completion.
+     * Number of tokens in the generated completion, including text and media tokens when reported
+     * by the model.
      *
      * @return the value
      */
@@ -168,12 +181,14 @@ public final class Usage extends com.oracle.bmc.http.client.internal.ExplicitlyS
         return completionTokens;
     }
 
-    /** Number of tokens in the prompt. */
+    /**
+     * Number of tokens in the prompt, including text and media tokens when reported by the model.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("promptTokens")
     private final Integer promptTokens;
 
     /**
-     * Number of tokens in the prompt.
+     * Number of tokens in the prompt, including text and media tokens when reported by the model.
      *
      * @return the value
      */

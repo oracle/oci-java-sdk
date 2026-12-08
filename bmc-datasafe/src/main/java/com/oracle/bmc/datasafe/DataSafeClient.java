@@ -3907,6 +3907,7 @@ public class DataSafeClient extends com.oracle.bmc.http.internal.BaseSyncClient
                 .basePath("/20181201")
                 .appendPathParam("securityAssessments")
                 .appendPathParam(request.getSecurityAssessmentId())
+                .appendQueryParam("compartmentId", request.getCompartmentId())
                 .accept("application/json")
                 .appendHeader("opc-request-id", request.getOpcRequestId())
                 .appendHeader("if-match", request.getIfMatch())
@@ -4566,6 +4567,7 @@ public class DataSafeClient extends com.oracle.bmc.http.internal.BaseSyncClient
                 .basePath("/20181201")
                 .appendPathParam("userAssessments")
                 .appendPathParam(request.getUserAssessmentId())
+                .appendQueryParam("compartmentId", request.getCompartmentId())
                 .accept("application/json")
                 .appendHeader("if-match", request.getIfMatch())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
@@ -8340,6 +8342,7 @@ public class DataSafeClient extends com.oracle.bmc.http.internal.BaseSyncClient
                 .appendQueryParam("displayName", request.getDisplayName())
                 .appendQueryParam("targetId", request.getTargetId())
                 .appendQueryParam("targetDatabaseGroupId", request.getTargetDatabaseGroupId())
+                .appendEnumQueryParam("targetType", request.getTargetType())
                 .appendQueryParam("limit", request.getLimit())
                 .appendQueryParam("page", request.getPage())
                 .appendEnumQueryParam("lifecycleState", request.getLifecycleState())
@@ -13050,6 +13053,42 @@ public class DataSafeClient extends com.oracle.bmc.http.internal.BaseSyncClient
                 .handleResponseHeaderString(
                         "opc-prev-page",
                         ListTemplateAssociationAnalyticsResponse.Builder::opcPrevPage)
+                .callSync();
+    }
+
+    @Override
+    public ListTrailDeviationsResponse listTrailDeviations(ListTrailDeviationsRequest request) {
+
+        Validate.notBlank(request.getAuditTrailId(), "auditTrailId must not be blank");
+
+        return clientCall(request, ListTrailDeviationsResponse::builder)
+                .logger(LOG, "listTrailDeviations")
+                .serviceDetails(
+                        "DataSafe",
+                        "ListTrailDeviations",
+                        "https://docs.oracle.com/iaas/api/#/en/data-safe/20181201/AuditTrail/ListTrailDeviations")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListTrailDeviationsRequest::builder)
+                .basePath("/20181201")
+                .appendPathParam("auditTrails")
+                .appendPathParam(request.getAuditTrailId())
+                .appendPathParam("trailDeviations")
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("deviationType", request.getDeviationType())
+                .appendQueryParam("targetDatabaseId", request.getTargetDatabaseId())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.datasafe.model.TrailDeviationCollection.class,
+                        ListTrailDeviationsResponse.Builder::trailDeviationCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id", ListTrailDeviationsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page", ListTrailDeviationsResponse.Builder::opcNextPage)
+                .handleResponseHeaderString(
+                        "opc-prev-page", ListTrailDeviationsResponse.Builder::opcPrevPage)
                 .callSync();
     }
 

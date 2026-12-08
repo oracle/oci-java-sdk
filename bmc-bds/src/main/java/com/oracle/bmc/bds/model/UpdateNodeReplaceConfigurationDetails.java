@@ -27,18 +27,21 @@ public final class UpdateNodeReplaceConfigurationDetails
         "levelTypeDetails",
         "displayName",
         "metricType",
-        "durationInMinutes"
+        "durationInMinutes",
+        "shape"
     })
     public UpdateNodeReplaceConfigurationDetails(
             LevelTypeDetails levelTypeDetails,
             String displayName,
             NodeReplaceConfiguration.MetricType metricType,
-            Integer durationInMinutes) {
+            Integer durationInMinutes,
+            String shape) {
         super();
         this.levelTypeDetails = levelTypeDetails;
         this.displayName = displayName;
         this.metricType = metricType;
         this.durationInMinutes = durationInMinutes;
+        this.shape = shape;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -107,6 +110,21 @@ public final class UpdateNodeReplaceConfigurationDetails
             this.__explicitlySet__.add("durationInMinutes");
             return this;
         }
+        /** Shape to be used for node replacement */
+        @com.fasterxml.jackson.annotation.JsonProperty("shape")
+        private String shape;
+
+        /**
+         * Shape to be used for node replacement
+         *
+         * @param shape the value to set
+         * @return this builder
+         */
+        public Builder shape(String shape) {
+            this.shape = shape;
+            this.__explicitlySet__.add("shape");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -117,7 +135,8 @@ public final class UpdateNodeReplaceConfigurationDetails
                             this.levelTypeDetails,
                             this.displayName,
                             this.metricType,
-                            this.durationInMinutes);
+                            this.durationInMinutes,
+                            this.shape);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -137,6 +156,9 @@ public final class UpdateNodeReplaceConfigurationDetails
             }
             if (model.wasPropertyExplicitlySet("durationInMinutes")) {
                 this.durationInMinutes(model.getDurationInMinutes());
+            }
+            if (model.wasPropertyExplicitlySet("shape")) {
+                this.shape(model.getShape());
             }
             return this;
         }
@@ -205,6 +227,19 @@ public final class UpdateNodeReplaceConfigurationDetails
         return durationInMinutes;
     }
 
+    /** Shape to be used for node replacement */
+    @com.fasterxml.jackson.annotation.JsonProperty("shape")
+    private final String shape;
+
+    /**
+     * Shape to be used for node replacement
+     *
+     * @return the value
+     */
+    public String getShape() {
+        return shape;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -224,6 +259,7 @@ public final class UpdateNodeReplaceConfigurationDetails
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", metricType=").append(String.valueOf(this.metricType));
         sb.append(", durationInMinutes=").append(String.valueOf(this.durationInMinutes));
+        sb.append(", shape=").append(String.valueOf(this.shape));
         sb.append(")");
         return sb.toString();
     }
@@ -242,6 +278,7 @@ public final class UpdateNodeReplaceConfigurationDetails
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.metricType, other.metricType)
                 && java.util.Objects.equals(this.durationInMinutes, other.durationInMinutes)
+                && java.util.Objects.equals(this.shape, other.shape)
                 && super.equals(other);
     }
 
@@ -257,6 +294,7 @@ public final class UpdateNodeReplaceConfigurationDetails
         result =
                 (result * PRIME)
                         + (this.durationInMinutes == null ? 43 : this.durationInMinutes.hashCode());
+        result = (result * PRIME) + (this.shape == null ? 43 : this.shape.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

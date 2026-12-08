@@ -33,6 +33,7 @@ public final class CreateLoadBalancerDetails
         "shapeDetails",
         "isPrivate",
         "isDeleteProtectionEnabled",
+        "icmpBackendSetNames",
         "ipMode",
         "ipv6SubnetCidr",
         "isRequestIdEnabled",
@@ -58,6 +59,7 @@ public final class CreateLoadBalancerDetails
             ShapeDetails shapeDetails,
             Boolean isPrivate,
             Boolean isDeleteProtectionEnabled,
+            java.util.List<String> icmpBackendSetNames,
             IpMode ipMode,
             String ipv6SubnetCidr,
             Boolean isRequestIdEnabled,
@@ -82,6 +84,7 @@ public final class CreateLoadBalancerDetails
         this.shapeDetails = shapeDetails;
         this.isPrivate = isPrivate;
         this.isDeleteProtectionEnabled = isDeleteProtectionEnabled;
+        this.icmpBackendSetNames = icmpBackendSetNames;
         this.ipMode = ipMode;
         this.ipv6SubnetCidr = ipv6SubnetCidr;
         this.isRequestIdEnabled = isRequestIdEnabled;
@@ -263,6 +266,57 @@ public final class CreateLoadBalancerDetails
         public Builder isDeleteProtectionEnabled(Boolean isDeleteProtectionEnabled) {
             this.isDeleteProtectionEnabled = isDeleteProtectionEnabled;
             this.__explicitlySet__.add("isDeleteProtectionEnabled");
+            return this;
+        }
+        /**
+         * The list of backend set names that determine whether the load balancer responds to ICMP
+         * echo (ping) requests. Ping requests are commonly used to verify that a network endpoint
+         * is reachable. The current API supports specifying at most one backend set name.
+         *
+         * <p>If this field is omitted, null, or empty, ICMP backend set monitoring is not
+         * configured, and the load balancer uses its default ping response behavior.
+         *
+         * <p>If this field contains a backend set name, the backend set must be included in the
+         * same create request and must be reachable through at least one listener's effective data
+         * path.
+         *
+         * <p>The effective data path includes a listener's default backend set, path route set, or
+         * routing policy.
+         *
+         * <p>After the configuration is accepted, the Load Balancer service evaluates backend
+         * health at runtime to determine whether to respond to ping requests.
+         *
+         * <p>Example: {@code ["example_backend_set"]}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("icmpBackendSetNames")
+        private java.util.List<String> icmpBackendSetNames;
+
+        /**
+         * The list of backend set names that determine whether the load balancer responds to ICMP
+         * echo (ping) requests. Ping requests are commonly used to verify that a network endpoint
+         * is reachable. The current API supports specifying at most one backend set name.
+         *
+         * <p>If this field is omitted, null, or empty, ICMP backend set monitoring is not
+         * configured, and the load balancer uses its default ping response behavior.
+         *
+         * <p>If this field contains a backend set name, the backend set must be included in the
+         * same create request and must be reachable through at least one listener's effective data
+         * path.
+         *
+         * <p>The effective data path includes a listener's default backend set, path route set, or
+         * routing policy.
+         *
+         * <p>After the configuration is accepted, the Load Balancer service evaluates backend
+         * health at runtime to determine whether to respond to ping requests.
+         *
+         * <p>Example: {@code ["example_backend_set"]}
+         *
+         * @param icmpBackendSetNames the value to set
+         * @return this builder
+         */
+        public Builder icmpBackendSetNames(java.util.List<String> icmpBackendSetNames) {
+            this.icmpBackendSetNames = icmpBackendSetNames;
+            this.__explicitlySet__.add("icmpBackendSetNames");
             return this;
         }
         /**
@@ -648,6 +702,7 @@ public final class CreateLoadBalancerDetails
                             this.shapeDetails,
                             this.isPrivate,
                             this.isDeleteProtectionEnabled,
+                            this.icmpBackendSetNames,
                             this.ipMode,
                             this.ipv6SubnetCidr,
                             this.isRequestIdEnabled,
@@ -690,6 +745,9 @@ public final class CreateLoadBalancerDetails
             }
             if (model.wasPropertyExplicitlySet("isDeleteProtectionEnabled")) {
                 this.isDeleteProtectionEnabled(model.getIsDeleteProtectionEnabled());
+            }
+            if (model.wasPropertyExplicitlySet("icmpBackendSetNames")) {
+                this.icmpBackendSetNames(model.getIcmpBackendSetNames());
             }
             if (model.wasPropertyExplicitlySet("ipMode")) {
                 this.ipMode(model.getIpMode());
@@ -901,6 +959,53 @@ public final class CreateLoadBalancerDetails
      */
     public Boolean getIsDeleteProtectionEnabled() {
         return isDeleteProtectionEnabled;
+    }
+
+    /**
+     * The list of backend set names that determine whether the load balancer responds to ICMP echo
+     * (ping) requests. Ping requests are commonly used to verify that a network endpoint is
+     * reachable. The current API supports specifying at most one backend set name.
+     *
+     * <p>If this field is omitted, null, or empty, ICMP backend set monitoring is not configured,
+     * and the load balancer uses its default ping response behavior.
+     *
+     * <p>If this field contains a backend set name, the backend set must be included in the same
+     * create request and must be reachable through at least one listener's effective data path.
+     *
+     * <p>The effective data path includes a listener's default backend set, path route set, or
+     * routing policy.
+     *
+     * <p>After the configuration is accepted, the Load Balancer service evaluates backend health at
+     * runtime to determine whether to respond to ping requests.
+     *
+     * <p>Example: {@code ["example_backend_set"]}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("icmpBackendSetNames")
+    private final java.util.List<String> icmpBackendSetNames;
+
+    /**
+     * The list of backend set names that determine whether the load balancer responds to ICMP echo
+     * (ping) requests. Ping requests are commonly used to verify that a network endpoint is
+     * reachable. The current API supports specifying at most one backend set name.
+     *
+     * <p>If this field is omitted, null, or empty, ICMP backend set monitoring is not configured,
+     * and the load balancer uses its default ping response behavior.
+     *
+     * <p>If this field contains a backend set name, the backend set must be included in the same
+     * create request and must be reachable through at least one listener's effective data path.
+     *
+     * <p>The effective data path includes a listener's default backend set, path route set, or
+     * routing policy.
+     *
+     * <p>After the configuration is accepted, the Load Balancer service evaluates backend health at
+     * runtime to determine whether to respond to ping requests.
+     *
+     * <p>Example: {@code ["example_backend_set"]}
+     *
+     * @return the value
+     */
+    public java.util.List<String> getIcmpBackendSetNames() {
+        return icmpBackendSetNames;
     }
 
     /**
@@ -1297,6 +1402,7 @@ public final class CreateLoadBalancerDetails
         sb.append(", isPrivate=").append(String.valueOf(this.isPrivate));
         sb.append(", isDeleteProtectionEnabled=")
                 .append(String.valueOf(this.isDeleteProtectionEnabled));
+        sb.append(", icmpBackendSetNames=").append(String.valueOf(this.icmpBackendSetNames));
         sb.append(", ipMode=").append(String.valueOf(this.ipMode));
         sb.append(", ipv6SubnetCidr=").append(String.valueOf(this.ipv6SubnetCidr));
         sb.append(", isRequestIdEnabled=").append(String.valueOf(this.isRequestIdEnabled));
@@ -1336,6 +1442,7 @@ public final class CreateLoadBalancerDetails
                 && java.util.Objects.equals(this.isPrivate, other.isPrivate)
                 && java.util.Objects.equals(
                         this.isDeleteProtectionEnabled, other.isDeleteProtectionEnabled)
+                && java.util.Objects.equals(this.icmpBackendSetNames, other.icmpBackendSetNames)
                 && java.util.Objects.equals(this.ipMode, other.ipMode)
                 && java.util.Objects.equals(this.ipv6SubnetCidr, other.ipv6SubnetCidr)
                 && java.util.Objects.equals(this.isRequestIdEnabled, other.isRequestIdEnabled)
@@ -1373,6 +1480,11 @@ public final class CreateLoadBalancerDetails
                         + (this.isDeleteProtectionEnabled == null
                                 ? 43
                                 : this.isDeleteProtectionEnabled.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.icmpBackendSetNames == null
+                                ? 43
+                                : this.icmpBackendSetNames.hashCode());
         result = (result * PRIME) + (this.ipMode == null ? 43 : this.ipMode.hashCode());
         result =
                 (result * PRIME)

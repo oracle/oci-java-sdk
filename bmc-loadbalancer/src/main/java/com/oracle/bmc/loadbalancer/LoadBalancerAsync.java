@@ -533,6 +533,21 @@ public interface LoadBalancerAsync extends AutoCloseable {
             com.oracle.bmc.responses.AsyncHandler<GetHostnameRequest, GetHostnameResponse> handler);
 
     /**
+     * Gets the ICMP ping response configuration for the specified load balancer.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<GetIcmpConfigResponse> getIcmpConfig(
+            GetIcmpConfigRequest request,
+            com.oracle.bmc.responses.AsyncHandler<GetIcmpConfigRequest, GetIcmpConfigResponse>
+                    handler);
+
+    /**
      * Gets the specified load balancer's configuration information.
      *
      * @param request The request object containing the details to send
@@ -931,6 +946,22 @@ public interface LoadBalancerAsync extends AutoCloseable {
     java.util.concurrent.Future<UpdateHostnameResponse> updateHostname(
             UpdateHostnameRequest request,
             com.oracle.bmc.responses.AsyncHandler<UpdateHostnameRequest, UpdateHostnameResponse>
+                    handler);
+
+    /**
+     * Updates the backend set selection used to control whether the load balancer responds to ICMP
+     * echo (ping) requests.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<UpdateIcmpConfigResponse> updateIcmpConfig(
+            UpdateIcmpConfigRequest request,
+            com.oracle.bmc.responses.AsyncHandler<UpdateIcmpConfigRequest, UpdateIcmpConfigResponse>
                     handler);
 
     /**

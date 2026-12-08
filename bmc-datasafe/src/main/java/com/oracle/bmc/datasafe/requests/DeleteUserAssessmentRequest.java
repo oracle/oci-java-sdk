@@ -45,6 +45,13 @@ public class DeleteUserAssessmentRequest
     public String getOpcRequestId() {
         return opcRequestId;
     }
+    /** The OCID of the compartment containing the user assessment. */
+    private String compartmentId;
+
+    /** The OCID of the compartment containing the user assessment. */
+    public String getCompartmentId() {
+        return compartmentId;
+    }
 
     public static class Builder
             implements com.oracle.bmc.requests.BmcRequest.Builder<
@@ -102,6 +109,20 @@ public class DeleteUserAssessmentRequest
             return this;
         }
 
+        /** The OCID of the compartment containing the user assessment. */
+        private String compartmentId = null;
+
+        /**
+         * The OCID of the compartment containing the user assessment.
+         *
+         * @param compartmentId the value to set
+         * @return this builder instance
+         */
+        public Builder compartmentId(String compartmentId) {
+            this.compartmentId = compartmentId;
+            return this;
+        }
+
         /**
          * Set the invocation callback for the request to be built.
          *
@@ -135,6 +156,7 @@ public class DeleteUserAssessmentRequest
             userAssessmentId(o.getUserAssessmentId());
             ifMatch(o.getIfMatch());
             opcRequestId(o.getOpcRequestId());
+            compartmentId(o.getCompartmentId());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -172,8 +194,10 @@ public class DeleteUserAssessmentRequest
             request.userAssessmentId = userAssessmentId;
             request.ifMatch = ifMatch;
             request.opcRequestId = opcRequestId;
+            request.compartmentId = compartmentId;
             return request;
-            // new DeleteUserAssessmentRequest(userAssessmentId, ifMatch, opcRequestId);
+            // new DeleteUserAssessmentRequest(userAssessmentId, ifMatch, opcRequestId,
+            // compartmentId);
         }
     }
 
@@ -186,7 +210,8 @@ public class DeleteUserAssessmentRequest
         return new Builder()
                 .userAssessmentId(userAssessmentId)
                 .ifMatch(ifMatch)
-                .opcRequestId(opcRequestId);
+                .opcRequestId(opcRequestId)
+                .compartmentId(compartmentId);
     }
 
     /**
@@ -206,6 +231,7 @@ public class DeleteUserAssessmentRequest
         sb.append(",userAssessmentId=").append(String.valueOf(this.userAssessmentId));
         sb.append(",ifMatch=").append(String.valueOf(this.ifMatch));
         sb.append(",opcRequestId=").append(String.valueOf(this.opcRequestId));
+        sb.append(",compartmentId=").append(String.valueOf(this.compartmentId));
         sb.append(")");
         return sb.toString();
     }
@@ -223,7 +249,8 @@ public class DeleteUserAssessmentRequest
         return super.equals(o)
                 && java.util.Objects.equals(this.userAssessmentId, other.userAssessmentId)
                 && java.util.Objects.equals(this.ifMatch, other.ifMatch)
-                && java.util.Objects.equals(this.opcRequestId, other.opcRequestId);
+                && java.util.Objects.equals(this.opcRequestId, other.opcRequestId)
+                && java.util.Objects.equals(this.compartmentId, other.compartmentId);
     }
 
     @Override
@@ -235,6 +262,9 @@ public class DeleteUserAssessmentRequest
                         + (this.userAssessmentId == null ? 43 : this.userAssessmentId.hashCode());
         result = (result * PRIME) + (this.ifMatch == null ? 43 : this.ifMatch.hashCode());
         result = (result * PRIME) + (this.opcRequestId == null ? 43 : this.opcRequestId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.compartmentId == null ? 43 : this.compartmentId.hashCode());
         return result;
     }
 }

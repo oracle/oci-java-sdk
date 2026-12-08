@@ -26,17 +26,20 @@ public final class GuardrailsResults
     @java.beans.ConstructorProperties({
         "contentModeration",
         "personallyIdentifiableInformation",
-        "promptInjection"
+        "promptInjection",
+        "topicModeration"
     })
     public GuardrailsResults(
             ContentModerationResult contentModeration,
             java.util.List<PersonallyIdentifiableInformationResult>
                     personallyIdentifiableInformation,
-            PromptInjectionProtectionResult promptInjection) {
+            PromptInjectionProtectionResult promptInjection,
+            TopicModerationResult topicModeration) {
         super();
         this.contentModeration = contentModeration;
         this.personallyIdentifiableInformation = personallyIdentifiableInformation;
         this.promptInjection = promptInjection;
+        this.topicModeration = topicModeration;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -78,6 +81,15 @@ public final class GuardrailsResults
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("topicModeration")
+        private TopicModerationResult topicModeration;
+
+        public Builder topicModeration(TopicModerationResult topicModeration) {
+            this.topicModeration = topicModeration;
+            this.__explicitlySet__.add("topicModeration");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
@@ -86,7 +98,8 @@ public final class GuardrailsResults
                     new GuardrailsResults(
                             this.contentModeration,
                             this.personallyIdentifiableInformation,
-                            this.promptInjection);
+                            this.promptInjection,
+                            this.topicModeration);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -104,6 +117,9 @@ public final class GuardrailsResults
             }
             if (model.wasPropertyExplicitlySet("promptInjection")) {
                 this.promptInjection(model.getPromptInjection());
+            }
+            if (model.wasPropertyExplicitlySet("topicModeration")) {
+                this.topicModeration(model.getTopicModeration());
             }
             return this;
         }
@@ -147,6 +163,13 @@ public final class GuardrailsResults
         return promptInjection;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("topicModeration")
+    private final TopicModerationResult topicModeration;
+
+    public TopicModerationResult getTopicModeration() {
+        return topicModeration;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -166,6 +189,7 @@ public final class GuardrailsResults
         sb.append(", personallyIdentifiableInformation=")
                 .append(String.valueOf(this.personallyIdentifiableInformation));
         sb.append(", promptInjection=").append(String.valueOf(this.promptInjection));
+        sb.append(", topicModeration=").append(String.valueOf(this.topicModeration));
         sb.append(")");
         return sb.toString();
     }
@@ -185,6 +209,7 @@ public final class GuardrailsResults
                         this.personallyIdentifiableInformation,
                         other.personallyIdentifiableInformation)
                 && java.util.Objects.equals(this.promptInjection, other.promptInjection)
+                && java.util.Objects.equals(this.topicModeration, other.topicModeration)
                 && super.equals(other);
     }
 
@@ -203,6 +228,9 @@ public final class GuardrailsResults
         result =
                 (result * PRIME)
                         + (this.promptInjection == null ? 43 : this.promptInjection.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.topicModeration == null ? 43 : this.topicModeration.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

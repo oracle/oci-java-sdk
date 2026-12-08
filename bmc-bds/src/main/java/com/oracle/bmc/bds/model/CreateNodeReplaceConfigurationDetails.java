@@ -28,6 +28,7 @@ public final class CreateNodeReplaceConfigurationDetails
             String displayName,
             String clusterAdminPassword,
             String secretId,
+            String shape,
             NodeReplaceConfiguration.MetricType metricType,
             Integer durationInMinutes) {
         super();
@@ -36,6 +37,7 @@ public final class CreateNodeReplaceConfigurationDetails
         this.clusterAdminPassword =
                 clusterAdminPassword != null ? clusterAdminPassword.toCharArray() : null;
         this.secretId = secretId;
+        this.shape = shape;
         this.metricType = metricType;
         this.durationInMinutes = durationInMinutes;
     }
@@ -47,6 +49,7 @@ public final class CreateNodeReplaceConfigurationDetails
         "displayName",
         "clusterAdminPassword",
         "secretId",
+        "shape",
         "metricType",
         "durationInMinutes"
     })
@@ -55,6 +58,7 @@ public final class CreateNodeReplaceConfigurationDetails
             String displayName,
             char[] clusterAdminPassword,
             String secretId,
+            String shape,
             NodeReplaceConfiguration.MetricType metricType,
             Integer durationInMinutes) {
         super();
@@ -62,6 +66,7 @@ public final class CreateNodeReplaceConfigurationDetails
         this.displayName = displayName;
         this.clusterAdminPassword = clusterAdminPassword;
         this.secretId = secretId;
+        this.shape = shape;
         this.metricType = metricType;
         this.durationInMinutes = durationInMinutes;
     }
@@ -135,6 +140,21 @@ public final class CreateNodeReplaceConfigurationDetails
             this.__explicitlySet__.add("secretId");
             return this;
         }
+        /** Shape to be used for node replacement */
+        @com.fasterxml.jackson.annotation.JsonProperty("shape")
+        private String shape;
+
+        /**
+         * Shape to be used for node replacement
+         *
+         * @param shape the value to set
+         * @return this builder
+         */
+        public Builder shape(String shape) {
+            this.shape = shape;
+            this.__explicitlySet__.add("shape");
+            return this;
+        }
         /** Type of compute instance health metric to use for node replacement */
         @com.fasterxml.jackson.annotation.JsonProperty("metricType")
         private NodeReplaceConfiguration.MetricType metricType;
@@ -180,6 +200,7 @@ public final class CreateNodeReplaceConfigurationDetails
                             this.displayName,
                             this.clusterAdminPassword,
                             this.secretId,
+                            this.shape,
                             this.metricType,
                             this.durationInMinutes);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -201,6 +222,9 @@ public final class CreateNodeReplaceConfigurationDetails
             }
             if (model.wasPropertyExplicitlySet("secretId")) {
                 this.secretId(model.getSecretId());
+            }
+            if (model.wasPropertyExplicitlySet("shape")) {
+                this.shape(model.getShape());
             }
             if (model.wasPropertyExplicitlySet("metricType")) {
                 this.metricType(model.getMetricType());
@@ -284,6 +308,19 @@ public final class CreateNodeReplaceConfigurationDetails
         return secretId;
     }
 
+    /** Shape to be used for node replacement */
+    @com.fasterxml.jackson.annotation.JsonProperty("shape")
+    private final String shape;
+
+    /**
+     * Shape to be used for node replacement
+     *
+     * @return the value
+     */
+    public String getShape() {
+        return shape;
+    }
+
     /** Type of compute instance health metric to use for node replacement */
     @com.fasterxml.jackson.annotation.JsonProperty("metricType")
     private final NodeReplaceConfiguration.MetricType metricType;
@@ -333,6 +370,7 @@ public final class CreateNodeReplaceConfigurationDetails
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", clusterAdminPassword=").append("<redacted>");
         sb.append(", secretId=").append(String.valueOf(this.secretId));
+        sb.append(", shape=").append(String.valueOf(this.shape));
         sb.append(", metricType=").append(String.valueOf(this.metricType));
         sb.append(", durationInMinutes=").append(String.valueOf(this.durationInMinutes));
         sb.append(")");
@@ -353,6 +391,7 @@ public final class CreateNodeReplaceConfigurationDetails
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.clusterAdminPassword, other.clusterAdminPassword)
                 && java.util.Objects.equals(this.secretId, other.secretId)
+                && java.util.Objects.equals(this.shape, other.shape)
                 && java.util.Objects.equals(this.metricType, other.metricType)
                 && java.util.Objects.equals(this.durationInMinutes, other.durationInMinutes)
                 && super.equals(other);
@@ -372,6 +411,7 @@ public final class CreateNodeReplaceConfigurationDetails
                                 ? 43
                                 : this.clusterAdminPassword.hashCode());
         result = (result * PRIME) + (this.secretId == null ? 43 : this.secretId.hashCode());
+        result = (result * PRIME) + (this.shape == null ? 43 : this.shape.hashCode());
         result = (result * PRIME) + (this.metricType == null ? 43 : this.metricType.hashCode());
         result =
                 (result * PRIME)

@@ -81,7 +81,8 @@ public final class ChangeRetentionDetails
         /**
          * Indicates whether audit retention settings like online and offline months set at the
          * target level override both the global settings and the target group level audit retention
-         * settings.
+         * settings or audit retention settings set at target database group level override the
+         * global settings.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("isOverrideGlobalRetentionSetting")
         private Boolean isOverrideGlobalRetentionSetting;
@@ -89,7 +90,8 @@ public final class ChangeRetentionDetails
         /**
          * Indicates whether audit retention settings like online and offline months set at the
          * target level override both the global settings and the target group level audit retention
-         * settings.
+         * settings or audit retention settings set at target database group level override the
+         * global settings.
          *
          * @param isOverrideGlobalRetentionSetting the value to set
          * @return this builder
@@ -177,14 +179,16 @@ public final class ChangeRetentionDetails
 
     /**
      * Indicates whether audit retention settings like online and offline months set at the target
-     * level override both the global settings and the target group level audit retention settings.
+     * level override both the global settings and the target group level audit retention settings
+     * or audit retention settings set at target database group level override the global settings.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("isOverrideGlobalRetentionSetting")
     private final Boolean isOverrideGlobalRetentionSetting;
 
     /**
      * Indicates whether audit retention settings like online and offline months set at the target
-     * level override both the global settings and the target group level audit retention settings.
+     * level override both the global settings and the target group level audit retention settings
+     * or audit retention settings set at target database group level override the global settings.
      *
      * @return the value
      */

@@ -102,29 +102,45 @@ public final class CreateProtectionPolicyDetails
             return this;
         }
         /**
-         * Indicates whether the protection policy enforces Recovery Service to retain backups in
-         * the same cloud service environment where your Oracle Database is provisioned. This
-         * parameter is applicable if your Oracle Database runs in a different cloud service
-         * environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter
-         * to TRUE, then Recovery Service stores the database backups locally in the same cloud
-         * service environment where the database resides. For example, if your Oracle Database is
-         * provisioned on Microsoft Azure, then Recovery Service stores the database backups in
-         * Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection
-         * policy after you create it.
+         * In a multicloud environment, this parameter indicates whether backups must be stored in
+         * the same cloud location where the database is provisioned.
+         *
+         * <p>The {@code mustEnforceCloudLocality} defaults to {@code FALSE} which indicates that
+         * Recovery Service stores backups in Oracle Cloud by default.
+         *
+         * <p>If you want Recovery Service to store the protected database backups in the same cloud
+         * location as the database, then set {@code mustEnforceCloudLocality} to {@code TRUE},
+         * particularly for protection policies linked to Oracle Multicloud Databases. For example,
+         * for Oracle Database@Azure, Recovery Service stores the protected database backups in
+         * Microsoft Azure if you have set {@code mustEnforceCloudLocality} to {@code TRUE} in the
+         * chosen protection policy.
+         *
+         * <p>In Oracle-defined protection policies for multicloud databases, the {@code
+         * mustEnforceCloudLocality} value defaults to {@code TRUE}. In Oracle-defined standard
+         * protection policies, the {@code mustEnforceCloudLocality} value defaults to {@code
+         * FALSE}. Oracle-defined protection policies cannot be modified.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("mustEnforceCloudLocality")
         private Boolean mustEnforceCloudLocality;
 
         /**
-         * Indicates whether the protection policy enforces Recovery Service to retain backups in
-         * the same cloud service environment where your Oracle Database is provisioned. This
-         * parameter is applicable if your Oracle Database runs in a different cloud service
-         * environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter
-         * to TRUE, then Recovery Service stores the database backups locally in the same cloud
-         * service environment where the database resides. For example, if your Oracle Database is
-         * provisioned on Microsoft Azure, then Recovery Service stores the database backups in
-         * Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection
-         * policy after you create it.
+         * In a multicloud environment, this parameter indicates whether backups must be stored in
+         * the same cloud location where the database is provisioned.
+         *
+         * <p>The {@code mustEnforceCloudLocality} defaults to {@code FALSE} which indicates that
+         * Recovery Service stores backups in Oracle Cloud by default.
+         *
+         * <p>If you want Recovery Service to store the protected database backups in the same cloud
+         * location as the database, then set {@code mustEnforceCloudLocality} to {@code TRUE},
+         * particularly for protection policies linked to Oracle Multicloud Databases. For example,
+         * for Oracle Database@Azure, Recovery Service stores the protected database backups in
+         * Microsoft Azure if you have set {@code mustEnforceCloudLocality} to {@code TRUE} in the
+         * chosen protection policy.
+         *
+         * <p>In Oracle-defined protection policies for multicloud databases, the {@code
+         * mustEnforceCloudLocality} value defaults to {@code TRUE}. In Oracle-defined standard
+         * protection policies, the {@code mustEnforceCloudLocality} value defaults to {@code
+         * FALSE}. Oracle-defined protection policies cannot be modified.
          *
          * @param mustEnforceCloudLocality the value to set
          * @return this builder
@@ -180,15 +196,19 @@ public final class CreateProtectionPolicyDetails
             return this;
         }
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists
-         * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+         * name, type, or namespace. For more information, see [Resource
+         * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+         * Example: {@code {"Department": "Finance"}}
          */
         @com.fasterxml.jackson.annotation.JsonProperty("freeformTags")
         private java.util.Map<String, String> freeformTags;
 
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists
-         * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+         * name, type, or namespace. For more information, see [Resource
+         * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+         * Example: {@code {"Department": "Finance"}}
          *
          * @param freeformTags the value to set
          * @return this builder
@@ -322,27 +342,45 @@ public final class CreateProtectionPolicyDetails
     }
 
     /**
-     * Indicates whether the protection policy enforces Recovery Service to retain backups in the
-     * same cloud service environment where your Oracle Database is provisioned. This parameter is
-     * applicable if your Oracle Database runs in a different cloud service environment, such as
-     * Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery
-     * Service stores the database backups locally in the same cloud service environment where the
-     * database resides. For example, if your Oracle Database is provisioned on Microsoft Azure,
-     * then Recovery Service stores the database backups in Azure. Note: You cannot change the
-     * mustEnforceCloudLocality setting for a protection policy after you create it.
+     * In a multicloud environment, this parameter indicates whether backups must be stored in the
+     * same cloud location where the database is provisioned.
+     *
+     * <p>The {@code mustEnforceCloudLocality} defaults to {@code FALSE} which indicates that
+     * Recovery Service stores backups in Oracle Cloud by default.
+     *
+     * <p>If you want Recovery Service to store the protected database backups in the same cloud
+     * location as the database, then set {@code mustEnforceCloudLocality} to {@code TRUE},
+     * particularly for protection policies linked to Oracle Multicloud Databases. For example, for
+     * Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft
+     * Azure if you have set {@code mustEnforceCloudLocality} to {@code TRUE} in the chosen
+     * protection policy.
+     *
+     * <p>In Oracle-defined protection policies for multicloud databases, the {@code
+     * mustEnforceCloudLocality} value defaults to {@code TRUE}. In Oracle-defined standard
+     * protection policies, the {@code mustEnforceCloudLocality} value defaults to {@code FALSE}.
+     * Oracle-defined protection policies cannot be modified.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("mustEnforceCloudLocality")
     private final Boolean mustEnforceCloudLocality;
 
     /**
-     * Indicates whether the protection policy enforces Recovery Service to retain backups in the
-     * same cloud service environment where your Oracle Database is provisioned. This parameter is
-     * applicable if your Oracle Database runs in a different cloud service environment, such as
-     * Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery
-     * Service stores the database backups locally in the same cloud service environment where the
-     * database resides. For example, if your Oracle Database is provisioned on Microsoft Azure,
-     * then Recovery Service stores the database backups in Azure. Note: You cannot change the
-     * mustEnforceCloudLocality setting for a protection policy after you create it.
+     * In a multicloud environment, this parameter indicates whether backups must be stored in the
+     * same cloud location where the database is provisioned.
+     *
+     * <p>The {@code mustEnforceCloudLocality} defaults to {@code FALSE} which indicates that
+     * Recovery Service stores backups in Oracle Cloud by default.
+     *
+     * <p>If you want Recovery Service to store the protected database backups in the same cloud
+     * location as the database, then set {@code mustEnforceCloudLocality} to {@code TRUE},
+     * particularly for protection policies linked to Oracle Multicloud Databases. For example, for
+     * Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft
+     * Azure if you have set {@code mustEnforceCloudLocality} to {@code TRUE} in the chosen
+     * protection policy.
+     *
+     * <p>In Oracle-defined protection policies for multicloud databases, the {@code
+     * mustEnforceCloudLocality} value defaults to {@code TRUE}. In Oracle-defined standard
+     * protection policies, the {@code mustEnforceCloudLocality} value defaults to {@code FALSE}.
+     * Oracle-defined protection policies cannot be modified.
      *
      * @return the value
      */
@@ -392,15 +430,19 @@ public final class CreateProtectionPolicyDetails
     }
 
     /**
-     * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
-     * cross-compatibility only. Example: {@code {"bar-key": "value"}}
+     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+     * name, type, or namespace. For more information, see [Resource
+     * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example:
+     * {@code {"Department": "Finance"}}
      */
     @com.fasterxml.jackson.annotation.JsonProperty("freeformTags")
     private final java.util.Map<String, String> freeformTags;
 
     /**
-     * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
-     * cross-compatibility only. Example: {@code {"bar-key": "value"}}
+     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+     * name, type, or namespace. For more information, see [Resource
+     * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example:
+     * {@code {"Department": "Finance"}}
      *
      * @return the value
      */

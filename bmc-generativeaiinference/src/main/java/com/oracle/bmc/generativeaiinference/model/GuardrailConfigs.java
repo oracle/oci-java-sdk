@@ -25,16 +25,19 @@ public final class GuardrailConfigs
     @java.beans.ConstructorProperties({
         "contentModerationConfig",
         "personallyIdentifiableInformationConfig",
-        "promptInjectionConfig"
+        "promptInjectionConfig",
+        "topicConfig"
     })
     public GuardrailConfigs(
             ContentModerationConfiguration contentModerationConfig,
             PersonallyIdentifiableInformationConfiguration personallyIdentifiableInformationConfig,
-            PromptInjectionConfiguration promptInjectionConfig) {
+            PromptInjectionConfiguration promptInjectionConfig,
+            TopicConfiguration topicConfig) {
         super();
         this.contentModerationConfig = contentModerationConfig;
         this.personallyIdentifiableInformationConfig = personallyIdentifiableInformationConfig;
         this.promptInjectionConfig = promptInjectionConfig;
+        this.topicConfig = topicConfig;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -71,6 +74,15 @@ public final class GuardrailConfigs
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("topicConfig")
+        private TopicConfiguration topicConfig;
+
+        public Builder topicConfig(TopicConfiguration topicConfig) {
+            this.topicConfig = topicConfig;
+            this.__explicitlySet__.add("topicConfig");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
@@ -79,7 +91,8 @@ public final class GuardrailConfigs
                     new GuardrailConfigs(
                             this.contentModerationConfig,
                             this.personallyIdentifiableInformationConfig,
-                            this.promptInjectionConfig);
+                            this.promptInjectionConfig,
+                            this.topicConfig);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -97,6 +110,9 @@ public final class GuardrailConfigs
             }
             if (model.wasPropertyExplicitlySet("promptInjectionConfig")) {
                 this.promptInjectionConfig(model.getPromptInjectionConfig());
+            }
+            if (model.wasPropertyExplicitlySet("topicConfig")) {
+                this.topicConfig(model.getTopicConfig());
             }
             return this;
         }
@@ -134,6 +150,13 @@ public final class GuardrailConfigs
         return promptInjectionConfig;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("topicConfig")
+    private final TopicConfiguration topicConfig;
+
+    public TopicConfiguration getTopicConfig() {
+        return topicConfig;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -153,6 +176,7 @@ public final class GuardrailConfigs
         sb.append(", personallyIdentifiableInformationConfig=")
                 .append(String.valueOf(this.personallyIdentifiableInformationConfig));
         sb.append(", promptInjectionConfig=").append(String.valueOf(this.promptInjectionConfig));
+        sb.append(", topicConfig=").append(String.valueOf(this.topicConfig));
         sb.append(")");
         return sb.toString();
     }
@@ -172,6 +196,7 @@ public final class GuardrailConfigs
                         this.personallyIdentifiableInformationConfig,
                         other.personallyIdentifiableInformationConfig)
                 && java.util.Objects.equals(this.promptInjectionConfig, other.promptInjectionConfig)
+                && java.util.Objects.equals(this.topicConfig, other.topicConfig)
                 && super.equals(other);
     }
 
@@ -194,6 +219,7 @@ public final class GuardrailConfigs
                         + (this.promptInjectionConfig == null
                                 ? 43
                                 : this.promptInjectionConfig.hashCode());
+        result = (result * PRIME) + (this.topicConfig == null ? 43 : this.topicConfig.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

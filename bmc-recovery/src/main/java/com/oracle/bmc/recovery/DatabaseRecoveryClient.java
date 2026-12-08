@@ -867,6 +867,8 @@ public class DatabaseRecoveryClient extends com.oracle.bmc.http.internal.BaseSyn
                 .appendQueryParam("id", request.getId())
                 .appendQueryParam("protectionPolicyId", request.getProtectionPolicyId())
                 .appendQueryParam("recoveryServiceSubnetId", request.getRecoveryServiceSubnetId())
+                .appendEnumQueryParam("health", request.getHealth())
+                .appendQueryParam("isRedoLogsEnabled", request.getIsRedoLogsEnabled())
                 .appendEnumQueryParam("backupCloudLocation", request.getBackupCloudLocation())
                 .appendQueryParam("limit", request.getLimit())
                 .appendQueryParam("page", request.getPage())
@@ -1093,6 +1095,47 @@ public class DatabaseRecoveryClient extends com.oracle.bmc.http.internal.BaseSyn
                 .handleResponseHeaderString(
                         "opc-request-id",
                         ScheduleProtectedDatabaseDeletionResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
+    public SummarizeProtectedDatabaseAnalyticsResponse summarizeProtectedDatabaseAnalytics(
+            SummarizeProtectedDatabaseAnalyticsRequest request) {
+
+        return clientCall(request, SummarizeProtectedDatabaseAnalyticsResponse::builder)
+                .logger(LOG, "summarizeProtectedDatabaseAnalytics")
+                .serviceDetails(
+                        "DatabaseRecovery",
+                        "SummarizeProtectedDatabaseAnalytics",
+                        "https://docs.oracle.com/iaas/api/#/en/recovery-service/20210216/ProtectedDatabaseAnalyticsCollection/SummarizeProtectedDatabaseAnalytics")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(SummarizeProtectedDatabaseAnalyticsRequest::builder)
+                .basePath("/20210216")
+                .appendPathParam("protectedDatabaseAnalytics")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendListQueryParam(
+                        "groupBy",
+                        request.getGroupBy(),
+                        com.oracle.bmc.util.internal.CollectionFormatType.Multi)
+                .appendListQueryParam(
+                        "metricName",
+                        request.getMetricName(),
+                        com.oracle.bmc.util.internal.CollectionFormatType.Multi)
+                .appendQueryParam("shouldIncludeDeleted", request.getShouldIncludeDeleted())
+                .appendQueryParam("page", request.getPage())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.recovery.model.ProtectedDatabaseAnalyticsCollection.class,
+                        SummarizeProtectedDatabaseAnalyticsResponse.Builder
+                                ::protectedDatabaseAnalyticsCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        SummarizeProtectedDatabaseAnalyticsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page",
+                        SummarizeProtectedDatabaseAnalyticsResponse.Builder::opcNextPage)
                 .callSync();
     }
 

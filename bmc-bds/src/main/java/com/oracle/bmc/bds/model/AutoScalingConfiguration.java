@@ -27,6 +27,7 @@ public final class AutoScalingConfiguration
         "id",
         "displayName",
         "secretId",
+        "shape",
         "nodeType",
         "lifecycleState",
         "timeCreated",
@@ -38,6 +39,7 @@ public final class AutoScalingConfiguration
             String id,
             String displayName,
             String secretId,
+            String shape,
             Node.NodeType nodeType,
             LifecycleState lifecycleState,
             java.util.Date timeCreated,
@@ -48,6 +50,7 @@ public final class AutoScalingConfiguration
         this.id = id;
         this.displayName = displayName;
         this.secretId = secretId;
+        this.shape = shape;
         this.nodeType = nodeType;
         this.lifecycleState = lifecycleState;
         this.timeCreated = timeCreated;
@@ -105,6 +108,21 @@ public final class AutoScalingConfiguration
         public Builder secretId(String secretId) {
             this.secretId = secretId;
             this.__explicitlySet__.add("secretId");
+            return this;
+        }
+        /** Shape to be used for autoscale */
+        @com.fasterxml.jackson.annotation.JsonProperty("shape")
+        private String shape;
+
+        /**
+         * Shape to be used for autoscale
+         *
+         * @param shape the value to set
+         * @return this builder
+         */
+        public Builder shape(String shape) {
+            this.shape = shape;
+            this.__explicitlySet__.add("shape");
             return this;
         }
         /**
@@ -203,6 +221,7 @@ public final class AutoScalingConfiguration
                             this.id,
                             this.displayName,
                             this.secretId,
+                            this.shape,
                             this.nodeType,
                             this.lifecycleState,
                             this.timeCreated,
@@ -225,6 +244,9 @@ public final class AutoScalingConfiguration
             }
             if (model.wasPropertyExplicitlySet("secretId")) {
                 this.secretId(model.getSecretId());
+            }
+            if (model.wasPropertyExplicitlySet("shape")) {
+                this.shape(model.getShape());
             }
             if (model.wasPropertyExplicitlySet("nodeType")) {
                 this.nodeType(model.getNodeType());
@@ -298,6 +320,19 @@ public final class AutoScalingConfiguration
      */
     public String getSecretId() {
         return secretId;
+    }
+
+    /** Shape to be used for autoscale */
+    @com.fasterxml.jackson.annotation.JsonProperty("shape")
+    private final String shape;
+
+    /**
+     * Shape to be used for autoscale
+     *
+     * @return the value
+     */
+    public String getShape() {
+        return shape;
     }
 
     /**
@@ -443,6 +478,7 @@ public final class AutoScalingConfiguration
         sb.append("id=").append(String.valueOf(this.id));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", secretId=").append(String.valueOf(this.secretId));
+        sb.append(", shape=").append(String.valueOf(this.shape));
         sb.append(", nodeType=").append(String.valueOf(this.nodeType));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
@@ -466,6 +502,7 @@ public final class AutoScalingConfiguration
         return java.util.Objects.equals(this.id, other.id)
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.secretId, other.secretId)
+                && java.util.Objects.equals(this.shape, other.shape)
                 && java.util.Objects.equals(this.nodeType, other.nodeType)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
@@ -482,6 +519,7 @@ public final class AutoScalingConfiguration
         result = (result * PRIME) + (this.id == null ? 43 : this.id.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.secretId == null ? 43 : this.secretId.hashCode());
+        result = (result * PRIME) + (this.shape == null ? 43 : this.shape.hashCode());
         result = (result * PRIME) + (this.nodeType == null ? 43 : this.nodeType.hashCode());
         result =
                 (result * PRIME)

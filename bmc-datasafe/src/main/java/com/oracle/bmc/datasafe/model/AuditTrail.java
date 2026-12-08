@@ -28,6 +28,7 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
         "id",
         "auditProfileId",
         "targetId",
+        "targetType",
         "displayName",
         "timeCreated",
         "timeUpdated",
@@ -55,6 +56,7 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
             String id,
             String auditProfileId,
             String targetId,
+            TargetType targetType,
             String displayName,
             java.util.Date timeCreated,
             java.util.Date timeUpdated,
@@ -81,6 +83,7 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
         this.id = id;
         this.auditProfileId = auditProfileId;
         this.targetId = targetId;
+        this.targetType = targetType;
         this.displayName = displayName;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
@@ -137,12 +140,16 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
             this.__explicitlySet__.add("auditProfileId");
             return this;
         }
-        /** The OCID of the Data Safe target for which the audit trail is created. */
+        /**
+         * The OCID of the target database or target database group for which the audit trail is
+         * created.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("targetId")
         private String targetId;
 
         /**
-         * The OCID of the Data Safe target for which the audit trail is created.
+         * The OCID of the target database or target database group for which the audit trail is
+         * created.
          *
          * @param targetId the value to set
          * @return this builder
@@ -150,6 +157,21 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
         public Builder targetId(String targetId) {
             this.targetId = targetId;
             this.__explicitlySet__.add("targetId");
+            return this;
+        }
+        /** The resource type that is represented by the audit trail. */
+        @com.fasterxml.jackson.annotation.JsonProperty("targetType")
+        private TargetType targetType;
+
+        /**
+         * The resource type that is represented by the audit trail.
+         *
+         * @param targetType the value to set
+         * @return this builder
+         */
+        public Builder targetType(TargetType targetType) {
+            this.targetType = targetType;
+            this.__explicitlySet__.add("targetType");
             return this;
         }
         /** The display name of the audit trail. */
@@ -551,6 +573,7 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
                             this.id,
                             this.auditProfileId,
                             this.targetId,
+                            this.targetType,
                             this.displayName,
                             this.timeCreated,
                             this.timeUpdated,
@@ -589,6 +612,9 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
             }
             if (model.wasPropertyExplicitlySet("targetId")) {
                 this.targetId(model.getTargetId());
+            }
+            if (model.wasPropertyExplicitlySet("targetType")) {
+                this.targetType(model.getTargetType());
             }
             if (model.wasPropertyExplicitlySet("displayName")) {
                 this.displayName(model.getDisplayName());
@@ -695,17 +721,80 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
         return auditProfileId;
     }
 
-    /** The OCID of the Data Safe target for which the audit trail is created. */
+    /**
+     * The OCID of the target database or target database group for which the audit trail is
+     * created.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("targetId")
     private final String targetId;
 
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is
+     * created.
      *
      * @return the value
      */
     public String getTargetId() {
         return targetId;
+    }
+
+    /** The resource type that is represented by the audit trail. */
+    public enum TargetType implements com.oracle.bmc.http.internal.BmcEnum {
+        TargetDatabase("TARGET_DATABASE"),
+        TargetDatabaseGroup("TARGET_DATABASE_GROUP"),
+
+        /**
+         * This value is used if a service returns a value for this enum that is not recognized by
+         * this version of the SDK.
+         */
+        UnknownEnumValue(null);
+
+        private static final org.slf4j.Logger LOG =
+                org.slf4j.LoggerFactory.getLogger(TargetType.class);
+
+        private final String value;
+        private static java.util.Map<String, TargetType> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (TargetType v : TargetType.values()) {
+                if (v != UnknownEnumValue) {
+                    map.put(v.getValue(), v);
+                }
+            }
+        }
+
+        TargetType(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static TargetType create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            LOG.warn(
+                    "Received unknown value '{}' for enum 'TargetType', returning UnknownEnumValue",
+                    key);
+            return UnknownEnumValue;
+        }
+    };
+    /** The resource type that is represented by the audit trail. */
+    @com.fasterxml.jackson.annotation.JsonProperty("targetType")
+    private final TargetType targetType;
+
+    /**
+     * The resource type that is represented by the audit trail.
+     *
+     * @return the value
+     */
+    public TargetType getTargetType() {
+        return targetType;
     }
 
     /** The display name of the audit trail. */
@@ -1114,6 +1203,7 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
         sb.append("id=").append(String.valueOf(this.id));
         sb.append(", auditProfileId=").append(String.valueOf(this.auditProfileId));
         sb.append(", targetId=").append(String.valueOf(this.targetId));
+        sb.append(", targetType=").append(String.valueOf(this.targetType));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
@@ -1155,6 +1245,7 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
         return java.util.Objects.equals(this.id, other.id)
                 && java.util.Objects.equals(this.auditProfileId, other.auditProfileId)
                 && java.util.Objects.equals(this.targetId, other.targetId)
+                && java.util.Objects.equals(this.targetType, other.targetType)
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
@@ -1192,6 +1283,7 @@ public final class AuditTrail extends com.oracle.bmc.http.client.internal.Explic
                 (result * PRIME)
                         + (this.auditProfileId == null ? 43 : this.auditProfileId.hashCode());
         result = (result * PRIME) + (this.targetId == null ? 43 : this.targetId.hashCode());
+        result = (result * PRIME) + (this.targetType == null ? 43 : this.targetType.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());

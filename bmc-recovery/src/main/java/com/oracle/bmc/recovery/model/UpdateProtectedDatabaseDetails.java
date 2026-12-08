@@ -23,6 +23,30 @@ package com.oracle.bmc.recovery.model;
 public final class UpdateProtectedDatabaseDetails
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
+    public UpdateProtectedDatabaseDetails(
+            String displayName,
+            DatabaseSizes databaseSize,
+            Integer databaseSizeInGBs,
+            String password,
+            String protectionPolicyId,
+            java.util.List<RecoveryServiceSubnetInput> recoveryServiceSubnets,
+            Boolean isRedoLogsShipped,
+            java.util.Map<String, String> freeformTags,
+            java.util.Map<String, java.util.Map<String, Object>> definedTags) {
+        super();
+        this.displayName = displayName;
+        this.databaseSize = databaseSize;
+        this.databaseSizeInGBs = databaseSizeInGBs;
+        this.password = password != null ? password.toCharArray() : null;
+        this.protectionPolicyId = protectionPolicyId;
+        this.recoveryServiceSubnets = recoveryServiceSubnets;
+        this.isRedoLogsShipped = isRedoLogsShipped;
+        this.freeformTags = freeformTags;
+        this.definedTags = definedTags;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonCreator
+    @Deprecated
     @java.beans.ConstructorProperties({
         "displayName",
         "databaseSize",
@@ -38,7 +62,7 @@ public final class UpdateProtectedDatabaseDetails
             String displayName,
             DatabaseSizes databaseSize,
             Integer databaseSizeInGBs,
-            String password,
+            char[] password,
             String protectionPolicyId,
             java.util.List<RecoveryServiceSubnetInput> recoveryServiceSubnets,
             Boolean isRedoLogsShipped,
@@ -119,7 +143,7 @@ public final class UpdateProtectedDatabaseDetails
          * passsword.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("password")
-        private String password;
+        private char[] password;
 
         /**
          * Password credential which can be used to connect to Protected Database. It must contain
@@ -131,8 +155,14 @@ public final class UpdateProtectedDatabaseDetails
          * @param password the value to set
          * @return this builder
          */
-        public Builder password(String password) {
+        public Builder password(char[] password) {
             this.password = password;
+            this.__explicitlySet__.add("password");
+            return this;
+        }
+
+        public Builder password(String password) {
+            this.password = password != null ? password.toCharArray() : null;
             this.__explicitlySet__.add("password");
             return this;
         }
@@ -193,15 +223,19 @@ public final class UpdateProtectedDatabaseDetails
             return this;
         }
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists
-         * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+         * name, type, or namespace. For more information, see [Resource
+         * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+         * Example: {@code {"Department": "Finance"}}
          */
         @com.fasterxml.jackson.annotation.JsonProperty("freeformTags")
         private java.util.Map<String, String> freeformTags;
 
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists
-         * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+         * name, type, or namespace. For more information, see [Resource
+         * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+         * Example: {@code {"Department": "Finance"}}
          *
          * @param freeformTags the value to set
          * @return this builder
@@ -353,7 +387,23 @@ public final class UpdateProtectedDatabaseDetails
      * username "admin", regardless of casing. Password must not be same as current passsword.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("password")
-    private final String password;
+    private final char[] password;
+
+    /**
+     * Password credential which can be used to connect to Protected Database. It must contain at
+     * least 2 uppercase, 2 lowercase, 2 numeric and 2 special characters. The special characters
+     * must be underscore (_), number sign (#) or hyphen (-). The password must not contain the
+     * username &quot;admin&quot;, regardless of casing. Password must not be same as current
+     * passsword.
+     *
+     * @return the value
+     * @deprecated Use getPassword__AsCharArray() instead.
+     */
+    @Deprecated
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public String getPassword() {
+        return password != null ? new String(password) : null;
+    }
 
     /**
      * Password credential which can be used to connect to Protected Database. It must contain at
@@ -363,7 +413,8 @@ public final class UpdateProtectedDatabaseDetails
      *
      * @return the value
      */
-    public String getPassword() {
+    @com.fasterxml.jackson.annotation.JsonProperty("password")
+    public char[] getPassword__AsCharArray() {
         return password;
     }
 
@@ -417,15 +468,19 @@ public final class UpdateProtectedDatabaseDetails
     }
 
     /**
-     * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
-     * cross-compatibility only. Example: {@code {"bar-key": "value"}}
+     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+     * name, type, or namespace. For more information, see [Resource
+     * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example:
+     * {@code {"Department": "Finance"}}
      */
     @com.fasterxml.jackson.annotation.JsonProperty("freeformTags")
     private final java.util.Map<String, String> freeformTags;
 
     /**
-     * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
-     * cross-compatibility only. Example: {@code {"bar-key": "value"}}
+     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
+     * name, type, or namespace. For more information, see [Resource
+     * Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example:
+     * {@code {"Department": "Finance"}}
      *
      * @return the value
      */
@@ -470,7 +525,7 @@ public final class UpdateProtectedDatabaseDetails
         sb.append("displayName=").append(String.valueOf(this.displayName));
         sb.append(", databaseSize=").append(String.valueOf(this.databaseSize));
         sb.append(", databaseSizeInGBs=").append(String.valueOf(this.databaseSizeInGBs));
-        sb.append(", password=").append(String.valueOf(this.password));
+        sb.append(", password=").append("<redacted>");
         sb.append(", protectionPolicyId=").append(String.valueOf(this.protectionPolicyId));
         sb.append(", recoveryServiceSubnets=").append(String.valueOf(this.recoveryServiceSubnets));
         sb.append(", isRedoLogsShipped=").append(String.valueOf(this.isRedoLogsShipped));

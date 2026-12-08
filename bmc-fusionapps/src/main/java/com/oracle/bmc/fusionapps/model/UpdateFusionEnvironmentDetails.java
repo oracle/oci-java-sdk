@@ -25,7 +25,6 @@ public final class UpdateFusionEnvironmentDetails
     @Deprecated
     @java.beans.ConstructorProperties({
         "displayName",
-        "kmsKeyId",
         "maintenancePolicy",
         "additionalLanguagePacks",
         "isIPv6DualStackEnabled",
@@ -36,7 +35,6 @@ public final class UpdateFusionEnvironmentDetails
     })
     public UpdateFusionEnvironmentDetails(
             String displayName,
-            String kmsKeyId,
             MaintenancePolicy maintenancePolicy,
             java.util.List<String> additionalLanguagePacks,
             Boolean isIPv6DualStackEnabled,
@@ -46,7 +44,6 @@ public final class UpdateFusionEnvironmentDetails
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
         this.displayName = displayName;
-        this.kmsKeyId = kmsKeyId;
         this.maintenancePolicy = maintenancePolicy;
         this.additionalLanguagePacks = additionalLanguagePacks;
         this.isIPv6DualStackEnabled = isIPv6DualStackEnabled;
@@ -71,21 +68,6 @@ public final class UpdateFusionEnvironmentDetails
         public Builder displayName(String displayName) {
             this.displayName = displayName;
             this.__explicitlySet__.add("displayName");
-            return this;
-        }
-        /** byok kms keyId */
-        @com.fasterxml.jackson.annotation.JsonProperty("kmsKeyId")
-        private String kmsKeyId;
-
-        /**
-         * byok kms keyId
-         *
-         * @param kmsKeyId the value to set
-         * @return this builder
-         */
-        public Builder kmsKeyId(String kmsKeyId) {
-            this.kmsKeyId = kmsKeyId;
-            this.__explicitlySet__.add("kmsKeyId");
             return this;
         }
 
@@ -221,7 +203,6 @@ public final class UpdateFusionEnvironmentDetails
             UpdateFusionEnvironmentDetails model =
                     new UpdateFusionEnvironmentDetails(
                             this.displayName,
-                            this.kmsKeyId,
                             this.maintenancePolicy,
                             this.additionalLanguagePacks,
                             this.isIPv6DualStackEnabled,
@@ -239,9 +220,6 @@ public final class UpdateFusionEnvironmentDetails
         public Builder copy(UpdateFusionEnvironmentDetails model) {
             if (model.wasPropertyExplicitlySet("displayName")) {
                 this.displayName(model.getDisplayName());
-            }
-            if (model.wasPropertyExplicitlySet("kmsKeyId")) {
-                this.kmsKeyId(model.getKmsKeyId());
             }
             if (model.wasPropertyExplicitlySet("maintenancePolicy")) {
                 this.maintenancePolicy(model.getMaintenancePolicy());
@@ -288,19 +266,6 @@ public final class UpdateFusionEnvironmentDetails
      */
     public String getDisplayName() {
         return displayName;
-    }
-
-    /** byok kms keyId */
-    @com.fasterxml.jackson.annotation.JsonProperty("kmsKeyId")
-    private final String kmsKeyId;
-
-    /**
-     * byok kms keyId
-     *
-     * @return the value
-     */
-    public String getKmsKeyId() {
-        return kmsKeyId;
     }
 
     @com.fasterxml.jackson.annotation.JsonProperty("maintenancePolicy")
@@ -428,7 +393,6 @@ public final class UpdateFusionEnvironmentDetails
         sb.append("UpdateFusionEnvironmentDetails(");
         sb.append("super=").append(super.toString());
         sb.append("displayName=").append(String.valueOf(this.displayName));
-        sb.append(", kmsKeyId=").append(String.valueOf(this.kmsKeyId));
         sb.append(", maintenancePolicy=").append(String.valueOf(this.maintenancePolicy));
         sb.append(", additionalLanguagePacks=")
                 .append(String.valueOf(this.additionalLanguagePacks));
@@ -452,7 +416,6 @@ public final class UpdateFusionEnvironmentDetails
 
         UpdateFusionEnvironmentDetails other = (UpdateFusionEnvironmentDetails) o;
         return java.util.Objects.equals(this.displayName, other.displayName)
-                && java.util.Objects.equals(this.kmsKeyId, other.kmsKeyId)
                 && java.util.Objects.equals(this.maintenancePolicy, other.maintenancePolicy)
                 && java.util.Objects.equals(
                         this.additionalLanguagePacks, other.additionalLanguagePacks)
@@ -470,7 +433,6 @@ public final class UpdateFusionEnvironmentDetails
         final int PRIME = 59;
         int result = 1;
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
-        result = (result * PRIME) + (this.kmsKeyId == null ? 43 : this.kmsKeyId.hashCode());
         result =
                 (result * PRIME)
                         + (this.maintenancePolicy == null ? 43 : this.maintenancePolicy.hashCode());

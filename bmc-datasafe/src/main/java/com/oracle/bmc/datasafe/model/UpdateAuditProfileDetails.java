@@ -28,6 +28,7 @@ public final class UpdateAuditProfileDetails
         "displayName",
         "isPaidUsageEnabled",
         "isOverrideGlobalPaidUsage",
+        "isAuditTrailCollectionContinuedAfterMemberRemoval",
         "freeformTags",
         "definedTags"
     })
@@ -36,6 +37,7 @@ public final class UpdateAuditProfileDetails
             String displayName,
             Boolean isPaidUsageEnabled,
             Boolean isOverrideGlobalPaidUsage,
+            Boolean isAuditTrailCollectionContinuedAfterMemberRemoval,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
@@ -43,6 +45,8 @@ public final class UpdateAuditProfileDetails
         this.displayName = displayName;
         this.isPaidUsageEnabled = isPaidUsageEnabled;
         this.isOverrideGlobalPaidUsage = isOverrideGlobalPaidUsage;
+        this.isAuditTrailCollectionContinuedAfterMemberRemoval =
+                isAuditTrailCollectionContinuedAfterMemberRemoval;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -134,6 +138,30 @@ public final class UpdateAuditProfileDetails
             return this;
         }
         /**
+         * Indicates whether audit collection should continue on a target database audit trail after
+         * the target database is removed from this target database group. This property applies
+         * only to target database group audit profiles.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty(
+                "isAuditTrailCollectionContinuedAfterMemberRemoval")
+        private Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+        /**
+         * Indicates whether audit collection should continue on a target database audit trail after
+         * the target database is removed from this target database group. This property applies
+         * only to target database group audit profiles.
+         *
+         * @param isAuditTrailCollectionContinuedAfterMemberRemoval the value to set
+         * @return this builder
+         */
+        public Builder isAuditTrailCollectionContinuedAfterMemberRemoval(
+                Boolean isAuditTrailCollectionContinuedAfterMemberRemoval) {
+            this.isAuditTrailCollectionContinuedAfterMemberRemoval =
+                    isAuditTrailCollectionContinuedAfterMemberRemoval;
+            this.__explicitlySet__.add("isAuditTrailCollectionContinuedAfterMemberRemoval");
+            return this;
+        }
+        /**
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
          * name, type, or namespace. For more information, see [Resource
          * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
@@ -193,6 +221,7 @@ public final class UpdateAuditProfileDetails
                             this.displayName,
                             this.isPaidUsageEnabled,
                             this.isOverrideGlobalPaidUsage,
+                            this.isAuditTrailCollectionContinuedAfterMemberRemoval,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -214,6 +243,11 @@ public final class UpdateAuditProfileDetails
             }
             if (model.wasPropertyExplicitlySet("isOverrideGlobalPaidUsage")) {
                 this.isOverrideGlobalPaidUsage(model.getIsOverrideGlobalPaidUsage());
+            }
+            if (model.wasPropertyExplicitlySet(
+                    "isAuditTrailCollectionContinuedAfterMemberRemoval")) {
+                this.isAuditTrailCollectionContinuedAfterMemberRemoval(
+                        model.getIsAuditTrailCollectionContinuedAfterMemberRemoval());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -309,6 +343,26 @@ public final class UpdateAuditProfileDetails
     }
 
     /**
+     * Indicates whether audit collection should continue on a target database audit trail after the
+     * target database is removed from this target database group. This property applies only to
+     * target database group audit profiles.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty(
+            "isAuditTrailCollectionContinuedAfterMemberRemoval")
+    private final Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+    /**
+     * Indicates whether audit collection should continue on a target database audit trail after the
+     * target database is removed from this target database group. This property applies only to
+     * target database group audit profiles.
+     *
+     * @return the value
+     */
+    public Boolean getIsAuditTrailCollectionContinuedAfterMemberRemoval() {
+        return isAuditTrailCollectionContinuedAfterMemberRemoval;
+    }
+
+    /**
      * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
      * name, type, or namespace. For more information, see [Resource
      * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
@@ -372,6 +426,8 @@ public final class UpdateAuditProfileDetails
         sb.append(", isPaidUsageEnabled=").append(String.valueOf(this.isPaidUsageEnabled));
         sb.append(", isOverrideGlobalPaidUsage=")
                 .append(String.valueOf(this.isOverrideGlobalPaidUsage));
+        sb.append(", isAuditTrailCollectionContinuedAfterMemberRemoval=")
+                .append(String.valueOf(this.isAuditTrailCollectionContinuedAfterMemberRemoval));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -393,6 +449,9 @@ public final class UpdateAuditProfileDetails
                 && java.util.Objects.equals(this.isPaidUsageEnabled, other.isPaidUsageEnabled)
                 && java.util.Objects.equals(
                         this.isOverrideGlobalPaidUsage, other.isOverrideGlobalPaidUsage)
+                && java.util.Objects.equals(
+                        this.isAuditTrailCollectionContinuedAfterMemberRemoval,
+                        other.isAuditTrailCollectionContinuedAfterMemberRemoval)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -414,6 +473,12 @@ public final class UpdateAuditProfileDetails
                         + (this.isOverrideGlobalPaidUsage == null
                                 ? 43
                                 : this.isOverrideGlobalPaidUsage.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.isAuditTrailCollectionContinuedAfterMemberRemoval == null
+                                ? 43
+                                : this.isAuditTrailCollectionContinuedAfterMemberRemoval
+                                        .hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

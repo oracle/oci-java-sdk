@@ -48,6 +48,19 @@ public class ChatRequest
     public String getOpcRequestId() {
         return opcRequestId;
     }
+    /**
+     * Optional JSON metadata used to select a Guardrails system version, for example {@code
+     * {"guardrailVersion":"1.1.2"}}.
+     */
+    private String opcGuardrailMetadata;
+
+    /**
+     * Optional JSON metadata used to select a Guardrails system version, for example {@code
+     * {"guardrailVersion":"1.1.2"}}.
+     */
+    public String getOpcGuardrailMetadata() {
+        return opcGuardrailMetadata;
+    }
 
     /**
      * Alternative accessor for the body parameter.
@@ -120,6 +133,24 @@ public class ChatRequest
         }
 
         /**
+         * Optional JSON metadata used to select a Guardrails system version, for example {@code
+         * {"guardrailVersion":"1.1.2"}}.
+         */
+        private String opcGuardrailMetadata = null;
+
+        /**
+         * Optional JSON metadata used to select a Guardrails system version, for example {@code
+         * {"guardrailVersion":"1.1.2"}}.
+         *
+         * @param opcGuardrailMetadata the value to set
+         * @return this builder instance
+         */
+        public Builder opcGuardrailMetadata(String opcGuardrailMetadata) {
+            this.opcGuardrailMetadata = opcGuardrailMetadata;
+            return this;
+        }
+
+        /**
          * Set the invocation callback for the request to be built.
          *
          * @param invocationCallback the invocation callback to be set for the request
@@ -152,6 +183,7 @@ public class ChatRequest
             chatDetails(o.getChatDetails());
             opcRetryToken(o.getOpcRetryToken());
             opcRequestId(o.getOpcRequestId());
+            opcGuardrailMetadata(o.getOpcGuardrailMetadata());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -201,8 +233,9 @@ public class ChatRequest
             request.chatDetails = chatDetails;
             request.opcRetryToken = opcRetryToken;
             request.opcRequestId = opcRequestId;
+            request.opcGuardrailMetadata = opcGuardrailMetadata;
             return request;
-            // new ChatRequest(chatDetails, opcRetryToken, opcRequestId);
+            // new ChatRequest(chatDetails, opcRetryToken, opcRequestId, opcGuardrailMetadata);
         }
     }
 
@@ -215,7 +248,8 @@ public class ChatRequest
         return new Builder()
                 .chatDetails(chatDetails)
                 .opcRetryToken(opcRetryToken)
-                .opcRequestId(opcRequestId);
+                .opcRequestId(opcRequestId)
+                .opcGuardrailMetadata(opcGuardrailMetadata);
     }
 
     /**
@@ -235,6 +269,7 @@ public class ChatRequest
         sb.append(",chatDetails=").append(String.valueOf(this.chatDetails));
         sb.append(",opcRetryToken=").append(String.valueOf(this.opcRetryToken));
         sb.append(",opcRequestId=").append(String.valueOf(this.opcRequestId));
+        sb.append(",opcGuardrailMetadata=").append(String.valueOf(this.opcGuardrailMetadata));
         sb.append(")");
         return sb.toString();
     }
@@ -252,7 +287,8 @@ public class ChatRequest
         return super.equals(o)
                 && java.util.Objects.equals(this.chatDetails, other.chatDetails)
                 && java.util.Objects.equals(this.opcRetryToken, other.opcRetryToken)
-                && java.util.Objects.equals(this.opcRequestId, other.opcRequestId);
+                && java.util.Objects.equals(this.opcRequestId, other.opcRequestId)
+                && java.util.Objects.equals(this.opcGuardrailMetadata, other.opcGuardrailMetadata);
     }
 
     @Override
@@ -264,6 +300,11 @@ public class ChatRequest
                 (result * PRIME)
                         + (this.opcRetryToken == null ? 43 : this.opcRetryToken.hashCode());
         result = (result * PRIME) + (this.opcRequestId == null ? 43 : this.opcRequestId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.opcGuardrailMetadata == null
+                                ? 43
+                                : this.opcGuardrailMetadata.hashCode());
         return result;
     }
 }

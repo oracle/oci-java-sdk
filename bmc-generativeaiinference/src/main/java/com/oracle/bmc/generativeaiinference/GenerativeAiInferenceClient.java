@@ -145,6 +145,7 @@ public class GenerativeAiInferenceClient extends com.oracle.bmc.http.internal.Ba
                 .accept("application/json, text/event-stream")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("opc-guardrail-metadata", request.getOpcGuardrailMetadata())
                 .operationUsesDefaultRetries()
                 .hasBody()
                 .handleBody(

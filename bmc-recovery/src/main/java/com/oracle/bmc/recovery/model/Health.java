@@ -10,6 +10,7 @@ public enum Health implements com.oracle.bmc.http.internal.BmcEnum {
     Protected("PROTECTED"),
     Warning("WARNING"),
     Alert("ALERT"),
+    Unknown("UNKNOWN"),
 
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

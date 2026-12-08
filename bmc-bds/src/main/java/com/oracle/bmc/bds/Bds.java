@@ -1463,6 +1463,43 @@ public interface Bds extends AutoCloseable {
     ListWorkRequestsResponse listWorkRequests(ListWorkRequestsRequest request);
 
     /**
+     * Moves all existing Compute instances belonging to the BDS cluster into the Compute capacity
+     * reservations referenced by the cluster's current active BDS capacity reservation
+     * configuration
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation will not retry by default, users
+     *     can also use RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION provided by the SDK to
+     *     enable retries for it. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/bds/MoveInstancesIntoCapacityReservationExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     MoveInstancesIntoCapacityReservation API.
+     */
+    MoveInstancesIntoCapacityReservationResponse moveInstancesIntoCapacityReservation(
+            MoveInstancesIntoCapacityReservationRequest request);
+
+    /**
+     * Moves all existing Compute instances belonging to the BDS cluster out of their Compute
+     * capacity reservations and into the on-demand capacity.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation will not retry by default, users
+     *     can also use RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION provided by the SDK to
+     *     enable retries for it. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/bds/MoveInstancesOutOfCapacityReservationExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     MoveInstancesOutOfCapacityReservation API.
+     */
+    MoveInstancesOutOfCapacityReservationResponse moveInstancesOutOfCapacityReservation(
+            MoveInstancesOutOfCapacityReservationRequest request);
+
+    /**
      * Refresh confidential application for the given identity configuration in case of any update
      * to the confidential application (e.g. regenerated client secret)
      *
