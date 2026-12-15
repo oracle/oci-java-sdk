@@ -1121,6 +1121,127 @@ public class FleetSoftwareUpdatePaginators {
 
     /**
      * Creates a new iterable which will iterate over the responses received from the
+     * listReleaseVersions operation. This iterable will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListReleaseVersionsResponse> listReleaseVersionsResponseIterator(
+            final ListReleaseVersionsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListReleaseVersionsRequest.Builder,
+                ListReleaseVersionsRequest,
+                ListReleaseVersionsResponse>(
+                new java.util.function.Supplier<ListReleaseVersionsRequest.Builder>() {
+                    @Override
+                    public ListReleaseVersionsRequest.Builder get() {
+                        return ListReleaseVersionsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListReleaseVersionsResponse, String>() {
+                    @Override
+                    public String apply(ListReleaseVersionsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListReleaseVersionsRequest.Builder>,
+                        ListReleaseVersionsRequest>() {
+                    @Override
+                    public ListReleaseVersionsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListReleaseVersionsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListReleaseVersionsRequest, ListReleaseVersionsResponse>() {
+                    @Override
+                    public ListReleaseVersionsResponse apply(ListReleaseVersionsRequest request) {
+                        return client.listReleaseVersions(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionSummary} objects contained in
+     * responses from the listReleaseVersions operation. This iterable will fetch more data from the
+     * server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionSummary} objects contained in
+     *     responses received from the service.
+     */
+    public Iterable<com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionSummary>
+            listReleaseVersionsRecordIterator(final ListReleaseVersionsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListReleaseVersionsRequest.Builder,
+                ListReleaseVersionsRequest,
+                ListReleaseVersionsResponse,
+                com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionSummary>(
+                new java.util.function.Supplier<ListReleaseVersionsRequest.Builder>() {
+                    @Override
+                    public ListReleaseVersionsRequest.Builder get() {
+                        return ListReleaseVersionsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListReleaseVersionsResponse, String>() {
+                    @Override
+                    public String apply(ListReleaseVersionsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListReleaseVersionsRequest.Builder>,
+                        ListReleaseVersionsRequest>() {
+                    @Override
+                    public ListReleaseVersionsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListReleaseVersionsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListReleaseVersionsRequest, ListReleaseVersionsResponse>() {
+                    @Override
+                    public ListReleaseVersionsResponse apply(ListReleaseVersionsRequest request) {
+                        return client.listReleaseVersions(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListReleaseVersionsResponse,
+                        java.util.List<
+                                com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionSummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionSummary>
+                            apply(ListReleaseVersionsResponse response) {
+                        return response.getReleaseVersionCollection().getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
      * listWorkRequestErrors operation. This iterable will fetch more data from the server as
      * needed.
      *

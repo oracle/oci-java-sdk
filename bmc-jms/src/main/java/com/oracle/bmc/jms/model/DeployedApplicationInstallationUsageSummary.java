@@ -36,6 +36,7 @@ public final class DeployedApplicationInstallationUsageSummary
         "fleetId",
         "applicationName",
         "applicationType",
+        "labels",
         "applicationSourcePath",
         "isClustered",
         "approximateJavaServerInstanceCount",
@@ -51,6 +52,7 @@ public final class DeployedApplicationInstallationUsageSummary
             String fleetId,
             String applicationName,
             String applicationType,
+            java.util.List<ApplicationLabel> labels,
             String applicationSourcePath,
             Boolean isClustered,
             Integer approximateJavaServerInstanceCount,
@@ -65,6 +67,7 @@ public final class DeployedApplicationInstallationUsageSummary
         this.fleetId = fleetId;
         this.applicationName = applicationName;
         this.applicationType = applicationType;
+        this.labels = labels;
         this.applicationSourcePath = applicationSourcePath;
         this.isClustered = isClustered;
         this.approximateJavaServerInstanceCount = approximateJavaServerInstanceCount;
@@ -160,6 +163,21 @@ public final class DeployedApplicationInstallationUsageSummary
             this.__explicitlySet__.add("applicationType");
             return this;
         }
+        /** The labels assigned to the deployed application installation, ordered by name. */
+        @com.fasterxml.jackson.annotation.JsonProperty("labels")
+        private java.util.List<ApplicationLabel> labels;
+
+        /**
+         * The labels assigned to the deployed application installation, ordered by name.
+         *
+         * @param labels the value to set
+         * @return this builder
+         */
+        public Builder labels(java.util.List<ApplicationLabel> labels) {
+            this.labels = labels;
+            this.__explicitlySet__.add("labels");
+            return this;
+        }
         /** The full path to source WAR or EAR file for deployed application. */
         @com.fasterxml.jackson.annotation.JsonProperty("applicationSourcePath")
         private String applicationSourcePath;
@@ -192,14 +210,14 @@ public final class DeployedApplicationInstallationUsageSummary
         }
         /**
          * The approximate count of Java Server instances running the deployed application
-         * installations.
+         * installations in the last 24 hours.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateJavaServerInstanceCount")
         private Integer approximateJavaServerInstanceCount;
 
         /**
          * The approximate count of Java Server instances running the deployed application
-         * installations.
+         * installations in the last 24 hours.
          *
          * @param approximateJavaServerInstanceCount the value to set
          * @return this builder
@@ -210,12 +228,12 @@ public final class DeployedApplicationInstallationUsageSummary
             this.__explicitlySet__.add("approximateJavaServerInstanceCount");
             return this;
         }
-        /** The approximate count of libraries in the deployed application. */
+        /** The approximate count of libraries in the deployed application in the last 24 hours. */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryCount")
         private Integer approximateLibraryCount;
 
         /**
-         * The approximate count of libraries in the deployed application.
+         * The approximate count of libraries in the deployed application in the last 24 hours.
          *
          * @param approximateLibraryCount the value to set
          * @return this builder
@@ -321,6 +339,7 @@ public final class DeployedApplicationInstallationUsageSummary
                             this.fleetId,
                             this.applicationName,
                             this.applicationType,
+                            this.labels,
                             this.applicationSourcePath,
                             this.isClustered,
                             this.approximateJavaServerInstanceCount,
@@ -351,6 +370,9 @@ public final class DeployedApplicationInstallationUsageSummary
             }
             if (model.wasPropertyExplicitlySet("applicationType")) {
                 this.applicationType(model.getApplicationType());
+            }
+            if (model.wasPropertyExplicitlySet("labels")) {
+                this.labels(model.getLabels());
             }
             if (model.wasPropertyExplicitlySet("applicationSourcePath")) {
                 this.applicationSourcePath(model.getApplicationSourcePath());
@@ -463,6 +485,19 @@ public final class DeployedApplicationInstallationUsageSummary
         return applicationType;
     }
 
+    /** The labels assigned to the deployed application installation, ordered by name. */
+    @com.fasterxml.jackson.annotation.JsonProperty("labels")
+    private final java.util.List<ApplicationLabel> labels;
+
+    /**
+     * The labels assigned to the deployed application installation, ordered by name.
+     *
+     * @return the value
+     */
+    public java.util.List<ApplicationLabel> getLabels() {
+        return labels;
+    }
+
     /** The full path to source WAR or EAR file for deployed application. */
     @com.fasterxml.jackson.annotation.JsonProperty("applicationSourcePath")
     private final String applicationSourcePath;
@@ -490,15 +525,15 @@ public final class DeployedApplicationInstallationUsageSummary
     }
 
     /**
-     * The approximate count of Java Server instances running the deployed application
-     * installations.
+     * The approximate count of Java Server instances running the deployed application installations
+     * in the last 24 hours.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateJavaServerInstanceCount")
     private final Integer approximateJavaServerInstanceCount;
 
     /**
-     * The approximate count of Java Server instances running the deployed application
-     * installations.
+     * The approximate count of Java Server instances running the deployed application installations
+     * in the last 24 hours.
      *
      * @return the value
      */
@@ -506,12 +541,12 @@ public final class DeployedApplicationInstallationUsageSummary
         return approximateJavaServerInstanceCount;
     }
 
-    /** The approximate count of libraries in the deployed application. */
+    /** The approximate count of libraries in the deployed application in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryCount")
     private final Integer approximateLibraryCount;
 
     /**
-     * The approximate count of libraries in the deployed application.
+     * The approximate count of libraries in the deployed application in the last 24 hours.
      *
      * @return the value
      */
@@ -616,6 +651,7 @@ public final class DeployedApplicationInstallationUsageSummary
         sb.append(", fleetId=").append(String.valueOf(this.fleetId));
         sb.append(", applicationName=").append(String.valueOf(this.applicationName));
         sb.append(", applicationType=").append(String.valueOf(this.applicationType));
+        sb.append(", labels=").append(String.valueOf(this.labels));
         sb.append(", applicationSourcePath=").append(String.valueOf(this.applicationSourcePath));
         sb.append(", isClustered=").append(String.valueOf(this.isClustered));
         sb.append(", approximateJavaServerInstanceCount=")
@@ -647,6 +683,7 @@ public final class DeployedApplicationInstallationUsageSummary
                 && java.util.Objects.equals(this.fleetId, other.fleetId)
                 && java.util.Objects.equals(this.applicationName, other.applicationName)
                 && java.util.Objects.equals(this.applicationType, other.applicationType)
+                && java.util.Objects.equals(this.labels, other.labels)
                 && java.util.Objects.equals(this.applicationSourcePath, other.applicationSourcePath)
                 && java.util.Objects.equals(this.isClustered, other.isClustered)
                 && java.util.Objects.equals(
@@ -680,6 +717,7 @@ public final class DeployedApplicationInstallationUsageSummary
         result =
                 (result * PRIME)
                         + (this.applicationType == null ? 43 : this.applicationType.hashCode());
+        result = (result * PRIME) + (this.labels == null ? 43 : this.labels.hashCode());
         result =
                 (result * PRIME)
                         + (this.applicationSourcePath == null

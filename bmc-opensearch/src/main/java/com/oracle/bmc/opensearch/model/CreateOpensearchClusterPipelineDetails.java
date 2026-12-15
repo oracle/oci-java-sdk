@@ -38,6 +38,7 @@ public final class CreateOpensearchClusterPipelineDetails
         "subnetCompartmentId",
         "nsgId",
         "reverseConnectionEndpoints",
+        "loggingConfig",
         "freeformTags",
         "definedTags"
     })
@@ -56,6 +57,7 @@ public final class CreateOpensearchClusterPipelineDetails
             String subnetCompartmentId,
             String nsgId,
             java.util.List<OpensearchPipelineReverseConnectionEndpoint> reverseConnectionEndpoints,
+            LoggingConfig loggingConfig,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
@@ -73,6 +75,7 @@ public final class CreateOpensearchClusterPipelineDetails
         this.subnetCompartmentId = subnetCompartmentId;
         this.nsgId = nsgId;
         this.reverseConnectionEndpoints = reverseConnectionEndpoints;
+        this.loggingConfig = loggingConfig;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -308,6 +311,15 @@ public final class CreateOpensearchClusterPipelineDetails
             this.__explicitlySet__.add("reverseConnectionEndpoints");
             return this;
         }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+        private LoggingConfig loggingConfig;
+
+        public Builder loggingConfig(LoggingConfig loggingConfig) {
+            this.loggingConfig = loggingConfig;
+            this.__explicitlySet__.add("loggingConfig");
+            return this;
+        }
         /**
          * Simple key-value pair that is applied without any predefined name, type or scope. Exists
          * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
@@ -368,6 +380,7 @@ public final class CreateOpensearchClusterPipelineDetails
                             this.subnetCompartmentId,
                             this.nsgId,
                             this.reverseConnectionEndpoints,
+                            this.loggingConfig,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -419,6 +432,9 @@ public final class CreateOpensearchClusterPipelineDetails
             }
             if (model.wasPropertyExplicitlySet("reverseConnectionEndpoints")) {
                 this.reverseConnectionEndpoints(model.getReverseConnectionEndpoints());
+            }
+            if (model.wasPropertyExplicitlySet("loggingConfig")) {
+                this.loggingConfig(model.getLoggingConfig());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -639,6 +655,13 @@ public final class CreateOpensearchClusterPipelineDetails
         return reverseConnectionEndpoints;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+    private final LoggingConfig loggingConfig;
+
+    public LoggingConfig getLoggingConfig() {
+        return loggingConfig;
+    }
+
     /**
      * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
      * cross-compatibility only. Example: {@code {"bar-key": "value"}}
@@ -705,6 +728,7 @@ public final class CreateOpensearchClusterPipelineDetails
         sb.append(", nsgId=").append(String.valueOf(this.nsgId));
         sb.append(", reverseConnectionEndpoints=")
                 .append(String.valueOf(this.reverseConnectionEndpoints));
+        sb.append(", loggingConfig=").append(String.valueOf(this.loggingConfig));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -738,6 +762,7 @@ public final class CreateOpensearchClusterPipelineDetails
                 && java.util.Objects.equals(this.nsgId, other.nsgId)
                 && java.util.Objects.equals(
                         this.reverseConnectionEndpoints, other.reverseConnectionEndpoints)
+                && java.util.Objects.equals(this.loggingConfig, other.loggingConfig)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -781,6 +806,9 @@ public final class CreateOpensearchClusterPipelineDetails
                         + (this.reverseConnectionEndpoints == null
                                 ? 43
                                 : this.reverseConnectionEndpoints.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.loggingConfig == null ? 43 : this.loggingConfig.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

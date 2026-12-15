@@ -13,6 +13,11 @@ import com.oracle.bmc.jms.responses.*;
  * Management Service to monitor and manage the usage of Java in your enterprise. Use these APIs to
  * manage fleets, configure managed instances to report to fleets, and gain insights into the Java
  * workloads running on these instances by carrying out basic and advanced features.
+ *
+ * <p>The Java Management Service Fleets API provides both IPv4 and dual-stack (IPv4 and IPv6)
+ * endpoints. Use the IPv4 endpoint if your environment supports IPv4 only. Use the dual-stack
+ * endpoint if you want to connect over IPv6 while maintaining compatibility with IPv4. Dual-stack
+ * endpoints are identified by .ds. in the endpoint hostname.
  */
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20210610")
 public interface JavaManagementServiceAsync extends AutoCloseable {
@@ -90,6 +95,20 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
             com.oracle.bmc.responses.AsyncHandler<
                             AddFleetInstallationSitesRequest, AddFleetInstallationSitesResponse>
                     handler);
+
+    /**
+     * Assigns a manual label to applications and/or deployed applications in the specified fleet.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<AssignLabelResponse> assignLabel(
+            AssignLabelRequest request,
+            com.oracle.bmc.responses.AsyncHandler<AssignLabelRequest, AssignLabelResponse> handler);
 
     /**
      * Deletes the work request specified by an identifier.
@@ -191,6 +210,20 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
             CreateJmsPluginRequest request,
             com.oracle.bmc.responses.AsyncHandler<CreateJmsPluginRequest, CreateJmsPluginResponse>
                     handler);
+
+    /**
+     * Creates a label in the specified fleet.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<CreateLabelResponse> createLabel(
+            CreateLabelRequest request,
+            com.oracle.bmc.responses.AsyncHandler<CreateLabelRequest, CreateLabelResponse> handler);
 
     /**
      * Create a task schedule using the information provided.
@@ -305,6 +338,20 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
                     handler);
 
     /**
+     * Deletes a label with the specified identifier.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<DeleteLabelResponse> deleteLabel(
+            DeleteLabelRequest request,
+            com.oracle.bmc.responses.AsyncHandler<DeleteLabelRequest, DeleteLabelResponse> handler);
+
+    /**
      * Deletes only the metadata of the Performance Tuning Analysis result, but the file remains in
      * the object storage.
      *
@@ -366,6 +413,21 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
     java.util.concurrent.Future<EnableDrsResponse> enableDrs(
             EnableDrsRequest request,
             com.oracle.bmc.responses.AsyncHandler<EnableDrsRequest, EnableDrsResponse> handler);
+
+    /**
+     * Exports labels from the specified fleet to Object Storage.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<ExportLabelsResponse> exportLabels(
+            ExportLabelsRequest request,
+            com.oracle.bmc.responses.AsyncHandler<ExportLabelsRequest, ExportLabelsResponse>
+                    handler);
 
     /**
      * Generates Agent Deploy Script for Fleet using the information provided.
@@ -448,7 +510,7 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
             com.oracle.bmc.responses.AsyncHandler<GetDrsFileRequest, GetDrsFileResponse> handler);
 
     /**
-     * Returns export setting for the specified fleet.
+     * Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -463,7 +525,7 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
                     handler);
 
     /**
-     * Returns last export status for the specified fleet.
+     * Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -589,6 +651,20 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
                     handler);
 
     /**
+     * Retrieves a label with the specified identifier.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<GetLabelResponse> getLabel(
+            GetLabelRequest request,
+            com.oracle.bmc.responses.AsyncHandler<GetLabelRequest, GetLabelResponse> handler);
+
+    /**
      * Retrieve metadata of the Performance Tuning Analysis result.
      *
      * @param request The request object containing the details to send
@@ -634,6 +710,21 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
     java.util.concurrent.Future<GetWorkRequestResponse> getWorkRequest(
             GetWorkRequestRequest request,
             com.oracle.bmc.responses.AsyncHandler<GetWorkRequestRequest, GetWorkRequestResponse>
+                    handler);
+
+    /**
+     * Imports labels into the specified fleet from Object Storage.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<ImportLabelsResponse> importLabels(
+            ImportLabelsRequest request,
+            com.oracle.bmc.responses.AsyncHandler<ImportLabelsRequest, ImportLabelsResponse>
                     handler);
 
     /**
@@ -870,6 +961,20 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
             ListJreUsageRequest request,
             com.oracle.bmc.responses.AsyncHandler<ListJreUsageRequest, ListJreUsageResponse>
                     handler);
+
+    /**
+     * Returns a list of labels contained by a fleet.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<ListLabelsResponse> listLabels(
+            ListLabelsRequest request,
+            com.oracle.bmc.responses.AsyncHandler<ListLabelsRequest, ListLabelsResponse> handler);
 
     /**
      * List applications where a library has been detected filtered by query parameters.
@@ -1461,6 +1566,21 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
                     handler);
 
     /**
+     * Removes a manual label from applications and/or deployed applications in the specified fleet.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<UnassignLabelResponse> unassignLabel(
+            UnassignLabelRequest request,
+            com.oracle.bmc.responses.AsyncHandler<UnassignLabelRequest, UnassignLabelResponse>
+                    handler);
+
+    /**
      * Request to perform validation of the DRS file and update the existing file in the Object
      * Storage.
      *
@@ -1477,7 +1597,8 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
                     handler);
 
     /**
-     * Updates existing export setting for the specified fleet.
+     * Updates existing export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00
+     * GMT
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -1557,6 +1678,20 @@ public interface JavaManagementServiceAsync extends AutoCloseable {
             UpdateJmsPluginRequest request,
             com.oracle.bmc.responses.AsyncHandler<UpdateJmsPluginRequest, UpdateJmsPluginResponse>
                     handler);
+
+    /**
+     * Updates a label with the specified identifier.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<UpdateLabelResponse> updateLabel(
+            UpdateLabelRequest request,
+            com.oracle.bmc.responses.AsyncHandler<UpdateLabelRequest, UpdateLabelResponse> handler);
 
     /**
      * Update the task schedule for the given task type.

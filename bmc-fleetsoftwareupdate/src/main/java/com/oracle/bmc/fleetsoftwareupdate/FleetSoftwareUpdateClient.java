@@ -1424,6 +1424,37 @@ public class FleetSoftwareUpdateClient extends com.oracle.bmc.http.internal.Base
     }
 
     @Override
+    public ListReleaseVersionsResponse listReleaseVersions(ListReleaseVersionsRequest request) {
+        Objects.requireNonNull(request.getVersionType(), "versionType is required");
+
+        return clientCall(request, ListReleaseVersionsResponse::builder)
+                .logger(LOG, "listReleaseVersions")
+                .serviceDetails(
+                        "FleetSoftwareUpdate",
+                        "ListReleaseVersions",
+                        "https://docs.oracle.com/iaas/api/#/en/edsfu/20220528/ReleaseVersionSummary/ListReleaseVersions")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListReleaseVersionsRequest::builder)
+                .basePath("/20220528")
+                .appendPathParam("releaseVersions")
+                .appendEnumQueryParam("versionType", request.getVersionType())
+                .appendQueryParam("majorFamily", request.getMajorFamily())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionCollection.class,
+                        ListReleaseVersionsResponse.Builder::releaseVersionCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id", ListReleaseVersionsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page", ListReleaseVersionsResponse.Builder::opcNextPage)
+                .callSync();
+    }
+
+    @Override
     public ListWorkRequestErrorsResponse listWorkRequestErrors(
             ListWorkRequestErrorsRequest request) {
 

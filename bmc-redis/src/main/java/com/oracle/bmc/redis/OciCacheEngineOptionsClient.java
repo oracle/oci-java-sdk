@@ -20,7 +20,9 @@ public class OciCacheEngineOptionsClient extends com.oracle.bmc.http.internal.Ba
             com.oracle.bmc.Services.serviceBuilder()
                     .serviceName(OciCacheEngineOptionsClient.class.getName())
                     .serviceEndpointPrefix("")
-                    .serviceEndpointTemplate("https://redis.{region}.oci.{secondLevelDomain}")
+                    .serviceEndpointTemplate(
+                            "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}")
+                    .endpointServiceName("redis")
                     .build();
 
     private static final org.slf4j.Logger LOG =
@@ -95,12 +97,16 @@ public class OciCacheEngineOptionsClient extends com.oracle.bmc.http.internal.Ba
             ListOciCacheEngineOptionsRequest request) {
         Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("compartmentId", request.getCompartmentId());
+
         return clientCall(request, ListOciCacheEngineOptionsResponse::builder)
                 .logger(LOG, "listOciCacheEngineOptions")
                 .serviceDetails(
                         "OciCacheEngineOptions",
                         "ListOciCacheEngineOptions",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheEngineOptionSummary/ListOciCacheEngineOptions")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListOciCacheEngineOptionsRequest::builder)
                 .basePath("/20220315")

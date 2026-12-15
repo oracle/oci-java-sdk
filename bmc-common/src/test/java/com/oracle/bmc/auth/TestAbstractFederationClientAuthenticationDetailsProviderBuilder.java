@@ -8,6 +8,7 @@ import com.github.tomakehurst.wiremock.junit.WireMockRule;
 import com.oracle.bmc.auth.internal.FederationClient;
 import com.oracle.bmc.auth.internal.X509FederationClient;
 import com.oracle.bmc.http.ClientConfigurator;
+import org.junit.After;
 import org.junit.Rule;
 import org.junit.Test;
 import org.mockito.Mock;
@@ -26,6 +27,14 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class TestAbstractFederationClientAuthenticationDetailsProviderBuilder {
+    private AutoCloseable mocks;
+
+    @After
+    public void closeMocks() throws Exception {
+        if (mocks != null) {
+            mocks.close();
+        }
+    }
 
     class TestFederationClientBuilder
             extends AbstractFederationClientAuthenticationDetailsProviderBuilder<
@@ -83,7 +92,7 @@ public class TestAbstractFederationClientAuthenticationDetailsProviderBuilder {
 
     @Test
     public void testCreateFederationClient_DefaultConfig() {
-        MockitoAnnotations.initMocks(this);
+        mocks = MockitoAnnotations.openMocks(this);
         builderWithNoEnvVariableSet = new TestFederationClientBuilderWithNoEnvVariableSet();
         builderWithNoEnvVariableSet
                 .federationEndpoint("https://auth.example.com")
@@ -97,7 +106,7 @@ public class TestAbstractFederationClientAuthenticationDetailsProviderBuilder {
 
     @Test
     public void testCreateFederationClient_NoCircuitBreakerConfig() {
-        MockitoAnnotations.initMocks(this);
+        mocks = MockitoAnnotations.openMocks(this);
         builder = new TestFederationClientBuilder();
         builder.federationEndpoint("https://auth.example.com")
                 .tenancyId("ocid1.tenancy.oc1..exampleuniqueID")

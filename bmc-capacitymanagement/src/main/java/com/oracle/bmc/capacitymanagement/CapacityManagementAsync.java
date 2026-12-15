@@ -260,60 +260,6 @@ public interface CapacityManagementAsync extends AutoCloseable {
                     handler);
 
     /**
-     * Lists an overview of all resources in that namespace in a given time interval.
-     *
-     * @param request The request object containing the details to send
-     * @param handler The request handler to invoke upon completion, may be null.
-     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
-     *     if you provide an AsyncHandler and use the Future, some types of responses (like
-     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
-     *     may only be consumed once.
-     */
-    java.util.concurrent.Future<ListInternalNamespaceOccOverviewsResponse>
-            listInternalNamespaceOccOverviews(
-                    ListInternalNamespaceOccOverviewsRequest request,
-                    com.oracle.bmc.responses.AsyncHandler<
-                                    ListInternalNamespaceOccOverviewsRequest,
-                                    ListInternalNamespaceOccOverviewsResponse>
-                            handler);
-
-    /**
-     * List details about a given occHandoverResourceBlock.
-     *
-     * @param request The request object containing the details to send
-     * @param handler The request handler to invoke upon completion, may be null.
-     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
-     *     if you provide an AsyncHandler and use the Future, some types of responses (like
-     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
-     *     may only be consumed once.
-     */
-    java.util.concurrent.Future<ListInternalOccHandoverResourceBlockDetailsResponse>
-            listInternalOccHandoverResourceBlockDetails(
-                    ListInternalOccHandoverResourceBlockDetailsRequest request,
-                    com.oracle.bmc.responses.AsyncHandler<
-                                    ListInternalOccHandoverResourceBlockDetailsRequest,
-                                    ListInternalOccHandoverResourceBlockDetailsResponse>
-                            handler);
-
-    /**
-     * List Occ Handover Resource blocks.
-     *
-     * @param request The request object containing the details to send
-     * @param handler The request handler to invoke upon completion, may be null.
-     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
-     *     if you provide an AsyncHandler and use the Future, some types of responses (like
-     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
-     *     may only be consumed once.
-     */
-    java.util.concurrent.Future<ListInternalOccHandoverResourceBlocksResponse>
-            listInternalOccHandoverResourceBlocks(
-                    ListInternalOccHandoverResourceBlocksRequest request,
-                    com.oracle.bmc.responses.AsyncHandler<
-                                    ListInternalOccHandoverResourceBlocksRequest,
-                                    ListInternalOccHandoverResourceBlocksResponse>
-                            handler);
-
-    /**
      * Lists availabilities for a particular availability catalog.
      *
      * @param request The request object containing the details to send
@@ -346,24 +292,6 @@ public interface CapacityManagementAsync extends AutoCloseable {
                     handler);
 
     /**
-     * An internal api to list availability catalogs.
-     *
-     * @param request The request object containing the details to send
-     * @param handler The request handler to invoke upon completion, may be null.
-     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
-     *     if you provide an AsyncHandler and use the Future, some types of responses (like
-     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
-     *     may only be consumed once.
-     */
-    java.util.concurrent.Future<ListOccAvailabilityCatalogsInternalResponse>
-            listOccAvailabilityCatalogsInternal(
-                    ListOccAvailabilityCatalogsInternalRequest request,
-                    com.oracle.bmc.responses.AsyncHandler<
-                                    ListOccAvailabilityCatalogsInternalRequest,
-                                    ListOccAvailabilityCatalogsInternalResponse>
-                            handler);
-
-    /**
      * Lists all capacity requests.
      *
      * @param request The request object containing the details to send
@@ -378,24 +306,6 @@ public interface CapacityManagementAsync extends AutoCloseable {
             com.oracle.bmc.responses.AsyncHandler<
                             ListOccCapacityRequestsRequest, ListOccCapacityRequestsResponse>
                     handler);
-
-    /**
-     * An internal api to list all capacity requests.
-     *
-     * @param request The request object containing the details to send
-     * @param handler The request handler to invoke upon completion, may be null.
-     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
-     *     if you provide an AsyncHandler and use the Future, some types of responses (like
-     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
-     *     may only be consumed once.
-     */
-    java.util.concurrent.Future<ListOccCapacityRequestsInternalResponse>
-            listOccCapacityRequestsInternal(
-                    ListOccCapacityRequestsInternalRequest request,
-                    com.oracle.bmc.responses.AsyncHandler<
-                                    ListOccCapacityRequestsInternalRequest,
-                                    ListOccCapacityRequestsInternalResponse>
-                            handler);
 
     /**
      * Lists all the customer groups.
@@ -474,24 +384,6 @@ public interface CapacityManagementAsync extends AutoCloseable {
      *     java.io.InputStream) may not be able to be read in both places as the underlying stream
      *     may only be consumed once.
      */
-    java.util.concurrent.Future<PatchInternalOccCapacityRequestResponse>
-            patchInternalOccCapacityRequest(
-                    PatchInternalOccCapacityRequestRequest request,
-                    com.oracle.bmc.responses.AsyncHandler<
-                                    PatchInternalOccCapacityRequestRequest,
-                                    PatchInternalOccCapacityRequestResponse>
-                            handler);
-
-    /**
-     * Updates the OccCapacityRequest by evaluating a sequence of instructions.
-     *
-     * @param request The request object containing the details to send
-     * @param handler The request handler to invoke upon completion, may be null.
-     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
-     *     if you provide an AsyncHandler and use the Future, some types of responses (like
-     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
-     *     may only be consumed once.
-     */
     java.util.concurrent.Future<PatchOccCapacityRequestResponse> patchOccCapacityRequest(
             PatchOccCapacityRequestRequest request,
             com.oracle.bmc.responses.AsyncHandler<
@@ -515,25 +407,6 @@ public interface CapacityManagementAsync extends AutoCloseable {
                     com.oracle.bmc.responses.AsyncHandler<
                                     PublishOccAvailabilityCatalogRequest,
                                     PublishOccAvailabilityCatalogResponse>
-                            handler);
-
-    /**
-     * The internal api to update the capacity request. This api will be used by operators for
-     * updating the capacity request to either completed, resubmitted or rejected.
-     *
-     * @param request The request object containing the details to send
-     * @param handler The request handler to invoke upon completion, may be null.
-     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
-     *     if you provide an AsyncHandler and use the Future, some types of responses (like
-     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
-     *     may only be consumed once.
-     */
-    java.util.concurrent.Future<UpdateInternalOccCapacityRequestResponse>
-            updateInternalOccCapacityRequest(
-                    UpdateInternalOccCapacityRequestRequest request,
-                    com.oracle.bmc.responses.AsyncHandler<
-                                    UpdateInternalOccCapacityRequestRequest,
-                                    UpdateInternalOccCapacityRequestResponse>
                             handler);
 
     /**

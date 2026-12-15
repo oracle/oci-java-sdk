@@ -77,6 +77,13 @@ public class SummarizeDeployedApplicationUsageRequest
     public String getApplicationName() {
         return applicationName;
     }
+    /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+    private java.util.List<String> labelsContains;
+
+    /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+    public java.util.List<String> getLabelsContains() {
+        return labelsContains;
+    }
     /**
      * The start of the time period during which resources are searched (formatted according to
      * [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
@@ -273,6 +280,31 @@ public class SummarizeDeployedApplicationUsageRequest
             return this;
         }
 
+        /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+        private java.util.List<String> labelsContains = null;
+
+        /**
+         * Filter results with labels containing the given value. Multiple values are OR-ed.
+         *
+         * @param labelsContains the value to set
+         * @return this builder instance
+         */
+        public Builder labelsContains(java.util.List<String> labelsContains) {
+            this.labelsContains = labelsContains;
+            return this;
+        }
+
+        /**
+         * Singular setter. Filter results with labels containing the given value. Multiple values
+         * are OR-ed.
+         *
+         * @param singularValue the singular value to set
+         * @return this builder instance
+         */
+        public Builder labelsContains(String singularValue) {
+            return this.labelsContains(java.util.Arrays.asList(singularValue));
+        }
+
         /**
          * The start of the time period during which resources are searched (formatted according to
          * [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
@@ -425,6 +457,7 @@ public class SummarizeDeployedApplicationUsageRequest
             applicationKey(o.getApplicationKey());
             applicationNameContains(o.getApplicationNameContains());
             applicationName(o.getApplicationName());
+            labelsContains(o.getLabelsContains());
             timeStart(o.getTimeStart());
             timeEnd(o.getTimeEnd());
             limit(o.getLimit());
@@ -477,6 +510,7 @@ public class SummarizeDeployedApplicationUsageRequest
             request.applicationKey = applicationKey;
             request.applicationNameContains = applicationNameContains;
             request.applicationName = applicationName;
+            request.labelsContains = labelsContains;
             request.timeStart = timeStart;
             request.timeEnd = timeEnd;
             request.limit = limit;
@@ -487,7 +521,8 @@ public class SummarizeDeployedApplicationUsageRequest
             return request;
             // new SummarizeDeployedApplicationUsageRequest(fleetId, serverKey, serverInstanceKey,
             // managedInstanceId, libraryKey, applicationKey, applicationNameContains,
-            // applicationName, timeStart, timeEnd, limit, page, sortOrder, sortBy, opcRequestId);
+            // applicationName, labelsContains, timeStart, timeEnd, limit, page, sortOrder, sortBy,
+            // opcRequestId);
         }
     }
 
@@ -506,6 +541,7 @@ public class SummarizeDeployedApplicationUsageRequest
                 .applicationKey(applicationKey)
                 .applicationNameContains(applicationNameContains)
                 .applicationName(applicationName)
+                .labelsContains(labelsContains)
                 .timeStart(timeStart)
                 .timeEnd(timeEnd)
                 .limit(limit)
@@ -537,6 +573,7 @@ public class SummarizeDeployedApplicationUsageRequest
         sb.append(",applicationKey=").append(String.valueOf(this.applicationKey));
         sb.append(",applicationNameContains=").append(String.valueOf(this.applicationNameContains));
         sb.append(",applicationName=").append(String.valueOf(this.applicationName));
+        sb.append(",labelsContains=").append(String.valueOf(this.labelsContains));
         sb.append(",timeStart=").append(String.valueOf(this.timeStart));
         sb.append(",timeEnd=").append(String.valueOf(this.timeEnd));
         sb.append(",limit=").append(String.valueOf(this.limit));
@@ -569,6 +606,7 @@ public class SummarizeDeployedApplicationUsageRequest
                 && java.util.Objects.equals(
                         this.applicationNameContains, other.applicationNameContains)
                 && java.util.Objects.equals(this.applicationName, other.applicationName)
+                && java.util.Objects.equals(this.labelsContains, other.labelsContains)
                 && java.util.Objects.equals(this.timeStart, other.timeStart)
                 && java.util.Objects.equals(this.timeEnd, other.timeEnd)
                 && java.util.Objects.equals(this.limit, other.limit)
@@ -602,6 +640,9 @@ public class SummarizeDeployedApplicationUsageRequest
         result =
                 (result * PRIME)
                         + (this.applicationName == null ? 43 : this.applicationName.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.labelsContains == null ? 43 : this.labelsContains.hashCode());
         result = (result * PRIME) + (this.timeStart == null ? 43 : this.timeStart.hashCode());
         result = (result * PRIME) + (this.timeEnd == null ? 43 : this.timeEnd.hashCode());
         result = (result * PRIME) + (this.limit == null ? 43 : this.limit.hashCode());

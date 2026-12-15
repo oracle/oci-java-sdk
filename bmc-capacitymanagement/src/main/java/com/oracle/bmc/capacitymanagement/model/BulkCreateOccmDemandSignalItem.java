@@ -179,12 +179,20 @@ public final class BulkCreateOccmDemandSignalItem
             this.__explicitlySet__.add("timeNeededBefore");
             return this;
         }
-        /** A map of various properties associated with the OCI resource. */
+        /**
+         * A map of properties associated with the OCI resource. Every item must include non-empty
+         * "pool" and "contractSigned" values. Compute and GPU catalog resources whose names start
+         * with "VM." must also include "ocpu" and "memory" as finite numeric strings greater than
+         * zero. These requirements apply to initial demand signals and subsequent versions.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("resourceProperties")
         private java.util.Map<String, String> resourceProperties;
 
         /**
-         * A map of various properties associated with the OCI resource.
+         * A map of properties associated with the OCI resource. Every item must include non-empty
+         * "pool" and "contractSigned" values. Compute and GPU catalog resources whose names start
+         * with "VM." must also include "ocpu" and "memory" as finite numeric strings greater than
+         * zero. These requirements apply to initial demand signals and subsequent versions.
          *
          * @param resourceProperties the value to set
          * @return this builder
@@ -427,12 +435,20 @@ public final class BulkCreateOccmDemandSignalItem
         return timeNeededBefore;
     }
 
-    /** A map of various properties associated with the OCI resource. */
+    /**
+     * A map of properties associated with the OCI resource. Every item must include non-empty
+     * "pool" and "contractSigned" values. Compute and GPU catalog resources whose names start with
+     * "VM." must also include "ocpu" and "memory" as finite numeric strings greater than zero.
+     * These requirements apply to initial demand signals and subsequent versions.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("resourceProperties")
     private final java.util.Map<String, String> resourceProperties;
 
     /**
-     * A map of various properties associated with the OCI resource.
+     * A map of properties associated with the OCI resource. Every item must include non-empty
+     * "pool" and "contractSigned" values. Compute and GPU catalog resources whose names start with
+     * "VM." must also include "ocpu" and "memory" as finite numeric strings greater than zero.
+     * These requirements apply to initial demand signals and subsequent versions.
      *
      * @return the value
      */

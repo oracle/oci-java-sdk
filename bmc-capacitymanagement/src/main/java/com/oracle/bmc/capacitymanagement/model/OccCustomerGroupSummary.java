@@ -29,6 +29,7 @@ public final class OccCustomerGroupSummary
         "compartmentId",
         "displayName",
         "description",
+        "config",
         "timeCreated",
         "timeUpdated",
         "status",
@@ -43,6 +44,7 @@ public final class OccCustomerGroupSummary
             String compartmentId,
             String displayName,
             String description,
+            java.util.Map<String, Object> config,
             java.util.Date timeCreated,
             java.util.Date timeUpdated,
             OccCustomerGroup.Status status,
@@ -56,6 +58,7 @@ public final class OccCustomerGroupSummary
         this.compartmentId = compartmentId;
         this.displayName = displayName;
         this.description = description;
+        this.config = config;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
         this.status = status;
@@ -126,6 +129,21 @@ public final class OccCustomerGroupSummary
         public Builder description(String description) {
             this.description = description;
             this.__explicitlySet__.add("description");
+            return this;
+        }
+        /** Configuration values associated with the customer group. */
+        @com.fasterxml.jackson.annotation.JsonProperty("config")
+        private java.util.Map<String, Object> config;
+
+        /**
+         * Configuration values associated with the customer group.
+         *
+         * @param config the value to set
+         * @return this builder
+         */
+        public Builder config(java.util.Map<String, Object> config) {
+            this.config = config;
+            this.__explicitlySet__.add("config");
             return this;
         }
         /** The time when the customer group was created. */
@@ -276,6 +294,7 @@ public final class OccCustomerGroupSummary
                             this.compartmentId,
                             this.displayName,
                             this.description,
+                            this.config,
                             this.timeCreated,
                             this.timeUpdated,
                             this.status,
@@ -303,6 +322,9 @@ public final class OccCustomerGroupSummary
             }
             if (model.wasPropertyExplicitlySet("description")) {
                 this.description(model.getDescription());
+            }
+            if (model.wasPropertyExplicitlySet("config")) {
+                this.config(model.getConfig());
             }
             if (model.wasPropertyExplicitlySet("timeCreated")) {
                 this.timeCreated(model.getTimeCreated());
@@ -391,6 +413,19 @@ public final class OccCustomerGroupSummary
      */
     public String getDescription() {
         return description;
+    }
+
+    /** Configuration values associated with the customer group. */
+    @com.fasterxml.jackson.annotation.JsonProperty("config")
+    private final java.util.Map<String, Object> config;
+
+    /**
+     * Configuration values associated with the customer group.
+     *
+     * @return the value
+     */
+    public java.util.Map<String, Object> getConfig() {
+        return config;
     }
 
     /** The time when the customer group was created. */
@@ -532,6 +567,7 @@ public final class OccCustomerGroupSummary
         sb.append(", compartmentId=").append(String.valueOf(this.compartmentId));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", description=").append(String.valueOf(this.description));
+        sb.append(", config=").append(String.valueOf(this.config));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
         sb.append(", status=").append(String.valueOf(this.status));
@@ -558,6 +594,7 @@ public final class OccCustomerGroupSummary
                 && java.util.Objects.equals(this.compartmentId, other.compartmentId)
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.description, other.description)
+                && java.util.Objects.equals(this.config, other.config)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
                 && java.util.Objects.equals(this.status, other.status)
@@ -579,6 +616,7 @@ public final class OccCustomerGroupSummary
                         + (this.compartmentId == null ? 43 : this.compartmentId.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
+        result = (result * PRIME) + (this.config == null ? 43 : this.config.hashCode());
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());
         result = (result * PRIME) + (this.status == null ? 43 : this.status.hashCode());

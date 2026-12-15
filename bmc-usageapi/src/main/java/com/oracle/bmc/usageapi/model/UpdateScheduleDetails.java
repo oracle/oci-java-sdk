@@ -25,20 +25,29 @@ public final class UpdateScheduleDetails
     @Deprecated
     @java.beans.ConstructorProperties({
         "description",
+        "reportType",
+        "timeScheduleEnded",
         "outputFileFormat",
+        "outputOptions",
         "resultLocation",
         "freeformTags",
         "definedTags"
     })
     public UpdateScheduleDetails(
             String description,
+            Schedule.ReportType reportType,
+            java.util.Date timeScheduleEnded,
             OutputFileFormat outputFileFormat,
+            OutputOptions outputOptions,
             ResultLocation resultLocation,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
         this.description = description;
+        this.reportType = reportType;
+        this.timeScheduleEnded = timeScheduleEnded;
         this.outputFileFormat = outputFileFormat;
+        this.outputOptions = outputOptions;
         this.resultLocation = resultLocation;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
@@ -61,6 +70,36 @@ public final class UpdateScheduleDetails
             this.__explicitlySet__.add("description");
             return this;
         }
+        /** The scheduled report type. */
+        @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+        private Schedule.ReportType reportType;
+
+        /**
+         * The scheduled report type.
+         *
+         * @param reportType the value to set
+         * @return this builder
+         */
+        public Builder reportType(Schedule.ReportType reportType) {
+            this.reportType = reportType;
+            this.__explicitlySet__.add("reportType");
+            return this;
+        }
+        /** The date and time after which no new scheduled runs are created. */
+        @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+        private java.util.Date timeScheduleEnded;
+
+        /**
+         * The date and time after which no new scheduled runs are created.
+         *
+         * @param timeScheduleEnded the value to set
+         * @return this builder
+         */
+        public Builder timeScheduleEnded(java.util.Date timeScheduleEnded) {
+            this.timeScheduleEnded = timeScheduleEnded;
+            this.__explicitlySet__.add("timeScheduleEnded");
+            return this;
+        }
         /** Specifies the supported output file format. */
         @com.fasterxml.jackson.annotation.JsonProperty("outputFileFormat")
         private OutputFileFormat outputFileFormat;
@@ -74,6 +113,15 @@ public final class UpdateScheduleDetails
         public Builder outputFileFormat(OutputFileFormat outputFileFormat) {
             this.outputFileFormat = outputFileFormat;
             this.__explicitlySet__.add("outputFileFormat");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+        private OutputOptions outputOptions;
+
+        public Builder outputOptions(OutputOptions outputOptions) {
+            this.outputOptions = outputOptions;
+            this.__explicitlySet__.add("outputOptions");
             return this;
         }
 
@@ -138,7 +186,10 @@ public final class UpdateScheduleDetails
             UpdateScheduleDetails model =
                     new UpdateScheduleDetails(
                             this.description,
+                            this.reportType,
+                            this.timeScheduleEnded,
                             this.outputFileFormat,
+                            this.outputOptions,
                             this.resultLocation,
                             this.freeformTags,
                             this.definedTags);
@@ -153,8 +204,17 @@ public final class UpdateScheduleDetails
             if (model.wasPropertyExplicitlySet("description")) {
                 this.description(model.getDescription());
             }
+            if (model.wasPropertyExplicitlySet("reportType")) {
+                this.reportType(model.getReportType());
+            }
+            if (model.wasPropertyExplicitlySet("timeScheduleEnded")) {
+                this.timeScheduleEnded(model.getTimeScheduleEnded());
+            }
             if (model.wasPropertyExplicitlySet("outputFileFormat")) {
                 this.outputFileFormat(model.getOutputFileFormat());
+            }
+            if (model.wasPropertyExplicitlySet("outputOptions")) {
+                this.outputOptions(model.getOutputOptions());
             }
             if (model.wasPropertyExplicitlySet("resultLocation")) {
                 this.resultLocation(model.getResultLocation());
@@ -191,10 +251,37 @@ public final class UpdateScheduleDetails
         return description;
     }
 
+    /** The scheduled report type. */
+    @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+    private final Schedule.ReportType reportType;
+
+    /**
+     * The scheduled report type.
+     *
+     * @return the value
+     */
+    public Schedule.ReportType getReportType() {
+        return reportType;
+    }
+
+    /** The date and time after which no new scheduled runs are created. */
+    @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+    private final java.util.Date timeScheduleEnded;
+
+    /**
+     * The date and time after which no new scheduled runs are created.
+     *
+     * @return the value
+     */
+    public java.util.Date getTimeScheduleEnded() {
+        return timeScheduleEnded;
+    }
+
     /** Specifies the supported output file format. */
     public enum OutputFileFormat implements com.oracle.bmc.http.internal.BmcEnum {
         Csv("CSV"),
         Pdf("PDF"),
+        Parquet("PARQUET"),
         ;
 
         private final String value;
@@ -235,6 +322,13 @@ public final class UpdateScheduleDetails
      */
     public OutputFileFormat getOutputFileFormat() {
         return outputFileFormat;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+    private final OutputOptions outputOptions;
+
+    public OutputOptions getOutputOptions() {
+        return outputOptions;
     }
 
     @com.fasterxml.jackson.annotation.JsonProperty("resultLocation")
@@ -300,7 +394,10 @@ public final class UpdateScheduleDetails
         sb.append("UpdateScheduleDetails(");
         sb.append("super=").append(super.toString());
         sb.append("description=").append(String.valueOf(this.description));
+        sb.append(", reportType=").append(String.valueOf(this.reportType));
+        sb.append(", timeScheduleEnded=").append(String.valueOf(this.timeScheduleEnded));
         sb.append(", outputFileFormat=").append(String.valueOf(this.outputFileFormat));
+        sb.append(", outputOptions=").append(String.valueOf(this.outputOptions));
         sb.append(", resultLocation=").append(String.valueOf(this.resultLocation));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
@@ -319,7 +416,10 @@ public final class UpdateScheduleDetails
 
         UpdateScheduleDetails other = (UpdateScheduleDetails) o;
         return java.util.Objects.equals(this.description, other.description)
+                && java.util.Objects.equals(this.reportType, other.reportType)
+                && java.util.Objects.equals(this.timeScheduleEnded, other.timeScheduleEnded)
                 && java.util.Objects.equals(this.outputFileFormat, other.outputFileFormat)
+                && java.util.Objects.equals(this.outputOptions, other.outputOptions)
                 && java.util.Objects.equals(this.resultLocation, other.resultLocation)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
@@ -331,9 +431,16 @@ public final class UpdateScheduleDetails
         final int PRIME = 59;
         int result = 1;
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
+        result = (result * PRIME) + (this.reportType == null ? 43 : this.reportType.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.timeScheduleEnded == null ? 43 : this.timeScheduleEnded.hashCode());
         result =
                 (result * PRIME)
                         + (this.outputFileFormat == null ? 43 : this.outputFileFormat.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.outputOptions == null ? 43 : this.outputOptions.hashCode());
         result =
                 (result * PRIME)
                         + (this.resultLocation == null ? 43 : this.resultLocation.hashCode());

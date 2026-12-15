@@ -10,12 +10,10 @@ import com.oracle.bmc.model.BmcException;
 import com.oracle.bmc.waiter.FixedTimeDelayStrategy;
 import com.oracle.bmc.waiter.MaxAttemptsTerminationStrategy;
 import org.junit.Before;
+import org.junit.After;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PowerMockIgnore;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 import java.util.function.Supplier;
 
@@ -27,11 +25,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({Options.class})
-@PowerMockIgnore({
-    "jdk.internal.reflect.*",
-})
 public class TokenRefreshRetrierTest {
 
     private static final RetryConfiguration CUSTOM_RETRY_CONFIGURATION =
@@ -39,10 +32,16 @@ public class TokenRefreshRetrierTest {
                     .terminationStrategy(new MaxAttemptsTerminationStrategy(2))
                     .delayStrategy(new FixedTimeDelayStrategy(0L))
                     .build();
+    private MockedStatic<Options> options;
+
+    @After
+    public void tearDown() {
+        options.close();
+    }
 
     @Before
     public void setUp() {
-        PowerMockito.mockStatic(Options.class);
+        options = Mockito.mockStatic(Options.class);
     }
 
     private Supplier<String> setupMockRequest(int httpStatusCode, final String serviceCode) {
@@ -57,7 +56,7 @@ public class TokenRefreshRetrierTest {
      */
     @Test
     public void enabledDefaultTokenRefreshRetries() {
-        when(Options.isTokenRefreshRetrierEnabled()).thenReturn(true);
+        options.when(Options::isTokenRefreshRetrierEnabled).thenReturn(true);
         final Supplier<String> request = setupMockRequest(401, "Unauthorized");
         final InstancePrincipalsAuthenticationDetailsProvider mockProvider =
                 mock(InstancePrincipalsAuthenticationDetailsProvider.class);
@@ -85,7 +84,7 @@ public class TokenRefreshRetrierTest {
      */
     @Test
     public void disabledTokenRefreshRetries() {
-        when(Options.isTokenRefreshRetrierEnabled()).thenReturn(false);
+        options.when(Options::isTokenRefreshRetrierEnabled).thenReturn(false);
         final Supplier<String> request = setupMockRequest(401, "Unauthorized");
         final InstancePrincipalsAuthenticationDetailsProvider mockProvider =
                 mock(InstancePrincipalsAuthenticationDetailsProvider.class);
@@ -112,7 +111,7 @@ public class TokenRefreshRetrierTest {
      */
     @Test
     public void enabledTokenRefreshRetriesForProcessingException() {
-        when(Options.isTokenRefreshRetrierEnabled()).thenReturn(true);
+        options.when(Options::isTokenRefreshRetrierEnabled).thenReturn(true);
         final Supplier<String> request =
                 setupMockRequest(-1, "Processing exception while communicating to");
         final InstancePrincipalsAuthenticationDetailsProvider mockProvider =
@@ -142,7 +141,7 @@ public class TokenRefreshRetrierTest {
      */
     @Test
     public void disabledTokenRefreshRetriesForProcessingException() {
-        when(Options.isTokenRefreshRetrierEnabled()).thenReturn(false);
+        options.when(Options::isTokenRefreshRetrierEnabled).thenReturn(false);
         final Supplier<String> request =
                 setupMockRequest(-1, "Processing exception while communicating to");
         final InstancePrincipalsAuthenticationDetailsProvider mockProvider =

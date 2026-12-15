@@ -33,7 +33,9 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
             com.oracle.bmc.Services.serviceBuilder()
                     .serviceName(OciCacheBackupClient.class.getName())
                     .serviceEndpointPrefix("")
-                    .serviceEndpointTemplate("https://redis.{region}.oci.{secondLevelDomain}")
+                    .serviceEndpointTemplate(
+                            "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}")
+                    .endpointServiceName("redis")
                     .build();
 
     private static final org.slf4j.Logger LOG =
@@ -110,12 +112,16 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
                 request.getChangeOciCacheBackupCompartmentDetails(),
                 "changeOciCacheBackupCompartmentDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheBackupId", request.getOciCacheBackupId());
+
         return clientCall(request, ChangeOciCacheBackupCompartmentResponse::builder)
                 .logger(LOG, "changeOciCacheBackupCompartment")
                 .serviceDetails(
                         "OciCacheBackup",
                         "ChangeOciCacheBackupCompartment",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheBackup/ChangeOciCacheBackupCompartment")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ChangeOciCacheBackupCompartmentRequest::builder)
                 .basePath("/20220315")
@@ -147,12 +153,15 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
                 request.getCreateOciCacheBackupDetails(),
                 "createOciCacheBackupDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, CreateOciCacheBackupResponse::builder)
                 .logger(LOG, "createOciCacheBackup")
                 .serviceDetails(
                         "OciCacheBackup",
                         "CreateOciCacheBackup",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheBackup/CreateOciCacheBackup")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(CreateOciCacheBackupRequest::builder)
                 .basePath("/20220315")
@@ -182,12 +191,16 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
 
         Validate.notBlank(request.getOciCacheBackupId(), "ociCacheBackupId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheBackupId", request.getOciCacheBackupId());
+
         return clientCall(request, DeleteOciCacheBackupResponse::builder)
                 .logger(LOG, "deleteOciCacheBackup")
                 .serviceDetails(
                         "OciCacheBackup",
                         "DeleteOciCacheBackup",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheBackup/DeleteOciCacheBackup")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.DELETE)
                 .requestBuilder(DeleteOciCacheBackupRequest::builder)
                 .basePath("/20220315")
@@ -218,12 +231,16 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
                 request.getExportOciCacheBackupToObjectStorageDetails(),
                 "exportOciCacheBackupToObjectStorageDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheBackupId", request.getOciCacheBackupId());
+
         return clientCall(request, ExportOciCacheBackupToObjectStorageResponse::builder)
                 .logger(LOG, "exportOciCacheBackupToObjectStorage")
                 .serviceDetails(
                         "OciCacheBackup",
                         "ExportOciCacheBackupToObjectStorage",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheBackup/ExportOciCacheBackupToObjectStorage")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ExportOciCacheBackupToObjectStorageRequest::builder)
                 .basePath("/20220315")
@@ -254,12 +271,16 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
 
         Validate.notBlank(request.getOciCacheBackupId(), "ociCacheBackupId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheBackupId", request.getOciCacheBackupId());
+
         return clientCall(request, GetOciCacheBackupResponse::builder)
                 .logger(LOG, "getOciCacheBackup")
                 .serviceDetails(
                         "OciCacheBackup",
                         "GetOciCacheBackup",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheBackup/GetOciCacheBackup")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(GetOciCacheBackupRequest::builder)
                 .basePath("/20220315")
@@ -283,12 +304,15 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
                             ListOciCacheBackupsRequest, ListOciCacheBackupsResponse>
                     handler) {
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, ListOciCacheBackupsResponse::builder)
                 .logger(LOG, "listOciCacheBackups")
                 .serviceDetails(
                         "OciCacheBackup",
                         "ListOciCacheBackups",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheBackupSummary/ListOciCacheBackups")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListOciCacheBackupsRequest::builder)
                 .basePath("/20220315")
@@ -326,12 +350,16 @@ public class OciCacheBackupAsyncClient extends com.oracle.bmc.http.internal.Base
                 request.getUpdateOciCacheBackupDetails(),
                 "updateOciCacheBackupDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheBackupId", request.getOciCacheBackupId());
+
         return clientCall(request, UpdateOciCacheBackupResponse::builder)
                 .logger(LOG, "updateOciCacheBackup")
                 .serviceDetails(
                         "OciCacheBackup",
                         "UpdateOciCacheBackup",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheBackup/UpdateOciCacheBackup")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.PUT)
                 .requestBuilder(UpdateOciCacheBackupRequest::builder)
                 .basePath("/20220315")

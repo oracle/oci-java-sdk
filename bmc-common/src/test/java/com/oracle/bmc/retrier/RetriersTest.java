@@ -7,6 +7,7 @@ package com.oracle.bmc.retrier;
 import java.io.IOException;
 import java.io.InputStream;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
@@ -18,11 +19,20 @@ import static org.mockito.Mockito.when;
 
 /** Tests for {@link Retriers}. */
 public class RetriersTest {
+    private AutoCloseable mocks;
+
+    @After
+    public void closeMocks() throws Exception {
+        if (mocks != null) {
+            mocks.close();
+        }
+    }
+
     @Mock private InputStream is;
 
     @Before
     public void setup() {
-        MockitoAnnotations.initMocks(this);
+        mocks = MockitoAnnotations.openMocks(this);
     }
 
     @Test

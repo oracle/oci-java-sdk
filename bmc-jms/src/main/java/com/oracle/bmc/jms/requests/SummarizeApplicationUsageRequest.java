@@ -199,6 +199,13 @@ public class SummarizeApplicationUsageRequest
     public String getLibraryKey() {
         return libraryKey;
     }
+    /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+    private java.util.List<String> labelsContains;
+
+    /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+    public java.util.List<String> getLabelsContains() {
+        return labelsContains;
+    }
 
     public static class Builder
             implements com.oracle.bmc.requests.BmcRequest.Builder<
@@ -545,6 +552,31 @@ public class SummarizeApplicationUsageRequest
             return this;
         }
 
+        /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+        private java.util.List<String> labelsContains = null;
+
+        /**
+         * Filter results with labels containing the given value. Multiple values are OR-ed.
+         *
+         * @param labelsContains the value to set
+         * @return this builder instance
+         */
+        public Builder labelsContains(java.util.List<String> labelsContains) {
+            this.labelsContains = labelsContains;
+            return this;
+        }
+
+        /**
+         * Singular setter. Filter results with labels containing the given value. Multiple values
+         * are OR-ed.
+         *
+         * @param singularValue the singular value to set
+         * @return this builder instance
+         */
+        public Builder labelsContains(String singularValue) {
+            return this.labelsContains(java.util.Arrays.asList(singularValue));
+        }
+
         /**
          * Set the invocation callback for the request to be built.
          *
@@ -595,6 +627,7 @@ public class SummarizeApplicationUsageRequest
             osFamily(o.getOsFamily());
             displayNameContains(o.getDisplayNameContains());
             libraryKey(o.getLibraryKey());
+            labelsContains(o.getLabelsContains());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -649,11 +682,12 @@ public class SummarizeApplicationUsageRequest
             request.osFamily = osFamily;
             request.displayNameContains = displayNameContains;
             request.libraryKey = libraryKey;
+            request.labelsContains = labelsContains;
             return request;
             // new SummarizeApplicationUsageRequest(fleetId, applicationId, displayName,
             // applicationType, jreVendor, jreDistribution, jreVersion, installationPath,
             // managedInstanceId, fields, timeStart, timeEnd, limit, page, sortOrder, sortBy,
-            // opcRequestId, osFamily, displayNameContains, libraryKey);
+            // opcRequestId, osFamily, displayNameContains, libraryKey, labelsContains);
         }
     }
 
@@ -683,7 +717,8 @@ public class SummarizeApplicationUsageRequest
                 .opcRequestId(opcRequestId)
                 .osFamily(osFamily)
                 .displayNameContains(displayNameContains)
-                .libraryKey(libraryKey);
+                .libraryKey(libraryKey)
+                .labelsContains(labelsContains);
     }
 
     /**
@@ -720,6 +755,7 @@ public class SummarizeApplicationUsageRequest
         sb.append(",osFamily=").append(String.valueOf(this.osFamily));
         sb.append(",displayNameContains=").append(String.valueOf(this.displayNameContains));
         sb.append(",libraryKey=").append(String.valueOf(this.libraryKey));
+        sb.append(",labelsContains=").append(String.valueOf(this.labelsContains));
         sb.append(")");
         return sb.toString();
     }
@@ -754,7 +790,8 @@ public class SummarizeApplicationUsageRequest
                 && java.util.Objects.equals(this.opcRequestId, other.opcRequestId)
                 && java.util.Objects.equals(this.osFamily, other.osFamily)
                 && java.util.Objects.equals(this.displayNameContains, other.displayNameContains)
-                && java.util.Objects.equals(this.libraryKey, other.libraryKey);
+                && java.util.Objects.equals(this.libraryKey, other.libraryKey)
+                && java.util.Objects.equals(this.labelsContains, other.labelsContains);
     }
 
     @Override
@@ -795,6 +832,9 @@ public class SummarizeApplicationUsageRequest
                                 ? 43
                                 : this.displayNameContains.hashCode());
         result = (result * PRIME) + (this.libraryKey == null ? 43 : this.libraryKey.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.labelsContains == null ? 43 : this.labelsContains.hashCode());
         return result;
     }
 }

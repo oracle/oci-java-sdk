@@ -223,6 +223,44 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
     }
 
     @Override
+    public CreateOccmDemandSignalNotificationConfResponse createOccmDemandSignalNotificationConf(
+            CreateOccmDemandSignalNotificationConfRequest request) {
+        Objects.requireNonNull(
+                request.getCreateOccmDemandSignalNotificationConfDetails(),
+                "createOccmDemandSignalNotificationConfDetails is required");
+
+        return clientCall(request, CreateOccmDemandSignalNotificationConfResponse::builder)
+                .logger(LOG, "createOccmDemandSignalNotificationConf")
+                .serviceDetails(
+                        "DemandSignal",
+                        "CreateOccmDemandSignalNotificationConf",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/CreateOccmDemandSignalNotificationConf")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(CreateOccmDemandSignalNotificationConfRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalNotificationConfs")
+                .accept("application/json")
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmDemandSignalNotificationConf
+                                .class,
+                        CreateOccmDemandSignalNotificationConfResponse.Builder
+                                ::occmDemandSignalNotificationConf)
+                .handleResponseHeaderString(
+                        "etag", CreateOccmDemandSignalNotificationConfResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        CreateOccmDemandSignalNotificationConfResponse.Builder::opcRequestId)
+                .handleResponseHeaderInteger(
+                        "retry-after",
+                        CreateOccmDemandSignalNotificationConfResponse.Builder::retryAfter)
+                .callSync();
+    }
+
+    @Override
     public DeleteOccmDemandSignalResponse deleteOccmDemandSignal(
             DeleteOccmDemandSignalRequest request) {
 
@@ -280,6 +318,99 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
     }
 
     @Override
+    public DeleteOccmDemandSignalNotificationConfResponse deleteOccmDemandSignalNotificationConf(
+            DeleteOccmDemandSignalNotificationConfRequest request) {
+
+        Validate.notBlank(
+                request.getOccmDemandSignalNotificationConfId(),
+                "occmDemandSignalNotificationConfId must not be blank");
+
+        return clientCall(request, DeleteOccmDemandSignalNotificationConfResponse::builder)
+                .logger(LOG, "deleteOccmDemandSignalNotificationConf")
+                .serviceDetails(
+                        "DemandSignal",
+                        "DeleteOccmDemandSignalNotificationConf",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/DeleteOccmDemandSignalNotificationConf")
+                .method(com.oracle.bmc.http.client.Method.DELETE)
+                .requestBuilder(DeleteOccmDemandSignalNotificationConfRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalNotificationConfs")
+                .appendPathParam(request.getOccmDemandSignalNotificationConfId())
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        DeleteOccmDemandSignalNotificationConfResponse.Builder::opcRequestId)
+                .handleResponseHeaderInteger(
+                        "retry-after",
+                        DeleteOccmDemandSignalNotificationConfResponse.Builder::retryAfter)
+                .callSync();
+    }
+
+    @Override
+    public GetOccmCapacityMoveRequestResponse getOccmCapacityMoveRequest(
+            GetOccmCapacityMoveRequestRequest request) {
+
+        Validate.notBlank(
+                request.getOccmCapacityMoveRequestId(),
+                "occmCapacityMoveRequestId must not be blank");
+
+        return clientCall(request, GetOccmCapacityMoveRequestResponse::builder)
+                .logger(LOG, "getOccmCapacityMoveRequest")
+                .serviceDetails(
+                        "DemandSignal",
+                        "GetOccmCapacityMoveRequest",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCapacityMoveRequest/GetOccmCapacityMoveRequest")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetOccmCapacityMoveRequestRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmCapacityMoveRequests")
+                .appendPathParam(request.getOccmCapacityMoveRequestId())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmCapacityMoveRequest.class,
+                        GetOccmCapacityMoveRequestResponse.Builder::occmCapacityMoveRequest)
+                .handleResponseHeaderString(
+                        "opc-request-id", GetOccmCapacityMoveRequestResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "etag", GetOccmCapacityMoveRequestResponse.Builder::etag)
+                .callSync();
+    }
+
+    @Override
+    public GetOccmCustomerGroupConfigResponse getOccmCustomerGroupConfig(
+            GetOccmCustomerGroupConfigRequest request) {
+        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
+
+        return clientCall(request, GetOccmCustomerGroupConfigResponse::builder)
+                .logger(LOG, "getOccmCustomerGroupConfig")
+                .serviceDetails(
+                        "DemandSignal",
+                        "GetOccmCustomerGroupConfig",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCustomerGroupConfigCollection/GetOccmCustomerGroupConfig")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetOccmCustomerGroupConfigRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmCustomerGroupConfig")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmCustomerGroupConfigCollection
+                                .class,
+                        GetOccmCustomerGroupConfigResponse.Builder
+                                ::occmCustomerGroupConfigCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id", GetOccmCustomerGroupConfigResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
     public GetOccmDemandSignalResponse getOccmDemandSignal(GetOccmDemandSignalRequest request) {
 
         Validate.notBlank(request.getOccmDemandSignalId(), "occmDemandSignalId must not be blank");
@@ -304,6 +435,39 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
                 .handleResponseHeaderString("etag", GetOccmDemandSignalResponse.Builder::etag)
                 .handleResponseHeaderString(
                         "opc-request-id", GetOccmDemandSignalResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
+    public GetOccmDemandSignalDeliveryFulfillmentResponse getOccmDemandSignalDeliveryFulfillment(
+            GetOccmDemandSignalDeliveryFulfillmentRequest request) {
+
+        Validate.notBlank(
+                request.getOccmDemandSignalDeliveryId(),
+                "occmDemandSignalDeliveryId must not be blank");
+
+        return clientCall(request, GetOccmDemandSignalDeliveryFulfillmentResponse::builder)
+                .logger(LOG, "getOccmDemandSignalDeliveryFulfillment")
+                .serviceDetails(
+                        "DemandSignal",
+                        "GetOccmDemandSignalDeliveryFulfillment",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryFulfillment/GetOccmDemandSignalDeliveryFulfillment")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetOccmDemandSignalDeliveryFulfillmentRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalDeliveryFulfillments")
+                .appendPathParam(request.getOccmDemandSignalDeliveryId())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryFulfillment
+                                .class,
+                        GetOccmDemandSignalDeliveryFulfillmentResponse.Builder
+                                ::occmDemandSignalDeliveryFulfillment)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        GetOccmDemandSignalDeliveryFulfillmentResponse.Builder::opcRequestId)
                 .callSync();
     }
 
@@ -334,6 +498,114 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
                 .handleResponseHeaderString("etag", GetOccmDemandSignalItemResponse.Builder::etag)
                 .handleResponseHeaderString(
                         "opc-request-id", GetOccmDemandSignalItemResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
+    public GetOccmDemandSignalItemFulfillmentResponse getOccmDemandSignalItemFulfillment(
+            GetOccmDemandSignalItemFulfillmentRequest request) {
+
+        Validate.notBlank(
+                request.getOccmDemandSignalItemId(), "occmDemandSignalItemId must not be blank");
+
+        return clientCall(request, GetOccmDemandSignalItemFulfillmentResponse::builder)
+                .logger(LOG, "getOccmDemandSignalItemFulfillment")
+                .serviceDetails(
+                        "DemandSignal",
+                        "GetOccmDemandSignalItemFulfillment",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalItemFulfillment/GetOccmDemandSignalItemFulfillment")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetOccmDemandSignalItemFulfillmentRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalItemFulfillments")
+                .appendPathParam(request.getOccmDemandSignalItemId())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmDemandSignalItemFulfillment
+                                .class,
+                        GetOccmDemandSignalItemFulfillmentResponse.Builder
+                                ::occmDemandSignalItemFulfillment)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        GetOccmDemandSignalItemFulfillmentResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
+    public GetOccmDemandSignalNotificationConfResponse getOccmDemandSignalNotificationConf(
+            GetOccmDemandSignalNotificationConfRequest request) {
+
+        Validate.notBlank(
+                request.getOccmDemandSignalNotificationConfId(),
+                "occmDemandSignalNotificationConfId must not be blank");
+
+        return clientCall(request, GetOccmDemandSignalNotificationConfResponse::builder)
+                .logger(LOG, "getOccmDemandSignalNotificationConf")
+                .serviceDetails(
+                        "DemandSignal",
+                        "GetOccmDemandSignalNotificationConf",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/GetOccmDemandSignalNotificationConf")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetOccmDemandSignalNotificationConfRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalNotificationConfs")
+                .appendPathParam(request.getOccmDemandSignalNotificationConfId())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmDemandSignalNotificationConf
+                                .class,
+                        GetOccmDemandSignalNotificationConfResponse.Builder
+                                ::occmDemandSignalNotificationConf)
+                .handleResponseHeaderString(
+                        "etag", GetOccmDemandSignalNotificationConfResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        GetOccmDemandSignalNotificationConfResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
+    public ListOccmCapacityMoveRequestsResponse listOccmCapacityMoveRequests(
+            ListOccmCapacityMoveRequestsRequest request) {
+
+        return clientCall(request, ListOccmCapacityMoveRequestsResponse::builder)
+                .logger(LOG, "listOccmCapacityMoveRequests")
+                .serviceDetails(
+                        "DemandSignal",
+                        "ListOccmCapacityMoveRequests",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCapacityMoveRequestCollection/ListOccmCapacityMoveRequests")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListOccmCapacityMoveRequestsRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmCapacityMoveRequests")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("capacityMoveRequestId", request.getCapacityMoveRequestId())
+                .appendQueryParam("occmDemandSignalId", request.getOccmDemandSignalId())
+                .appendQueryParam("occmDemandSignalItemId", request.getOccmDemandSignalItemId())
+                .appendEnumQueryParam("lifecycleState", request.getLifecycleState())
+                .appendQueryParam("timeCreatedFrom", request.getTimeCreatedFrom())
+                .appendQueryParam("timeCreatedTo", request.getTimeCreatedTo())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmCapacityMoveRequestCollection
+                                .class,
+                        ListOccmCapacityMoveRequestsResponse.Builder
+                                ::occmCapacityMoveRequestCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        ListOccmCapacityMoveRequestsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page", ListOccmCapacityMoveRequestsResponse.Builder::opcNextPage)
                 .callSync();
     }
 
@@ -416,6 +688,186 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
     }
 
     @Override
+    public ListOccmDemandSignalDeliveryFulfillmentsResponse
+            listOccmDemandSignalDeliveryFulfillments(
+                    ListOccmDemandSignalDeliveryFulfillmentsRequest request) {
+
+        return clientCall(request, ListOccmDemandSignalDeliveryFulfillmentsResponse::builder)
+                .logger(LOG, "listOccmDemandSignalDeliveryFulfillments")
+                .serviceDetails(
+                        "DemandSignal",
+                        "ListOccmDemandSignalDeliveryFulfillments",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryFulfillmentCollection/ListOccmDemandSignalDeliveryFulfillments")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListOccmDemandSignalDeliveryFulfillmentsRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalDeliveryFulfillments")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("occmDemandSignalId", request.getOccmDemandSignalId())
+                .appendQueryParam("occmDemandSignalItemId", request.getOccmDemandSignalItemId())
+                .appendQueryParam(
+                        "occmDemandSignalDeliveryId", request.getOccmDemandSignalDeliveryId())
+                .appendEnumQueryParam("status", request.getStatus())
+                .appendQueryParam("ociCommittedDateFrom", request.getOciCommittedDateFrom())
+                .appendQueryParam("ociCommittedDateTo", request.getOciCommittedDateTo())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model
+                                .OccmDemandSignalDeliveryFulfillmentCollection.class,
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse.Builder
+                                ::occmDemandSignalDeliveryFulfillmentCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page",
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse.Builder::opcNextPage)
+                .callSync();
+    }
+
+    @Override
+    public ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse
+            listOccmDemandSignalDeliveryHoldingAvailabilities(
+                    ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request) {
+        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
+
+        return clientCall(
+                        request, ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse::builder)
+                .logger(LOG, "listOccmDemandSignalDeliveryHoldingAvailabilities")
+                .serviceDetails(
+                        "DemandSignal",
+                        "ListOccmDemandSignalDeliveryHoldingAvailabilities",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryHoldingAvailabilityCollection/ListOccmDemandSignalDeliveryHoldingAvailabilities")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalDeliveryHoldingAvailabilities")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("occmDemandSignalId", request.getOccmDemandSignalId())
+                .appendQueryParam("occmDemandSignalItemId", request.getOccmDemandSignalItemId())
+                .appendQueryParam(
+                        "occmDemandSignalDeliveryId", request.getOccmDemandSignalDeliveryId())
+                .appendQueryParam("timeAvailableFrom", request.getTimeAvailableFrom())
+                .appendQueryParam("timeAvailableTo", request.getTimeAvailableTo())
+                .appendQueryParam("timeExpiresFrom", request.getTimeExpiresFrom())
+                .appendQueryParam("timeExpiresTo", request.getTimeExpiresTo())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model
+                                .OccmDemandSignalDeliveryHoldingAvailabilityCollection.class,
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse.Builder
+                                ::occmDemandSignalDeliveryHoldingAvailabilityCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse.Builder
+                                ::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page",
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse.Builder
+                                ::opcNextPage)
+                .callSync();
+    }
+
+    @Override
+    public ListOccmDemandSignalDeliveryResourcesResponse listOccmDemandSignalDeliveryResources(
+            ListOccmDemandSignalDeliveryResourcesRequest request) {
+        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
+
+        return clientCall(request, ListOccmDemandSignalDeliveryResourcesResponse::builder)
+                .logger(LOG, "listOccmDemandSignalDeliveryResources")
+                .serviceDetails(
+                        "DemandSignal",
+                        "ListOccmDemandSignalDeliveryResources",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalDeliveryResourceCollection/ListOccmDemandSignalDeliveryResources")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListOccmDemandSignalDeliveryResourcesRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalDeliveryResources")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("occmDemandSignalId", request.getOccmDemandSignalId())
+                .appendQueryParam("occmDemandSignalItemId", request.getOccmDemandSignalItemId())
+                .appendQueryParam(
+                        "occmDemandSignalDeliveryId", request.getOccmDemandSignalDeliveryId())
+                .appendQueryParam("capacityMoveRequestId", request.getCapacityMoveRequestId())
+                .appendQueryParam("region", request.getRegion())
+                .appendQueryParam("availabilityDomain", request.getAvailabilityDomain())
+                .appendQueryParam("timeSuppliedFrom", request.getTimeSuppliedFrom())
+                .appendQueryParam("timeSuppliedTo", request.getTimeSuppliedTo())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model
+                                .OccmDemandSignalDeliveryResourceCollection.class,
+                        ListOccmDemandSignalDeliveryResourcesResponse.Builder
+                                ::occmDemandSignalDeliveryResourceCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        ListOccmDemandSignalDeliveryResourcesResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page",
+                        ListOccmDemandSignalDeliveryResourcesResponse.Builder::opcNextPage)
+                .callSync();
+    }
+
+    @Override
+    public ListOccmDemandSignalItemFulfillmentsResponse listOccmDemandSignalItemFulfillments(
+            ListOccmDemandSignalItemFulfillmentsRequest request) {
+
+        return clientCall(request, ListOccmDemandSignalItemFulfillmentsResponse::builder)
+                .logger(LOG, "listOccmDemandSignalItemFulfillments")
+                .serviceDetails(
+                        "DemandSignal",
+                        "ListOccmDemandSignalItemFulfillments",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalItemFulfillmentCollection/ListOccmDemandSignalItemFulfillments")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListOccmDemandSignalItemFulfillmentsRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalItemFulfillments")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("occmDemandSignalId", request.getOccmDemandSignalId())
+                .appendQueryParam("occmDemandSignalItemId", request.getOccmDemandSignalItemId())
+                .appendEnumQueryParam("status", request.getStatus())
+                .appendQueryParam("ociCommittedDateFrom", request.getOciCommittedDateFrom())
+                .appendQueryParam("ociCommittedDateTo", request.getOciCommittedDateTo())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model
+                                .OccmDemandSignalItemFulfillmentCollection.class,
+                        ListOccmDemandSignalItemFulfillmentsResponse.Builder
+                                ::occmDemandSignalItemFulfillmentCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        ListOccmDemandSignalItemFulfillmentsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page",
+                        ListOccmDemandSignalItemFulfillmentsResponse.Builder::opcNextPage)
+                .callSync();
+    }
+
+    @Override
     public ListOccmDemandSignalItemsResponse listOccmDemandSignalItems(
             ListOccmDemandSignalItemsRequest request) {
         Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
@@ -453,6 +905,46 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
     }
 
     @Override
+    public ListOccmDemandSignalNotificationConfsResponse listOccmDemandSignalNotificationConfs(
+            ListOccmDemandSignalNotificationConfsRequest request) {
+        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
+
+        return clientCall(request, ListOccmDemandSignalNotificationConfsResponse::builder)
+                .logger(LOG, "listOccmDemandSignalNotificationConfs")
+                .serviceDetails(
+                        "DemandSignal",
+                        "ListOccmDemandSignalNotificationConfs",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/ListOccmDemandSignalNotificationConfs")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListOccmDemandSignalNotificationConfsRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalNotificationConfs")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("topicId", request.getTopicId())
+                .appendEnumQueryParam("notificationType", request.getNotificationType())
+                .appendEnumQueryParam("lifecycleState", request.getLifecycleState())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model
+                                .OccmDemandSignalNotificationConfCollection.class,
+                        ListOccmDemandSignalNotificationConfsResponse.Builder
+                                ::occmDemandSignalNotificationConfCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        ListOccmDemandSignalNotificationConfsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page",
+                        ListOccmDemandSignalNotificationConfsResponse.Builder::opcNextPage)
+                .callSync();
+    }
+
+    @Override
     public ListOccmDemandSignalsResponse listOccmDemandSignals(
             ListOccmDemandSignalsRequest request) {
         Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
@@ -485,6 +977,83 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
                         "opc-request-id", ListOccmDemandSignalsResponse.Builder::opcRequestId)
                 .handleResponseHeaderString(
                         "opc-next-page", ListOccmDemandSignalsResponse.Builder::opcNextPage)
+                .callSync();
+    }
+
+    @Override
+    public RequestOccmCapacityMoveResponse requestOccmCapacityMove(
+            RequestOccmCapacityMoveRequest request) {
+
+        Validate.notBlank(
+                request.getOccmDemandSignalItemId(), "occmDemandSignalItemId must not be blank");
+        Objects.requireNonNull(
+                request.getRequestOccmCapacityMoveDetails(),
+                "requestOccmCapacityMoveDetails is required");
+
+        return clientCall(request, RequestOccmCapacityMoveResponse::builder)
+                .logger(LOG, "requestOccmCapacityMove")
+                .serviceDetails(
+                        "DemandSignal",
+                        "RequestOccmCapacityMove",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmCapacityMoveRequest/RequestOccmCapacityMove")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(RequestOccmCapacityMoveRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalItems")
+                .appendPathParam(request.getOccmDemandSignalItemId())
+                .appendPathParam("actions")
+                .appendPathParam("requestCapacityMove")
+                .accept("application/json")
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmCapacityMoveRequest.class,
+                        RequestOccmCapacityMoveResponse.Builder::occmCapacityMoveRequest)
+                .handleResponseHeaderString(
+                        "opc-request-id", RequestOccmCapacityMoveResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", RequestOccmCapacityMoveResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "location", RequestOccmCapacityMoveResponse.Builder::location)
+                .handleResponseHeaderString(
+                        "content-location",
+                        RequestOccmCapacityMoveResponse.Builder::contentLocation)
+                .callSync();
+    }
+
+    @Override
+    public SendTestNotificationResponse sendTestNotification(SendTestNotificationRequest request) {
+        Objects.requireNonNull(
+                request.getSendTestNotificationDetails(),
+                "sendTestNotificationDetails is required");
+
+        return clientCall(request, SendTestNotificationResponse::builder)
+                .logger(LOG, "sendTestNotification")
+                .serviceDetails(
+                        "DemandSignal",
+                        "SendTestNotification",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/TestNotification/SendTestNotification")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(SendTestNotificationRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalNotificationConfs")
+                .appendPathParam("actions")
+                .appendPathParam("sendTestNotification")
+                .accept("application/json")
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.TestNotification.class,
+                        SendTestNotificationResponse.Builder::testNotification)
+                .handleResponseHeaderString("etag", SendTestNotificationResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "opc-request-id", SendTestNotificationResponse.Builder::opcRequestId)
+                .handleResponseHeaderInteger(
+                        "retry-after", SendTestNotificationResponse.Builder::retryAfter)
                 .callSync();
     }
 
@@ -559,6 +1128,49 @@ public class DemandSignalClient extends com.oracle.bmc.http.internal.BaseSyncCli
                         "opc-request-id", UpdateOccmDemandSignalItemResponse.Builder::opcRequestId)
                 .handleResponseHeaderInteger(
                         "retry-after", UpdateOccmDemandSignalItemResponse.Builder::retryAfter)
+                .callSync();
+    }
+
+    @Override
+    public UpdateOccmDemandSignalNotificationConfResponse updateOccmDemandSignalNotificationConf(
+            UpdateOccmDemandSignalNotificationConfRequest request) {
+        Objects.requireNonNull(
+                request.getUpdateOccmDemandSignalNotificationConfDetails(),
+                "updateOccmDemandSignalNotificationConfDetails is required");
+
+        Validate.notBlank(
+                request.getOccmDemandSignalNotificationConfId(),
+                "occmDemandSignalNotificationConfId must not be blank");
+
+        return clientCall(request, UpdateOccmDemandSignalNotificationConfResponse::builder)
+                .logger(LOG, "updateOccmDemandSignalNotificationConf")
+                .serviceDetails(
+                        "DemandSignal",
+                        "UpdateOccmDemandSignalNotificationConf",
+                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccmDemandSignalNotificationConf/UpdateOccmDemandSignalNotificationConf")
+                .method(com.oracle.bmc.http.client.Method.PUT)
+                .requestBuilder(UpdateOccmDemandSignalNotificationConfRequest::builder)
+                .basePath("/20231107")
+                .appendPathParam("occmDemandSignalNotificationConfs")
+                .appendPathParam(request.getOccmDemandSignalNotificationConfId())
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.capacitymanagement.model.OccmDemandSignalNotificationConf
+                                .class,
+                        UpdateOccmDemandSignalNotificationConfResponse.Builder
+                                ::occmDemandSignalNotificationConf)
+                .handleResponseHeaderString(
+                        "etag", UpdateOccmDemandSignalNotificationConfResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        UpdateOccmDemandSignalNotificationConfResponse.Builder::opcRequestId)
+                .handleResponseHeaderInteger(
+                        "retry-after",
+                        UpdateOccmDemandSignalNotificationConfResponse.Builder::retryAfter)
                 .callSync();
     }
 

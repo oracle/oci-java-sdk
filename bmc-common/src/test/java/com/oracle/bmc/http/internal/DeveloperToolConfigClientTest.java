@@ -17,25 +17,23 @@ import com.oracle.bmc.http.signing.SigningStrategy;
 import com.oracle.bmc.internal.DeveloperToolConfiguration;
 import com.oracle.bmc.util.CircuitBreakerUtils;
 import org.junit.Before;
+import org.junit.After;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
 import static junit.framework.TestCase.assertTrue;
-import static org.mockito.Matchers.any;
+import static org.junit.Assert.assertFalse;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import static org.junit.Assert.assertEquals;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({HttpProvider.class, InternalBuilderAccess.class})
 public class DeveloperToolConfigClientTest extends DeveloperToolConfigTest {
 
     private static class TestBaseClient extends BaseClient {
@@ -113,6 +111,12 @@ public class DeveloperToolConfigClientTest extends DeveloperToolConfigTest {
     }
 
     BasicAuthenticationDetailsProvider mockAuthProvider;
+    private MockedStatic<InternalBuilderAccess> builderAccess;
+
+    @After
+    public void tearDown() {
+        builderAccess.close();
+    }
 
     @Before
     public void setup() {
@@ -125,16 +129,19 @@ public class DeveloperToolConfigClientTest extends DeveloperToolConfigTest {
         when(mockRequestSignerFactory.createRequestSigner(any(), any()))
                 .thenReturn(mockRequestSigner);
 
-        PowerMockito.mockStatic(InternalBuilderAccess.class);
-        PowerMockito.when(InternalBuilderAccess.getService(any()))
+        builderAccess = Mockito.mockStatic(InternalBuilderAccess.class);
+        builderAccess
+                .when(() -> InternalBuilderAccess.getService(any()))
                 .thenReturn(TestBaseClient.SERVICE);
-        PowerMockito.when(InternalBuilderAccess.getRequestSignerFactory(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getRequestSignerFactory(any()))
                 .thenReturn(mockRequestSignerFactory);
         Map<SigningStrategy, RequestSignerFactory> factories = new HashMap<>();
         for (SigningStrategy s : SigningStrategy.values()) {
             factories.put(s, mockRequestSignerFactory);
         }
-        PowerMockito.when(InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
                 .thenReturn(factories);
 
         super.setup();

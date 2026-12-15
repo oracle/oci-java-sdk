@@ -195,6 +195,40 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
     }
 
     @Override
+    public AssignLabelResponse assignLabel(AssignLabelRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+        Objects.requireNonNull(request.getAssignLabelDetails(), "assignLabelDetails is required");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+
+        return clientCall(request, AssignLabelResponse::builder)
+                .logger(LOG, "assignLabel")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "AssignLabel",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/AssignLabel")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(AssignLabelRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("actions")
+                .appendPathParam("assignLabel")
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleResponseHeaderString(
+                        "opc-request-id", AssignLabelResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
     public CancelWorkRequestResponse cancelWorkRequest(CancelWorkRequestRequest request) {
 
         Validate.notBlank(request.getWorkRequestId(), "workRequestId must not be blank");
@@ -394,6 +428,41 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .handleResponseHeaderString(
                         "opc-request-id", CreateJmsPluginResponse.Builder::opcRequestId)
                 .handleResponseHeaderString("etag", CreateJmsPluginResponse.Builder::etag)
+                .callSync();
+    }
+
+    @Override
+    public CreateLabelResponse createLabel(CreateLabelRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+        Objects.requireNonNull(request.getCreateLabelDetails(), "createLabelDetails is required");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+
+        return clientCall(request, CreateLabelResponse::builder)
+                .logger(LOG, "createLabel")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "CreateLabel",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/CreateLabel")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(CreateLabelRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("labels")
+                .accept("application/json")
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.jms.model.Label.class, CreateLabelResponse.Builder::label)
+                .handleResponseHeaderString(
+                        "opc-request-id", CreateLabelResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", CreateLabelResponse.Builder::etag)
                 .callSync();
     }
 
@@ -641,6 +710,40 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
     }
 
     @Override
+    public DeleteLabelResponse deleteLabel(DeleteLabelRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+
+        Validate.notBlank(request.getLabelKey(), "labelKey must not be blank");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+        requiredParametersMap.put("labelKey", request.getLabelKey());
+
+        return clientCall(request, DeleteLabelResponse::builder)
+                .logger(LOG, "deleteLabel")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "DeleteLabel",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/DeleteLabel")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.DELETE)
+                .requestBuilder(DeleteLabelRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("labels")
+                .appendPathParam(request.getLabelKey())
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleResponseHeaderString(
+                        "opc-request-id", DeleteLabelResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
     public DeletePerformanceTuningAnalysisResultResponse deletePerformanceTuningAnalysisResult(
             DeletePerformanceTuningAnalysisResultRequest request) {
 
@@ -782,6 +885,42 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                         "opc-work-request-id", EnableDrsResponse.Builder::opcWorkRequestId)
                 .handleResponseHeaderString(
                         "opc-request-id", EnableDrsResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
+    public ExportLabelsResponse exportLabels(ExportLabelsRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+        Objects.requireNonNull(request.getExportLabelsDetails(), "exportLabelsDetails is required");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+
+        return clientCall(request, ExportLabelsResponse::builder)
+                .logger(LOG, "exportLabels")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "ExportLabels",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/ExportLabels")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(ExportLabelsRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("actions")
+                .appendPathParam("exportLabels")
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleResponseHeaderString(
+                        "opc-work-request-id", ExportLabelsResponse.Builder::opcWorkRequestId)
+                .handleResponseHeaderString(
+                        "opc-request-id", ExportLabelsResponse.Builder::opcRequestId)
                 .callSync();
     }
 
@@ -1294,6 +1433,41 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
     }
 
     @Override
+    public GetLabelResponse getLabel(GetLabelRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+
+        Validate.notBlank(request.getLabelKey(), "labelKey must not be blank");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+        requiredParametersMap.put("labelKey", request.getLabelKey());
+
+        return clientCall(request, GetLabelResponse::builder)
+                .logger(LOG, "getLabel")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "GetLabel",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/GetLabel")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetLabelRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("labels")
+                .appendPathParam(request.getLabelKey())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(com.oracle.bmc.jms.model.Label.class, GetLabelResponse.Builder::label)
+                .handleResponseHeaderString(
+                        "opc-request-id", GetLabelResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", GetLabelResponse.Builder::etag)
+                .callSync();
+    }
+
+    @Override
     public GetPerformanceTuningAnalysisResultResponse getPerformanceTuningAnalysisResult(
             GetPerformanceTuningAnalysisResultRequest request) {
 
@@ -1402,6 +1576,42 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .handleResponseHeaderFloat(
                         "retry-after", GetWorkRequestResponse.Builder::retryAfter)
                 .handleResponseHeaderString("etag", GetWorkRequestResponse.Builder::etag)
+                .callSync();
+    }
+
+    @Override
+    public ImportLabelsResponse importLabels(ImportLabelsRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+        Objects.requireNonNull(request.getImportLabelsDetails(), "importLabelsDetails is required");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+
+        return clientCall(request, ImportLabelsResponse::builder)
+                .logger(LOG, "importLabels")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "ImportLabels",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/ImportLabels")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(ImportLabelsRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("actions")
+                .appendPathParam("importLabels")
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleResponseHeaderString(
+                        "opc-work-request-id", ImportLabelsResponse.Builder::opcWorkRequestId)
+                .handleResponseHeaderString(
+                        "opc-request-id", ImportLabelsResponse.Builder::opcRequestId)
                 .callSync();
     }
 
@@ -1599,6 +1809,7 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .appendQueryParam("findingCountGreaterThan", request.getFindingCountGreaterThan())
                 .appendQueryParam("timeStart", request.getTimeStart())
                 .appendQueryParam("timeEnd", request.getTimeEnd())
+                .appendQueryParam("workRequestId", request.getWorkRequestId())
                 .appendQueryParam("limit", request.getLimit())
                 .appendQueryParam("page", request.getPage())
                 .appendEnumQueryParam("sortOrder", request.getSortOrder())
@@ -1891,6 +2102,7 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .appendQueryParam("applicationName", request.getApplicationName())
                 .appendQueryParam("timeStart", request.getTimeStart())
                 .appendQueryParam("timeEnd", request.getTimeEnd())
+                .appendQueryParam("workRequestId", request.getWorkRequestId())
                 .appendQueryParam("limit", request.getLimit())
                 .appendQueryParam("page", request.getPage())
                 .appendEnumQueryParam("sortOrder", request.getSortOrder())
@@ -2036,6 +2248,47 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
     }
 
     @Override
+    public ListLabelsResponse listLabels(ListLabelsRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+
+        return clientCall(request, ListLabelsResponse::builder)
+                .logger(LOG, "listLabels")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "ListLabels",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/ListLabels")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListLabelsRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("labels")
+                .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("displayName", request.getDisplayName())
+                .appendQueryParam("displayNameContains", request.getDisplayNameContains())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .handleBody(
+                        com.oracle.bmc.jms.model.LabelCollection.class,
+                        ListLabelsResponse.Builder::labelCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id", ListLabelsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page", ListLabelsResponse.Builder::opcNextPage)
+                .callSync();
+    }
+
+    @Override
     public ListLibraryApplicationUsageResponse listLibraryApplicationUsage(
             ListLibraryApplicationUsageRequest request) {
 
@@ -2167,6 +2420,7 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .appendQueryParam("hostName", request.getHostName())
                 .appendQueryParam("timeStart", request.getTimeStart())
                 .appendQueryParam("timeEnd", request.getTimeEnd())
+                .appendQueryParam("workRequestId", request.getWorkRequestId())
                 .appendQueryParam("limit", request.getLimit())
                 .appendQueryParam("page", request.getPage())
                 .appendEnumQueryParam("sortOrder", request.getSortOrder())
@@ -2923,6 +3177,10 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                         "osFamily",
                         request.getOsFamily(),
                         com.oracle.bmc.util.internal.CollectionFormatType.Multi)
+                .appendListQueryParam(
+                        "labelsContains",
+                        request.getLabelsContains(),
+                        com.oracle.bmc.util.internal.CollectionFormatType.Multi)
                 .appendQueryParam("timeStart", request.getTimeStart())
                 .appendQueryParam("timeEnd", request.getTimeEnd())
                 .appendQueryParam("limit", request.getLimit())
@@ -2993,6 +3251,10 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                         com.oracle.bmc.util.internal.CollectionFormatType.Multi)
                 .appendQueryParam("displayNameContains", request.getDisplayNameContains())
                 .appendQueryParam("libraryKey", request.getLibraryKey())
+                .appendListQueryParam(
+                        "labelsContains",
+                        request.getLabelsContains(),
+                        com.oracle.bmc.util.internal.CollectionFormatType.Multi)
                 .accept("application/json")
                 .appendHeader("opc-request-id", request.getOpcRequestId())
                 .operationUsesDefaultRetries()
@@ -3038,6 +3300,10 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .appendQueryParam("applicationKey", request.getApplicationKey())
                 .appendQueryParam("applicationNameContains", request.getApplicationNameContains())
                 .appendQueryParam("applicationName", request.getApplicationName())
+                .appendListQueryParam(
+                        "labelsContains",
+                        request.getLabelsContains(),
+                        com.oracle.bmc.util.internal.CollectionFormatType.Multi)
                 .appendQueryParam(
                         "applicationSourcePathContains", request.getApplicationSourcePathContains())
                 .appendQueryParam("libraryKey", request.getLibraryKey())
@@ -3094,6 +3360,10 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .appendQueryParam("applicationKey", request.getApplicationKey())
                 .appendQueryParam("applicationNameContains", request.getApplicationNameContains())
                 .appendQueryParam("applicationName", request.getApplicationName())
+                .appendListQueryParam(
+                        "labelsContains",
+                        request.getLabelsContains(),
+                        com.oracle.bmc.util.internal.CollectionFormatType.Multi)
                 .appendQueryParam("timeStart", request.getTimeStart())
                 .appendQueryParam("timeEnd", request.getTimeEnd())
                 .appendQueryParam("limit", request.getLimit())
@@ -3579,6 +3849,41 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
     }
 
     @Override
+    public UnassignLabelResponse unassignLabel(UnassignLabelRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+        Objects.requireNonNull(
+                request.getUnassignLabelDetails(), "unassignLabelDetails is required");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+
+        return clientCall(request, UnassignLabelResponse::builder)
+                .logger(LOG, "unassignLabel")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "UnassignLabel",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/UnassignLabel")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(UnassignLabelRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("actions")
+                .appendPathParam("unassignLabel")
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleResponseHeaderString(
+                        "opc-request-id", UnassignLabelResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
     public UpdateDrsFileResponse updateDrsFile(UpdateDrsFileRequest request) {
 
         Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
@@ -3803,6 +4108,45 @@ public class JavaManagementServiceClient extends com.oracle.bmc.http.internal.Ba
                 .handleResponseHeaderString("etag", UpdateJmsPluginResponse.Builder::etag)
                 .handleResponseHeaderString(
                         "opc-request-id", UpdateJmsPluginResponse.Builder::opcRequestId)
+                .callSync();
+    }
+
+    @Override
+    public UpdateLabelResponse updateLabel(UpdateLabelRequest request) {
+
+        Validate.notBlank(request.getFleetId(), "fleetId must not be blank");
+
+        Validate.notBlank(request.getLabelKey(), "labelKey must not be blank");
+        Objects.requireNonNull(request.getUpdateLabelDetails(), "updateLabelDetails is required");
+
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("fleetId", request.getFleetId());
+        requiredParametersMap.put("labelKey", request.getLabelKey());
+
+        return clientCall(request, UpdateLabelResponse::builder)
+                .logger(LOG, "updateLabel")
+                .serviceDetails(
+                        "JavaManagementService",
+                        "UpdateLabel",
+                        "https://docs.oracle.com/iaas/api/#/en/jms/20210610/Label/UpdateLabel")
+                .requiredParametersMap(requiredParametersMap)
+                .method(com.oracle.bmc.http.client.Method.PUT)
+                .requestBuilder(UpdateLabelRequest::builder)
+                .basePath("/20210610")
+                .appendPathParam("fleets")
+                .appendPathParam(request.getFleetId())
+                .appendPathParam("labels")
+                .appendPathParam(request.getLabelKey())
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .operationUsesDefaultRetries()
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.jms.model.Label.class, UpdateLabelResponse.Builder::label)
+                .handleResponseHeaderString(
+                        "opc-request-id", UpdateLabelResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", UpdateLabelResponse.Builder::etag)
                 .callSync();
     }
 

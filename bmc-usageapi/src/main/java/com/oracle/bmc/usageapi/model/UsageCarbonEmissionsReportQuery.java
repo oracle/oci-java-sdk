@@ -189,7 +189,7 @@ public final class UsageCarbonEmissionsReportQuery
          * Specifies what to aggregate the result by. For example: {@code ["tagNamespace", "tagKey",
          * "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName",
          * "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId",
-         * "tenantId", "tenantName"]}
+         * "tenantId", "tenantName", "invoiceId"]}
          */
         @com.fasterxml.jackson.annotation.JsonProperty("groupBy")
         private java.util.List<String> groupBy;
@@ -198,7 +198,7 @@ public final class UsageCarbonEmissionsReportQuery
          * Specifies what to aggregate the result by. For example: {@code ["tagNamespace", "tagKey",
          * "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName",
          * "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId",
-         * "tenantId", "tenantName"]}
+         * "tenantId", "tenantName", "invoiceId"]}
          *
          * @param groupBy the value to set
          * @return this builder
@@ -454,7 +454,7 @@ public final class UsageCarbonEmissionsReportQuery
      * Specifies what to aggregate the result by. For example: {@code ["tagNamespace", "tagKey",
      * "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName",
      * "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId",
-     * "tenantId", "tenantName"]}
+     * "tenantId", "tenantName", "invoiceId"]}
      */
     @com.fasterxml.jackson.annotation.JsonProperty("groupBy")
     private final java.util.List<String> groupBy;
@@ -463,7 +463,7 @@ public final class UsageCarbonEmissionsReportQuery
      * Specifies what to aggregate the result by. For example: {@code ["tagNamespace", "tagKey",
      * "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName",
      * "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId",
-     * "tenantId", "tenantName"]}
+     * "tenantId", "tenantName", "invoiceId"]}
      *
      * @return the value
      */

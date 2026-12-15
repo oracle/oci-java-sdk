@@ -20,7 +20,9 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
             com.oracle.bmc.Services.serviceBuilder()
                     .serviceName(OciCacheConfigSetClient.class.getName())
                     .serviceEndpointPrefix("")
-                    .serviceEndpointTemplate("https://redis.{region}.oci.{secondLevelDomain}")
+                    .serviceEndpointTemplate(
+                            "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}")
+                    .endpointServiceName("redis")
                     .build();
 
     private static final org.slf4j.Logger LOG =
@@ -134,12 +136,16 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
                 request.getChangeOciCacheConfigSetCompartmentDetails(),
                 "changeOciCacheConfigSetCompartmentDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheConfigSetId", request.getOciCacheConfigSetId());
+
         return clientCall(request, ChangeOciCacheConfigSetCompartmentResponse::builder)
                 .logger(LOG, "changeOciCacheConfigSetCompartment")
                 .serviceDetails(
                         "OciCacheConfigSet",
                         "ChangeOciCacheConfigSetCompartment",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheConfigSet/ChangeOciCacheConfigSetCompartment")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ChangeOciCacheConfigSetCompartmentRequest::builder)
                 .basePath("/20220315")
@@ -169,12 +175,15 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
                 request.getCreateOciCacheConfigSetDetails(),
                 "createOciCacheConfigSetDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, CreateOciCacheConfigSetResponse::builder)
                 .logger(LOG, "createOciCacheConfigSet")
                 .serviceDetails(
                         "OciCacheConfigSet",
                         "CreateOciCacheConfigSet",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheConfigSet/CreateOciCacheConfigSet")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(CreateOciCacheConfigSetRequest::builder)
                 .basePath("/20220315")
@@ -203,12 +212,16 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
         Validate.notBlank(
                 request.getOciCacheConfigSetId(), "ociCacheConfigSetId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheConfigSetId", request.getOciCacheConfigSetId());
+
         return clientCall(request, DeleteOciCacheConfigSetResponse::builder)
                 .logger(LOG, "deleteOciCacheConfigSet")
                 .serviceDetails(
                         "OciCacheConfigSet",
                         "DeleteOciCacheConfigSet",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheConfigSet/DeleteOciCacheConfigSet")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.DELETE)
                 .requestBuilder(DeleteOciCacheConfigSetRequest::builder)
                 .basePath("/20220315")
@@ -232,12 +245,16 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
         Validate.notBlank(
                 request.getOciCacheConfigSetId(), "ociCacheConfigSetId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheConfigSetId", request.getOciCacheConfigSetId());
+
         return clientCall(request, GetOciCacheConfigSetResponse::builder)
                 .logger(LOG, "getOciCacheConfigSet")
                 .serviceDetails(
                         "OciCacheConfigSet",
                         "GetOciCacheConfigSet",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheConfigSet/GetOciCacheConfigSet")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(GetOciCacheConfigSetRequest::builder)
                 .basePath("/20220315")
@@ -262,12 +279,16 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
         Validate.notBlank(
                 request.getOciCacheConfigSetId(), "ociCacheConfigSetId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheConfigSetId", request.getOciCacheConfigSetId());
+
         return clientCall(request, ListAssociatedOciCacheClustersResponse::builder)
                 .logger(LOG, "listAssociatedOciCacheClusters")
                 .serviceDetails(
                         "OciCacheConfigSet",
                         "ListAssociatedOciCacheClusters",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/AssociatedOciCacheClusterSummary/ListAssociatedOciCacheClusters")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ListAssociatedOciCacheClustersRequest::builder)
                 .basePath("/20220315")
@@ -299,12 +320,15 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
     public ListOciCacheConfigSetsResponse listOciCacheConfigSets(
             ListOciCacheConfigSetsRequest request) {
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, ListOciCacheConfigSetsResponse::builder)
                 .logger(LOG, "listOciCacheConfigSets")
                 .serviceDetails(
                         "OciCacheConfigSet",
                         "ListOciCacheConfigSets",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheConfigSetSummary/ListOciCacheConfigSets")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListOciCacheConfigSetsRequest::builder)
                 .basePath("/20220315")
@@ -341,12 +365,16 @@ public class OciCacheConfigSetClient extends com.oracle.bmc.http.internal.BaseSy
                 request.getUpdateOciCacheConfigSetDetails(),
                 "updateOciCacheConfigSetDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheConfigSetId", request.getOciCacheConfigSetId());
+
         return clientCall(request, UpdateOciCacheConfigSetResponse::builder)
                 .logger(LOG, "updateOciCacheConfigSet")
                 .serviceDetails(
                         "OciCacheConfigSet",
                         "UpdateOciCacheConfigSet",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheConfigSet/UpdateOciCacheConfigSet")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.PUT)
                 .requestBuilder(UpdateOciCacheConfigSetRequest::builder)
                 .basePath("/20220315")

@@ -55,13 +55,41 @@ public final class GuestOsExadataReleaseVersionFilter extends GuestOsFleetDiscov
             this.__explicitlySet__.add("exadataReleases");
             return this;
         }
+        /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM
+         * Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains
+         * CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major
+         * release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported
+         * values can be obtained by calling the ListReleaseVersions API with versionType
+         * EXADATA_RELEASE_VERSION.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("customExadataReleases")
+        private java.util.List<String> customExadataReleases;
+
+        /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM
+         * Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains
+         * CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major
+         * release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported
+         * values can be obtained by calling the ListReleaseVersions API with versionType
+         * EXADATA_RELEASE_VERSION.
+         *
+         * @param customExadataReleases the value to set
+         * @return this builder
+         */
+        public Builder customExadataReleases(java.util.List<String> customExadataReleases) {
+            this.customExadataReleases = customExadataReleases;
+            this.__explicitlySet__.add("customExadataReleases");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
         public GuestOsExadataReleaseVersionFilter build() {
             GuestOsExadataReleaseVersionFilter model =
-                    new GuestOsExadataReleaseVersionFilter(this.mode, this.exadataReleases);
+                    new GuestOsExadataReleaseVersionFilter(
+                            this.mode, this.exadataReleases, this.customExadataReleases);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -75,6 +103,9 @@ public final class GuestOsExadataReleaseVersionFilter extends GuestOsFleetDiscov
             }
             if (model.wasPropertyExplicitlySet("exadataReleases")) {
                 this.exadataReleases(model.getExadataReleases());
+            }
+            if (model.wasPropertyExplicitlySet("customExadataReleases")) {
+                this.customExadataReleases(model.getCustomExadataReleases());
             }
             return this;
         }
@@ -91,9 +122,12 @@ public final class GuestOsExadataReleaseVersionFilter extends GuestOsFleetDiscov
 
     @Deprecated
     public GuestOsExadataReleaseVersionFilter(
-            Mode mode, java.util.List<ExadataReleaseVersions> exadataReleases) {
+            Mode mode,
+            java.util.List<ExadataReleaseVersions> exadataReleases,
+            java.util.List<String> customExadataReleases) {
         super(mode);
         this.exadataReleases = exadataReleases;
+        this.customExadataReleases = customExadataReleases;
     }
 
     /**
@@ -113,6 +147,29 @@ public final class GuestOsExadataReleaseVersionFilter extends GuestOsFleetDiscov
         return exadataReleases;
     }
 
+    /**
+     * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster
+     * targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify
+     * values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release
+     * version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be
+     * obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("customExadataReleases")
+    private final java.util.List<String> customExadataReleases;
+
+    /**
+     * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster
+     * targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify
+     * values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release
+     * version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be
+     * obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+     *
+     * @return the value
+     */
+    public java.util.List<String> getCustomExadataReleases() {
+        return customExadataReleases;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -129,6 +186,7 @@ public final class GuestOsExadataReleaseVersionFilter extends GuestOsFleetDiscov
         sb.append("GuestOsExadataReleaseVersionFilter(");
         sb.append("super=").append(super.toString(includeByteArrayContents));
         sb.append(", exadataReleases=").append(String.valueOf(this.exadataReleases));
+        sb.append(", customExadataReleases=").append(String.valueOf(this.customExadataReleases));
         sb.append(")");
         return sb.toString();
     }
@@ -144,6 +202,7 @@ public final class GuestOsExadataReleaseVersionFilter extends GuestOsFleetDiscov
 
         GuestOsExadataReleaseVersionFilter other = (GuestOsExadataReleaseVersionFilter) o;
         return java.util.Objects.equals(this.exadataReleases, other.exadataReleases)
+                && java.util.Objects.equals(this.customExadataReleases, other.customExadataReleases)
                 && super.equals(other);
     }
 
@@ -154,6 +213,11 @@ public final class GuestOsExadataReleaseVersionFilter extends GuestOsFleetDiscov
         result =
                 (result * PRIME)
                         + (this.exadataReleases == null ? 43 : this.exadataReleases.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.customExadataReleases == null
+                                ? 43
+                                : this.customExadataReleases.hashCode());
         return result;
     }
 }

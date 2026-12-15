@@ -254,12 +254,12 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
             this.__explicitlySet__.add("confidenceLevel");
             return this;
         }
-        /** The approximate count of applications using the library. */
+        /** The approximate count of applications using the library in the last 24 hours. */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
         private Integer approximateApplicationCount;
 
         /**
-         * The approximate count of applications using the library.
+         * The approximate count of applications using the library in the last 24 hours.
          *
          * @param approximateApplicationCount the value to set
          * @return this builder
@@ -269,12 +269,14 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
             this.__explicitlySet__.add("approximateApplicationCount");
             return this;
         }
-        /** The approximate count of Java Server instances using the library. */
+        /**
+         * The approximate count of Java Server instances using the library in the last 24 hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateJavaServerInstanceCount")
         private Integer approximateJavaServerInstanceCount;
 
         /**
-         * The approximate count of Java Server instances using the library.
+         * The approximate count of Java Server instances using the library in the last 24 hours.
          *
          * @param approximateJavaServerInstanceCount the value to set
          * @return this builder
@@ -285,12 +287,14 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
             this.__explicitlySet__.add("approximateJavaServerInstanceCount");
             return this;
         }
-        /** The approximate count of deployed applications using the library. */
+        /**
+         * The approximate count of deployed applications using the library in the last 24 hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateDeployedApplicationCount")
         private Integer approximateDeployedApplicationCount;
 
         /**
-         * The approximate count of deployed applications using the library.
+         * The approximate count of deployed applications using the library in the last 24 hours.
          *
          * @param approximateDeployedApplicationCount the value to set
          * @return this builder
@@ -301,12 +305,12 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
             this.__explicitlySet__.add("approximateDeployedApplicationCount");
             return this;
         }
-        /** The approximate count of managed instances using the library. */
+        /** The approximate count of managed instances using the library in the last 24 hours. */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
         private Integer approximateManagedInstanceCount;
 
         /**
-         * The approximate count of managed instances using the library.
+         * The approximate count of managed instances using the library in the last 24 hours.
          *
          * @param approximateManagedInstanceCount the value to set
          * @return this builder
@@ -669,12 +673,12 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
         return confidenceLevel;
     }
 
-    /** The approximate count of applications using the library. */
+    /** The approximate count of applications using the library in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
     private final Integer approximateApplicationCount;
 
     /**
-     * The approximate count of applications using the library.
+     * The approximate count of applications using the library in the last 24 hours.
      *
      * @return the value
      */
@@ -682,12 +686,12 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
         return approximateApplicationCount;
     }
 
-    /** The approximate count of Java Server instances using the library. */
+    /** The approximate count of Java Server instances using the library in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateJavaServerInstanceCount")
     private final Integer approximateJavaServerInstanceCount;
 
     /**
-     * The approximate count of Java Server instances using the library.
+     * The approximate count of Java Server instances using the library in the last 24 hours.
      *
      * @return the value
      */
@@ -695,12 +699,12 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
         return approximateJavaServerInstanceCount;
     }
 
-    /** The approximate count of deployed applications using the library. */
+    /** The approximate count of deployed applications using the library in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateDeployedApplicationCount")
     private final Integer approximateDeployedApplicationCount;
 
     /**
-     * The approximate count of deployed applications using the library.
+     * The approximate count of deployed applications using the library in the last 24 hours.
      *
      * @return the value
      */
@@ -708,12 +712,12 @@ public final class LibraryUsage extends com.oracle.bmc.http.client.internal.Expl
         return approximateDeployedApplicationCount;
     }
 
-    /** The approximate count of managed instances using the library. */
+    /** The approximate count of managed instances using the library in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
     private final Integer approximateManagedInstanceCount;
 
     /**
-     * The approximate count of managed instances using the library.
+     * The approximate count of managed instances using the library in the last 24 hours.
      *
      * @return the value
      */

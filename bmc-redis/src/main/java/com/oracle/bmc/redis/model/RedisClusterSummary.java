@@ -34,10 +34,13 @@ public final class RedisClusterSummary
         "nodeMemoryInGBs",
         "primaryFqdn",
         "primaryEndpointIpAddress",
+        "primaryEndpointIpv6Address",
         "replicasFqdn",
         "replicasEndpointIpAddress",
+        "replicasEndpointIpv6Address",
         "discoveryFqdn",
         "discoveryEndpointIpAddress",
+        "discoveryEndpointIpv6Address",
         "softwareVersion",
         "subnetId",
         "timeCreated",
@@ -64,10 +67,13 @@ public final class RedisClusterSummary
             Float nodeMemoryInGBs,
             String primaryFqdn,
             String primaryEndpointIpAddress,
+            String primaryEndpointIpv6Address,
             String replicasFqdn,
             String replicasEndpointIpAddress,
+            String replicasEndpointIpv6Address,
             String discoveryFqdn,
             String discoveryEndpointIpAddress,
+            String discoveryEndpointIpv6Address,
             RedisCluster.SoftwareVersion softwareVersion,
             String subnetId,
             java.util.Date timeCreated,
@@ -93,10 +99,13 @@ public final class RedisClusterSummary
         this.nodeMemoryInGBs = nodeMemoryInGBs;
         this.primaryFqdn = primaryFqdn;
         this.primaryEndpointIpAddress = primaryEndpointIpAddress;
+        this.primaryEndpointIpv6Address = primaryEndpointIpv6Address;
         this.replicasFqdn = replicasFqdn;
         this.replicasEndpointIpAddress = replicasEndpointIpAddress;
+        this.replicasEndpointIpv6Address = replicasEndpointIpv6Address;
         this.discoveryFqdn = discoveryFqdn;
         this.discoveryEndpointIpAddress = discoveryEndpointIpAddress;
+        this.discoveryEndpointIpv6Address = discoveryEndpointIpv6Address;
         this.softwareVersion = softwareVersion;
         this.subnetId = subnetId;
         this.timeCreated = timeCreated;
@@ -275,6 +284,21 @@ public final class RedisClusterSummary
             this.__explicitlySet__.add("primaryEndpointIpAddress");
             return this;
         }
+        /** The private IPv6 address of the API endpoint for the cluster's primary node. */
+        @com.fasterxml.jackson.annotation.JsonProperty("primaryEndpointIpv6Address")
+        private String primaryEndpointIpv6Address;
+
+        /**
+         * The private IPv6 address of the API endpoint for the cluster's primary node.
+         *
+         * @param primaryEndpointIpv6Address the value to set
+         * @return this builder
+         */
+        public Builder primaryEndpointIpv6Address(String primaryEndpointIpv6Address) {
+            this.primaryEndpointIpv6Address = primaryEndpointIpv6Address;
+            this.__explicitlySet__.add("primaryEndpointIpv6Address");
+            return this;
+        }
         /**
          * The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica
          * nodes.
@@ -309,6 +333,21 @@ public final class RedisClusterSummary
             this.__explicitlySet__.add("replicasEndpointIpAddress");
             return this;
         }
+        /** The private IPv6 address of the API endpoint for the cluster's replica nodes. */
+        @com.fasterxml.jackson.annotation.JsonProperty("replicasEndpointIpv6Address")
+        private String replicasEndpointIpv6Address;
+
+        /**
+         * The private IPv6 address of the API endpoint for the cluster's replica nodes.
+         *
+         * @param replicasEndpointIpv6Address the value to set
+         * @return this builder
+         */
+        public Builder replicasEndpointIpv6Address(String replicasEndpointIpv6Address) {
+            this.replicasEndpointIpv6Address = replicasEndpointIpv6Address;
+            this.__explicitlySet__.add("replicasEndpointIpv6Address");
+            return this;
+        }
         /**
          * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
          */
@@ -339,6 +378,21 @@ public final class RedisClusterSummary
         public Builder discoveryEndpointIpAddress(String discoveryEndpointIpAddress) {
             this.discoveryEndpointIpAddress = discoveryEndpointIpAddress;
             this.__explicitlySet__.add("discoveryEndpointIpAddress");
+            return this;
+        }
+        /** The private IPv6 address of the API endpoint for sharded cluster discovery. */
+        @com.fasterxml.jackson.annotation.JsonProperty("discoveryEndpointIpv6Address")
+        private String discoveryEndpointIpv6Address;
+
+        /**
+         * The private IPv6 address of the API endpoint for sharded cluster discovery.
+         *
+         * @param discoveryEndpointIpv6Address the value to set
+         * @return this builder
+         */
+        public Builder discoveryEndpointIpv6Address(String discoveryEndpointIpv6Address) {
+            this.discoveryEndpointIpv6Address = discoveryEndpointIpv6Address;
+            this.__explicitlySet__.add("discoveryEndpointIpv6Address");
             return this;
         }
         /** The OCI Cache engine version that the cluster is running. */
@@ -634,10 +688,13 @@ public final class RedisClusterSummary
                             this.nodeMemoryInGBs,
                             this.primaryFqdn,
                             this.primaryEndpointIpAddress,
+                            this.primaryEndpointIpv6Address,
                             this.replicasFqdn,
                             this.replicasEndpointIpAddress,
+                            this.replicasEndpointIpv6Address,
                             this.discoveryFqdn,
                             this.discoveryEndpointIpAddress,
+                            this.discoveryEndpointIpv6Address,
                             this.softwareVersion,
                             this.subnetId,
                             this.timeCreated,
@@ -688,17 +745,26 @@ public final class RedisClusterSummary
             if (model.wasPropertyExplicitlySet("primaryEndpointIpAddress")) {
                 this.primaryEndpointIpAddress(model.getPrimaryEndpointIpAddress());
             }
+            if (model.wasPropertyExplicitlySet("primaryEndpointIpv6Address")) {
+                this.primaryEndpointIpv6Address(model.getPrimaryEndpointIpv6Address());
+            }
             if (model.wasPropertyExplicitlySet("replicasFqdn")) {
                 this.replicasFqdn(model.getReplicasFqdn());
             }
             if (model.wasPropertyExplicitlySet("replicasEndpointIpAddress")) {
                 this.replicasEndpointIpAddress(model.getReplicasEndpointIpAddress());
             }
+            if (model.wasPropertyExplicitlySet("replicasEndpointIpv6Address")) {
+                this.replicasEndpointIpv6Address(model.getReplicasEndpointIpv6Address());
+            }
             if (model.wasPropertyExplicitlySet("discoveryFqdn")) {
                 this.discoveryFqdn(model.getDiscoveryFqdn());
             }
             if (model.wasPropertyExplicitlySet("discoveryEndpointIpAddress")) {
                 this.discoveryEndpointIpAddress(model.getDiscoveryEndpointIpAddress());
+            }
+            if (model.wasPropertyExplicitlySet("discoveryEndpointIpv6Address")) {
+                this.discoveryEndpointIpv6Address(model.getDiscoveryEndpointIpv6Address());
             }
             if (model.wasPropertyExplicitlySet("softwareVersion")) {
                 this.softwareVersion(model.getSoftwareVersion());
@@ -897,6 +963,19 @@ public final class RedisClusterSummary
         return primaryEndpointIpAddress;
     }
 
+    /** The private IPv6 address of the API endpoint for the cluster's primary node. */
+    @com.fasterxml.jackson.annotation.JsonProperty("primaryEndpointIpv6Address")
+    private final String primaryEndpointIpv6Address;
+
+    /**
+     * The private IPv6 address of the API endpoint for the cluster's primary node.
+     *
+     * @return the value
+     */
+    public String getPrimaryEndpointIpv6Address() {
+        return primaryEndpointIpv6Address;
+    }
+
     /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
      */
@@ -925,6 +1004,19 @@ public final class RedisClusterSummary
         return replicasEndpointIpAddress;
     }
 
+    /** The private IPv6 address of the API endpoint for the cluster's replica nodes. */
+    @com.fasterxml.jackson.annotation.JsonProperty("replicasEndpointIpv6Address")
+    private final String replicasEndpointIpv6Address;
+
+    /**
+     * The private IPv6 address of the API endpoint for the cluster's replica nodes.
+     *
+     * @return the value
+     */
+    public String getReplicasEndpointIpv6Address() {
+        return replicasEndpointIpv6Address;
+    }
+
     /** The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery. */
     @com.fasterxml.jackson.annotation.JsonProperty("discoveryFqdn")
     private final String discoveryFqdn;
@@ -949,6 +1041,19 @@ public final class RedisClusterSummary
      */
     public String getDiscoveryEndpointIpAddress() {
         return discoveryEndpointIpAddress;
+    }
+
+    /** The private IPv6 address of the API endpoint for sharded cluster discovery. */
+    @com.fasterxml.jackson.annotation.JsonProperty("discoveryEndpointIpv6Address")
+    private final String discoveryEndpointIpv6Address;
+
+    /**
+     * The private IPv6 address of the API endpoint for sharded cluster discovery.
+     *
+     * @return the value
+     */
+    public String getDiscoveryEndpointIpv6Address() {
+        return discoveryEndpointIpv6Address;
     }
 
     /** The OCI Cache engine version that the cluster is running. */
@@ -1217,12 +1322,18 @@ public final class RedisClusterSummary
         sb.append(", primaryFqdn=").append(String.valueOf(this.primaryFqdn));
         sb.append(", primaryEndpointIpAddress=")
                 .append(String.valueOf(this.primaryEndpointIpAddress));
+        sb.append(", primaryEndpointIpv6Address=")
+                .append(String.valueOf(this.primaryEndpointIpv6Address));
         sb.append(", replicasFqdn=").append(String.valueOf(this.replicasFqdn));
         sb.append(", replicasEndpointIpAddress=")
                 .append(String.valueOf(this.replicasEndpointIpAddress));
+        sb.append(", replicasEndpointIpv6Address=")
+                .append(String.valueOf(this.replicasEndpointIpv6Address));
         sb.append(", discoveryFqdn=").append(String.valueOf(this.discoveryFqdn));
         sb.append(", discoveryEndpointIpAddress=")
                 .append(String.valueOf(this.discoveryEndpointIpAddress));
+        sb.append(", discoveryEndpointIpv6Address=")
+                .append(String.valueOf(this.discoveryEndpointIpv6Address));
         sb.append(", softwareVersion=").append(String.valueOf(this.softwareVersion));
         sb.append(", subnetId=").append(String.valueOf(this.subnetId));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
@@ -1262,12 +1373,18 @@ public final class RedisClusterSummary
                 && java.util.Objects.equals(this.primaryFqdn, other.primaryFqdn)
                 && java.util.Objects.equals(
                         this.primaryEndpointIpAddress, other.primaryEndpointIpAddress)
+                && java.util.Objects.equals(
+                        this.primaryEndpointIpv6Address, other.primaryEndpointIpv6Address)
                 && java.util.Objects.equals(this.replicasFqdn, other.replicasFqdn)
                 && java.util.Objects.equals(
                         this.replicasEndpointIpAddress, other.replicasEndpointIpAddress)
+                && java.util.Objects.equals(
+                        this.replicasEndpointIpv6Address, other.replicasEndpointIpv6Address)
                 && java.util.Objects.equals(this.discoveryFqdn, other.discoveryFqdn)
                 && java.util.Objects.equals(
                         this.discoveryEndpointIpAddress, other.discoveryEndpointIpAddress)
+                && java.util.Objects.equals(
+                        this.discoveryEndpointIpv6Address, other.discoveryEndpointIpv6Address)
                 && java.util.Objects.equals(this.softwareVersion, other.softwareVersion)
                 && java.util.Objects.equals(this.subnetId, other.subnetId)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
@@ -1311,6 +1428,11 @@ public final class RedisClusterSummary
                         + (this.primaryEndpointIpAddress == null
                                 ? 43
                                 : this.primaryEndpointIpAddress.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.primaryEndpointIpv6Address == null
+                                ? 43
+                                : this.primaryEndpointIpv6Address.hashCode());
         result = (result * PRIME) + (this.replicasFqdn == null ? 43 : this.replicasFqdn.hashCode());
         result =
                 (result * PRIME)
@@ -1319,12 +1441,22 @@ public final class RedisClusterSummary
                                 : this.replicasEndpointIpAddress.hashCode());
         result =
                 (result * PRIME)
+                        + (this.replicasEndpointIpv6Address == null
+                                ? 43
+                                : this.replicasEndpointIpv6Address.hashCode());
+        result =
+                (result * PRIME)
                         + (this.discoveryFqdn == null ? 43 : this.discoveryFqdn.hashCode());
         result =
                 (result * PRIME)
                         + (this.discoveryEndpointIpAddress == null
                                 ? 43
                                 : this.discoveryEndpointIpAddress.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.discoveryEndpointIpv6Address == null
+                                ? 43
+                                : this.discoveryEndpointIpv6Address.hashCode());
         result =
                 (result * PRIME)
                         + (this.softwareVersion == null ? 43 : this.softwareVersion.hashCode());

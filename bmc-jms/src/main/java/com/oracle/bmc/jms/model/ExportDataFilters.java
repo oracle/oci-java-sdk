@@ -29,7 +29,14 @@ public final class ExportDataFilters
         "javaVendors",
         "applicationNameEqualTo",
         "applicationNameContains",
-        "securityStatuses"
+        "applicationLabels",
+        "securityStatuses",
+        "libraryNameEqualTo",
+        "libraryNameContains",
+        "vulnerabilityKeyEqualTo",
+        "vulnerabilityKeyContains",
+        "cvssScoreGreaterThan",
+        "cvssScoreLessThan"
     })
     public ExportDataFilters(
             java.util.List<String> javaVersions,
@@ -37,14 +44,28 @@ public final class ExportDataFilters
             java.util.List<String> javaVendors,
             java.util.List<String> applicationNameEqualTo,
             java.util.List<String> applicationNameContains,
-            java.util.List<JreSecurityStatus> securityStatuses) {
+            java.util.List<String> applicationLabels,
+            java.util.List<JreSecurityStatus> securityStatuses,
+            java.util.List<String> libraryNameEqualTo,
+            java.util.List<String> libraryNameContains,
+            java.util.List<String> vulnerabilityKeyEqualTo,
+            java.util.List<String> vulnerabilityKeyContains,
+            Float cvssScoreGreaterThan,
+            Float cvssScoreLessThan) {
         super();
         this.javaVersions = javaVersions;
         this.javaMajorVersions = javaMajorVersions;
         this.javaVendors = javaVendors;
         this.applicationNameEqualTo = applicationNameEqualTo;
         this.applicationNameContains = applicationNameContains;
+        this.applicationLabels = applicationLabels;
         this.securityStatuses = securityStatuses;
+        this.libraryNameEqualTo = libraryNameEqualTo;
+        this.libraryNameContains = libraryNameContains;
+        this.vulnerabilityKeyEqualTo = vulnerabilityKeyEqualTo;
+        this.vulnerabilityKeyContains = vulnerabilityKeyContains;
+        this.cvssScoreGreaterThan = cvssScoreGreaterThan;
+        this.cvssScoreLessThan = cvssScoreLessThan;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -124,6 +145,21 @@ public final class ExportDataFilters
             this.__explicitlySet__.add("applicationNameContains");
             return this;
         }
+        /** List of application labels to filter by exact match */
+        @com.fasterxml.jackson.annotation.JsonProperty("applicationLabels")
+        private java.util.List<String> applicationLabels;
+
+        /**
+         * List of application labels to filter by exact match
+         *
+         * @param applicationLabels the value to set
+         * @return this builder
+         */
+        public Builder applicationLabels(java.util.List<String> applicationLabels) {
+            this.applicationLabels = applicationLabels;
+            this.__explicitlySet__.add("applicationLabels");
+            return this;
+        }
         /** The security statuses of the Java Runtime */
         @com.fasterxml.jackson.annotation.JsonProperty("securityStatuses")
         private java.util.List<JreSecurityStatus> securityStatuses;
@@ -139,6 +175,104 @@ public final class ExportDataFilters
             this.__explicitlySet__.add("securityStatuses");
             return this;
         }
+        /** List of library names to filter by exact match */
+        @com.fasterxml.jackson.annotation.JsonProperty("libraryNameEqualTo")
+        private java.util.List<String> libraryNameEqualTo;
+
+        /**
+         * List of library names to filter by exact match
+         *
+         * @param libraryNameEqualTo the value to set
+         * @return this builder
+         */
+        public Builder libraryNameEqualTo(java.util.List<String> libraryNameEqualTo) {
+            this.libraryNameEqualTo = libraryNameEqualTo;
+            this.__explicitlySet__.add("libraryNameEqualTo");
+            return this;
+        }
+        /** List of library names to filter by partial match */
+        @com.fasterxml.jackson.annotation.JsonProperty("libraryNameContains")
+        private java.util.List<String> libraryNameContains;
+
+        /**
+         * List of library names to filter by partial match
+         *
+         * @param libraryNameContains the value to set
+         * @return this builder
+         */
+        public Builder libraryNameContains(java.util.List<String> libraryNameContains) {
+            this.libraryNameContains = libraryNameContains;
+            this.__explicitlySet__.add("libraryNameContains");
+            return this;
+        }
+        /** List of vulnerability keys to filter by exact match */
+        @com.fasterxml.jackson.annotation.JsonProperty("vulnerabilityKeyEqualTo")
+        private java.util.List<String> vulnerabilityKeyEqualTo;
+
+        /**
+         * List of vulnerability keys to filter by exact match
+         *
+         * @param vulnerabilityKeyEqualTo the value to set
+         * @return this builder
+         */
+        public Builder vulnerabilityKeyEqualTo(java.util.List<String> vulnerabilityKeyEqualTo) {
+            this.vulnerabilityKeyEqualTo = vulnerabilityKeyEqualTo;
+            this.__explicitlySet__.add("vulnerabilityKeyEqualTo");
+            return this;
+        }
+        /** List of vulnerability keys to filter by partial match */
+        @com.fasterxml.jackson.annotation.JsonProperty("vulnerabilityKeyContains")
+        private java.util.List<String> vulnerabilityKeyContains;
+
+        /**
+         * List of vulnerability keys to filter by partial match
+         *
+         * @param vulnerabilityKeyContains the value to set
+         * @return this builder
+         */
+        public Builder vulnerabilityKeyContains(java.util.List<String> vulnerabilityKeyContains) {
+            this.vulnerabilityKeyContains = vulnerabilityKeyContains;
+            this.__explicitlySet__.add("vulnerabilityKeyContains");
+            return this;
+        }
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+         * vulnerability per library.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("cvssScoreGreaterThan")
+        private Float cvssScoreGreaterThan;
+
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+         * vulnerability per library.
+         *
+         * @param cvssScoreGreaterThan the value to set
+         * @return this builder
+         */
+        public Builder cvssScoreGreaterThan(Float cvssScoreGreaterThan) {
+            this.cvssScoreGreaterThan = cvssScoreGreaterThan;
+            this.__explicitlySet__.add("cvssScoreGreaterThan");
+            return this;
+        }
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+         * vulnerability per library.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("cvssScoreLessThan")
+        private Float cvssScoreLessThan;
+
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+         * vulnerability per library.
+         *
+         * @param cvssScoreLessThan the value to set
+         * @return this builder
+         */
+        public Builder cvssScoreLessThan(Float cvssScoreLessThan) {
+            this.cvssScoreLessThan = cvssScoreLessThan;
+            this.__explicitlySet__.add("cvssScoreLessThan");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -151,7 +285,14 @@ public final class ExportDataFilters
                             this.javaVendors,
                             this.applicationNameEqualTo,
                             this.applicationNameContains,
-                            this.securityStatuses);
+                            this.applicationLabels,
+                            this.securityStatuses,
+                            this.libraryNameEqualTo,
+                            this.libraryNameContains,
+                            this.vulnerabilityKeyEqualTo,
+                            this.vulnerabilityKeyContains,
+                            this.cvssScoreGreaterThan,
+                            this.cvssScoreLessThan);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -175,8 +316,29 @@ public final class ExportDataFilters
             if (model.wasPropertyExplicitlySet("applicationNameContains")) {
                 this.applicationNameContains(model.getApplicationNameContains());
             }
+            if (model.wasPropertyExplicitlySet("applicationLabels")) {
+                this.applicationLabels(model.getApplicationLabels());
+            }
             if (model.wasPropertyExplicitlySet("securityStatuses")) {
                 this.securityStatuses(model.getSecurityStatuses());
+            }
+            if (model.wasPropertyExplicitlySet("libraryNameEqualTo")) {
+                this.libraryNameEqualTo(model.getLibraryNameEqualTo());
+            }
+            if (model.wasPropertyExplicitlySet("libraryNameContains")) {
+                this.libraryNameContains(model.getLibraryNameContains());
+            }
+            if (model.wasPropertyExplicitlySet("vulnerabilityKeyEqualTo")) {
+                this.vulnerabilityKeyEqualTo(model.getVulnerabilityKeyEqualTo());
+            }
+            if (model.wasPropertyExplicitlySet("vulnerabilityKeyContains")) {
+                this.vulnerabilityKeyContains(model.getVulnerabilityKeyContains());
+            }
+            if (model.wasPropertyExplicitlySet("cvssScoreGreaterThan")) {
+                this.cvssScoreGreaterThan(model.getCvssScoreGreaterThan());
+            }
+            if (model.wasPropertyExplicitlySet("cvssScoreLessThan")) {
+                this.cvssScoreLessThan(model.getCvssScoreLessThan());
             }
             return this;
         }
@@ -256,6 +418,19 @@ public final class ExportDataFilters
         return applicationNameContains;
     }
 
+    /** List of application labels to filter by exact match */
+    @com.fasterxml.jackson.annotation.JsonProperty("applicationLabels")
+    private final java.util.List<String> applicationLabels;
+
+    /**
+     * List of application labels to filter by exact match
+     *
+     * @return the value
+     */
+    public java.util.List<String> getApplicationLabels() {
+        return applicationLabels;
+    }
+
     /** The security statuses of the Java Runtime */
     @com.fasterxml.jackson.annotation.JsonProperty("securityStatuses")
     private final java.util.List<JreSecurityStatus> securityStatuses;
@@ -267,6 +442,92 @@ public final class ExportDataFilters
      */
     public java.util.List<JreSecurityStatus> getSecurityStatuses() {
         return securityStatuses;
+    }
+
+    /** List of library names to filter by exact match */
+    @com.fasterxml.jackson.annotation.JsonProperty("libraryNameEqualTo")
+    private final java.util.List<String> libraryNameEqualTo;
+
+    /**
+     * List of library names to filter by exact match
+     *
+     * @return the value
+     */
+    public java.util.List<String> getLibraryNameEqualTo() {
+        return libraryNameEqualTo;
+    }
+
+    /** List of library names to filter by partial match */
+    @com.fasterxml.jackson.annotation.JsonProperty("libraryNameContains")
+    private final java.util.List<String> libraryNameContains;
+
+    /**
+     * List of library names to filter by partial match
+     *
+     * @return the value
+     */
+    public java.util.List<String> getLibraryNameContains() {
+        return libraryNameContains;
+    }
+
+    /** List of vulnerability keys to filter by exact match */
+    @com.fasterxml.jackson.annotation.JsonProperty("vulnerabilityKeyEqualTo")
+    private final java.util.List<String> vulnerabilityKeyEqualTo;
+
+    /**
+     * List of vulnerability keys to filter by exact match
+     *
+     * @return the value
+     */
+    public java.util.List<String> getVulnerabilityKeyEqualTo() {
+        return vulnerabilityKeyEqualTo;
+    }
+
+    /** List of vulnerability keys to filter by partial match */
+    @com.fasterxml.jackson.annotation.JsonProperty("vulnerabilityKeyContains")
+    private final java.util.List<String> vulnerabilityKeyContains;
+
+    /**
+     * List of vulnerability keys to filter by partial match
+     *
+     * @return the value
+     */
+    public java.util.List<String> getVulnerabilityKeyContains() {
+        return vulnerabilityKeyContains;
+    }
+
+    /**
+     * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+     * vulnerability per library.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("cvssScoreGreaterThan")
+    private final Float cvssScoreGreaterThan;
+
+    /**
+     * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+     * vulnerability per library.
+     *
+     * @return the value
+     */
+    public Float getCvssScoreGreaterThan() {
+        return cvssScoreGreaterThan;
+    }
+
+    /**
+     * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+     * vulnerability per library.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("cvssScoreLessThan")
+    private final Float cvssScoreLessThan;
+
+    /**
+     * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each
+     * vulnerability per library.
+     *
+     * @return the value
+     */
+    public Float getCvssScoreLessThan() {
+        return cvssScoreLessThan;
     }
 
     @Override
@@ -290,7 +551,16 @@ public final class ExportDataFilters
         sb.append(", applicationNameEqualTo=").append(String.valueOf(this.applicationNameEqualTo));
         sb.append(", applicationNameContains=")
                 .append(String.valueOf(this.applicationNameContains));
+        sb.append(", applicationLabels=").append(String.valueOf(this.applicationLabels));
         sb.append(", securityStatuses=").append(String.valueOf(this.securityStatuses));
+        sb.append(", libraryNameEqualTo=").append(String.valueOf(this.libraryNameEqualTo));
+        sb.append(", libraryNameContains=").append(String.valueOf(this.libraryNameContains));
+        sb.append(", vulnerabilityKeyEqualTo=")
+                .append(String.valueOf(this.vulnerabilityKeyEqualTo));
+        sb.append(", vulnerabilityKeyContains=")
+                .append(String.valueOf(this.vulnerabilityKeyContains));
+        sb.append(", cvssScoreGreaterThan=").append(String.valueOf(this.cvssScoreGreaterThan));
+        sb.append(", cvssScoreLessThan=").append(String.valueOf(this.cvssScoreLessThan));
         sb.append(")");
         return sb.toString();
     }
@@ -312,7 +582,16 @@ public final class ExportDataFilters
                         this.applicationNameEqualTo, other.applicationNameEqualTo)
                 && java.util.Objects.equals(
                         this.applicationNameContains, other.applicationNameContains)
+                && java.util.Objects.equals(this.applicationLabels, other.applicationLabels)
                 && java.util.Objects.equals(this.securityStatuses, other.securityStatuses)
+                && java.util.Objects.equals(this.libraryNameEqualTo, other.libraryNameEqualTo)
+                && java.util.Objects.equals(this.libraryNameContains, other.libraryNameContains)
+                && java.util.Objects.equals(
+                        this.vulnerabilityKeyEqualTo, other.vulnerabilityKeyEqualTo)
+                && java.util.Objects.equals(
+                        this.vulnerabilityKeyContains, other.vulnerabilityKeyContains)
+                && java.util.Objects.equals(this.cvssScoreGreaterThan, other.cvssScoreGreaterThan)
+                && java.util.Objects.equals(this.cvssScoreLessThan, other.cvssScoreLessThan)
                 && super.equals(other);
     }
 
@@ -337,7 +616,38 @@ public final class ExportDataFilters
                                 : this.applicationNameContains.hashCode());
         result =
                 (result * PRIME)
+                        + (this.applicationLabels == null ? 43 : this.applicationLabels.hashCode());
+        result =
+                (result * PRIME)
                         + (this.securityStatuses == null ? 43 : this.securityStatuses.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.libraryNameEqualTo == null
+                                ? 43
+                                : this.libraryNameEqualTo.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.libraryNameContains == null
+                                ? 43
+                                : this.libraryNameContains.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.vulnerabilityKeyEqualTo == null
+                                ? 43
+                                : this.vulnerabilityKeyEqualTo.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.vulnerabilityKeyContains == null
+                                ? 43
+                                : this.vulnerabilityKeyContains.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.cvssScoreGreaterThan == null
+                                ? 43
+                                : this.cvssScoreGreaterThan.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.cvssScoreLessThan == null ? 43 : this.cvssScoreLessThan.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

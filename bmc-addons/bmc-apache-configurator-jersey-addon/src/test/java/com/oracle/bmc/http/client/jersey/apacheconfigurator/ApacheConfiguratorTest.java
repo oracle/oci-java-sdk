@@ -8,30 +8,27 @@ import com.oracle.bmc.http.client.HttpClientBuilder;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.ssl.SSLInitializationException;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.mock;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(SSLConnectionSocketFactory.class)
 public class ApacheConfiguratorTest {
     @Test
     public void sslInitializationExceptionPropagates() {
         final SSLInitializationException expected =
                 new SSLInitializationException("Unable to initialize SSL", null);
-        PowerMockito.mockStatic(SSLConnectionSocketFactory.class);
-        PowerMockito.when(SSLConnectionSocketFactory.getSocketFactory()).thenThrow(expected);
-
-        try {
-            new ApacheConfigurator().customizeClient(mock(HttpClientBuilder.class));
-            fail("Expected SSLInitializationException");
-        } catch (SSLInitializationException actual) {
-            assertSame(expected, actual);
+        try (MockedStatic<SSLConnectionSocketFactory> sockets =
+                Mockito.mockStatic(SSLConnectionSocketFactory.class)) {
+            sockets.when(SSLConnectionSocketFactory::getSocketFactory).thenThrow(expected);
+            try {
+                new ApacheConfigurator().customizeClient(mock(HttpClientBuilder.class));
+                fail("Expected SSLInitializationException");
+            } catch (SSLInitializationException actual) {
+                assertSame(expected, actual);
+            }
         }
     }
 }

@@ -44,7 +44,8 @@ public final class UpdateClusterSpecsDetails
         "softwareVersion",
         "dashboardSoftwareVersion",
         "opendashboardNodeHostShape",
-        "clusterPrivateEndpoint"
+        "clusterPrivateEndpoint",
+        "customerLoggingDetails"
     })
     public UpdateClusterSpecsDetails(
             String clusterId,
@@ -67,7 +68,8 @@ public final class UpdateClusterSpecsDetails
             String softwareVersion,
             String dashboardSoftwareVersion,
             String opendashboardNodeHostShape,
-            String clusterPrivateEndpoint) {
+            String clusterPrivateEndpoint,
+            CustomerLoggingDetails customerLoggingDetails) {
         super();
         this.clusterId = clusterId;
         this.masterNodeHostOcpuCount = masterNodeHostOcpuCount;
@@ -90,6 +92,7 @@ public final class UpdateClusterSpecsDetails
         this.dashboardSoftwareVersion = dashboardSoftwareVersion;
         this.opendashboardNodeHostShape = opendashboardNodeHostShape;
         this.clusterPrivateEndpoint = clusterPrivateEndpoint;
+        this.customerLoggingDetails = customerLoggingDetails;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -410,6 +413,15 @@ public final class UpdateClusterSpecsDetails
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("customerLoggingDetails")
+        private CustomerLoggingDetails customerLoggingDetails;
+
+        public Builder customerLoggingDetails(CustomerLoggingDetails customerLoggingDetails) {
+            this.customerLoggingDetails = customerLoggingDetails;
+            this.__explicitlySet__.add("customerLoggingDetails");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
@@ -436,7 +448,8 @@ public final class UpdateClusterSpecsDetails
                             this.softwareVersion,
                             this.dashboardSoftwareVersion,
                             this.opendashboardNodeHostShape,
-                            this.clusterPrivateEndpoint);
+                            this.clusterPrivateEndpoint,
+                            this.customerLoggingDetails);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -507,6 +520,9 @@ public final class UpdateClusterSpecsDetails
             }
             if (model.wasPropertyExplicitlySet("clusterPrivateEndpoint")) {
                 this.clusterPrivateEndpoint(model.getClusterPrivateEndpoint());
+            }
+            if (model.wasPropertyExplicitlySet("customerLoggingDetails")) {
+                this.customerLoggingDetails(model.getCustomerLoggingDetails());
             }
             return this;
         }
@@ -794,6 +810,13 @@ public final class UpdateClusterSpecsDetails
         return clusterPrivateEndpoint;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("customerLoggingDetails")
+    private final CustomerLoggingDetails customerLoggingDetails;
+
+    public CustomerLoggingDetails getCustomerLoggingDetails() {
+        return customerLoggingDetails;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -837,6 +860,7 @@ public final class UpdateClusterSpecsDetails
         sb.append(", opendashboardNodeHostShape=")
                 .append(String.valueOf(this.opendashboardNodeHostShape));
         sb.append(", clusterPrivateEndpoint=").append(String.valueOf(this.clusterPrivateEndpoint));
+        sb.append(", customerLoggingDetails=").append(String.valueOf(this.customerLoggingDetails));
         sb.append(")");
         return sb.toString();
     }
@@ -882,6 +906,8 @@ public final class UpdateClusterSpecsDetails
                         this.opendashboardNodeHostShape, other.opendashboardNodeHostShape)
                 && java.util.Objects.equals(
                         this.clusterPrivateEndpoint, other.clusterPrivateEndpoint)
+                && java.util.Objects.equals(
+                        this.customerLoggingDetails, other.customerLoggingDetails)
                 && super.equals(other);
     }
 
@@ -984,6 +1010,11 @@ public final class UpdateClusterSpecsDetails
                         + (this.clusterPrivateEndpoint == null
                                 ? 43
                                 : this.clusterPrivateEndpoint.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.customerLoggingDetails == null
+                                ? 43
+                                : this.customerLoggingDetails.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

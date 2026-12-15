@@ -28,6 +28,7 @@ public final class DeployedApplicationUsage
         "fleetId",
         "applicationName",
         "applicationType",
+        "labels",
         "isClustered",
         "approximateJavaServerInstanceCount",
         "approximateLibraryCount",
@@ -41,6 +42,7 @@ public final class DeployedApplicationUsage
             String fleetId,
             String applicationName,
             String applicationType,
+            java.util.List<ApplicationLabel> labels,
             Boolean isClustered,
             Integer approximateJavaServerInstanceCount,
             Integer approximateLibraryCount,
@@ -53,6 +55,7 @@ public final class DeployedApplicationUsage
         this.fleetId = fleetId;
         this.applicationName = applicationName;
         this.applicationType = applicationType;
+        this.labels = labels;
         this.isClustered = isClustered;
         this.approximateJavaServerInstanceCount = approximateJavaServerInstanceCount;
         this.approximateLibraryCount = approximateLibraryCount;
@@ -128,6 +131,21 @@ public final class DeployedApplicationUsage
             this.__explicitlySet__.add("applicationType");
             return this;
         }
+        /** The labels assigned to the deployed application, ordered by name. */
+        @com.fasterxml.jackson.annotation.JsonProperty("labels")
+        private java.util.List<ApplicationLabel> labels;
+
+        /**
+         * The labels assigned to the deployed application, ordered by name.
+         *
+         * @param labels the value to set
+         * @return this builder
+         */
+        public Builder labels(java.util.List<ApplicationLabel> labels) {
+            this.labels = labels;
+            this.__explicitlySet__.add("labels");
+            return this;
+        }
         /** Whether or not the deployed application is clustered. */
         @com.fasterxml.jackson.annotation.JsonProperty("isClustered")
         private Boolean isClustered;
@@ -143,12 +161,16 @@ public final class DeployedApplicationUsage
             this.__explicitlySet__.add("isClustered");
             return this;
         }
-        /** The approximate count of Java Server instances running the deployed application. */
+        /**
+         * The approximate count of Java Server instances running the deployed application in the
+         * last 24 hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateJavaServerInstanceCount")
         private Integer approximateJavaServerInstanceCount;
 
         /**
-         * The approximate count of Java Server instances running the deployed application.
+         * The approximate count of Java Server instances running the deployed application in the
+         * last 24 hours.
          *
          * @param approximateJavaServerInstanceCount the value to set
          * @return this builder
@@ -159,12 +181,12 @@ public final class DeployedApplicationUsage
             this.__explicitlySet__.add("approximateJavaServerInstanceCount");
             return this;
         }
-        /** The approximate count of libraries in the deployed application. */
+        /** The approximate count of libraries in the deployed application in the last 24 hours. */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryCount")
         private Integer approximateLibraryCount;
 
         /**
-         * The approximate count of libraries in the deployed application.
+         * The approximate count of libraries in the deployed application in the last 24 hours.
          *
          * @param approximateLibraryCount the value to set
          * @return this builder
@@ -269,6 +291,7 @@ public final class DeployedApplicationUsage
                             this.fleetId,
                             this.applicationName,
                             this.applicationType,
+                            this.labels,
                             this.isClustered,
                             this.approximateJavaServerInstanceCount,
                             this.approximateLibraryCount,
@@ -295,6 +318,9 @@ public final class DeployedApplicationUsage
             }
             if (model.wasPropertyExplicitlySet("applicationType")) {
                 this.applicationType(model.getApplicationType());
+            }
+            if (model.wasPropertyExplicitlySet("labels")) {
+                this.labels(model.getLabels());
             }
             if (model.wasPropertyExplicitlySet("isClustered")) {
                 this.isClustered(model.getIsClustered());
@@ -387,6 +413,19 @@ public final class DeployedApplicationUsage
         return applicationType;
     }
 
+    /** The labels assigned to the deployed application, ordered by name. */
+    @com.fasterxml.jackson.annotation.JsonProperty("labels")
+    private final java.util.List<ApplicationLabel> labels;
+
+    /**
+     * The labels assigned to the deployed application, ordered by name.
+     *
+     * @return the value
+     */
+    public java.util.List<ApplicationLabel> getLabels() {
+        return labels;
+    }
+
     /** Whether or not the deployed application is clustered. */
     @com.fasterxml.jackson.annotation.JsonProperty("isClustered")
     private final Boolean isClustered;
@@ -400,12 +439,16 @@ public final class DeployedApplicationUsage
         return isClustered;
     }
 
-    /** The approximate count of Java Server instances running the deployed application. */
+    /**
+     * The approximate count of Java Server instances running the deployed application in the last
+     * 24 hours.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateJavaServerInstanceCount")
     private final Integer approximateJavaServerInstanceCount;
 
     /**
-     * The approximate count of Java Server instances running the deployed application.
+     * The approximate count of Java Server instances running the deployed application in the last
+     * 24 hours.
      *
      * @return the value
      */
@@ -413,12 +456,12 @@ public final class DeployedApplicationUsage
         return approximateJavaServerInstanceCount;
     }
 
-    /** The approximate count of libraries in the deployed application. */
+    /** The approximate count of libraries in the deployed application in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryCount")
     private final Integer approximateLibraryCount;
 
     /**
-     * The approximate count of libraries in the deployed application.
+     * The approximate count of libraries in the deployed application in the last 24 hours.
      *
      * @return the value
      */
@@ -521,6 +564,7 @@ public final class DeployedApplicationUsage
         sb.append(", fleetId=").append(String.valueOf(this.fleetId));
         sb.append(", applicationName=").append(String.valueOf(this.applicationName));
         sb.append(", applicationType=").append(String.valueOf(this.applicationType));
+        sb.append(", labels=").append(String.valueOf(this.labels));
         sb.append(", isClustered=").append(String.valueOf(this.isClustered));
         sb.append(", approximateJavaServerInstanceCount=")
                 .append(String.valueOf(this.approximateJavaServerInstanceCount));
@@ -548,6 +592,7 @@ public final class DeployedApplicationUsage
                 && java.util.Objects.equals(this.fleetId, other.fleetId)
                 && java.util.Objects.equals(this.applicationName, other.applicationName)
                 && java.util.Objects.equals(this.applicationType, other.applicationType)
+                && java.util.Objects.equals(this.labels, other.labels)
                 && java.util.Objects.equals(this.isClustered, other.isClustered)
                 && java.util.Objects.equals(
                         this.approximateJavaServerInstanceCount,
@@ -575,6 +620,7 @@ public final class DeployedApplicationUsage
         result =
                 (result * PRIME)
                         + (this.applicationType == null ? 43 : this.applicationType.hashCode());
+        result = (result * PRIME) + (this.labels == null ? 43 : this.labels.hashCode());
         result = (result * PRIME) + (this.isClustered == null ? 43 : this.isClustered.hashCode());
         result =
                 (result * PRIME)

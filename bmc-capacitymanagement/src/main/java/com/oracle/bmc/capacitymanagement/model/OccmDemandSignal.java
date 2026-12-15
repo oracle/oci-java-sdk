@@ -29,10 +29,12 @@ public final class OccmDemandSignal
         "lifecycleDetails",
         "displayName",
         "description",
+        "serialNumber",
         "lifecycleState",
         "freeformTags",
         "definedTags",
         "systemTags",
+        "creationSource",
         "timeCreated",
         "timeUpdated"
     })
@@ -42,10 +44,12 @@ public final class OccmDemandSignal
             LifecycleDetails lifecycleDetails,
             String displayName,
             String description,
+            Long serialNumber,
             LifecycleState lifecycleState,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
             java.util.Map<String, java.util.Map<String, Object>> systemTags,
+            CreationSource creationSource,
             java.util.Date timeCreated,
             java.util.Date timeUpdated) {
         super();
@@ -54,10 +58,12 @@ public final class OccmDemandSignal
         this.lifecycleDetails = lifecycleDetails;
         this.displayName = displayName;
         this.description = description;
+        this.serialNumber = serialNumber;
         this.lifecycleState = lifecycleState;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
         this.systemTags = systemTags;
+        this.creationSource = creationSource;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
     }
@@ -159,6 +165,25 @@ public final class OccmDemandSignal
             this.__explicitlySet__.add("description");
             return this;
         }
+        /**
+         * Unique serial number assigned to the demand signal. Demand signals created for
+         * canary/demo customer groups always use serial number 0.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("serialNumber")
+        private Long serialNumber;
+
+        /**
+         * Unique serial number assigned to the demand signal. Demand signals created for
+         * canary/demo customer groups always use serial number 0.
+         *
+         * @param serialNumber the value to set
+         * @return this builder
+         */
+        public Builder serialNumber(Long serialNumber) {
+            this.serialNumber = serialNumber;
+            this.__explicitlySet__.add("serialNumber");
+            return this;
+        }
         /** The current lifecycle state of the resource. */
         @com.fasterxml.jackson.annotation.JsonProperty("lifecycleState")
         private LifecycleState lifecycleState;
@@ -232,6 +257,27 @@ public final class OccmDemandSignal
             this.__explicitlySet__.add("systemTags");
             return this;
         }
+        /**
+         * The API used to create this demand signal, derived from its creation audit event.
+         * CUSTOMER means the customer API; OBO means the internal API. Absent when no creation
+         * audit event identifies the source.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("creationSource")
+        private CreationSource creationSource;
+
+        /**
+         * The API used to create this demand signal, derived from its creation audit event.
+         * CUSTOMER means the customer API; OBO means the internal API. Absent when no creation
+         * audit event identifies the source.
+         *
+         * @param creationSource the value to set
+         * @return this builder
+         */
+        public Builder creationSource(CreationSource creationSource) {
+            this.creationSource = creationSource;
+            this.__explicitlySet__.add("creationSource");
+            return this;
+        }
         /** The time when the demand signal was created. */
         @com.fasterxml.jackson.annotation.JsonProperty("timeCreated")
         private java.util.Date timeCreated;
@@ -274,10 +320,12 @@ public final class OccmDemandSignal
                             this.lifecycleDetails,
                             this.displayName,
                             this.description,
+                            this.serialNumber,
                             this.lifecycleState,
                             this.freeformTags,
                             this.definedTags,
                             this.systemTags,
+                            this.creationSource,
                             this.timeCreated,
                             this.timeUpdated);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -303,6 +351,9 @@ public final class OccmDemandSignal
             if (model.wasPropertyExplicitlySet("description")) {
                 this.description(model.getDescription());
             }
+            if (model.wasPropertyExplicitlySet("serialNumber")) {
+                this.serialNumber(model.getSerialNumber());
+            }
             if (model.wasPropertyExplicitlySet("lifecycleState")) {
                 this.lifecycleState(model.getLifecycleState());
             }
@@ -314,6 +365,9 @@ public final class OccmDemandSignal
             }
             if (model.wasPropertyExplicitlySet("systemTags")) {
                 this.systemTags(model.getSystemTags());
+            }
+            if (model.wasPropertyExplicitlySet("creationSource")) {
+                this.creationSource(model.getCreationSource());
             }
             if (model.wasPropertyExplicitlySet("timeCreated")) {
                 this.timeCreated(model.getTimeCreated());
@@ -477,6 +531,23 @@ public final class OccmDemandSignal
         return description;
     }
 
+    /**
+     * Unique serial number assigned to the demand signal. Demand signals created for canary/demo
+     * customer groups always use serial number 0.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("serialNumber")
+    private final Long serialNumber;
+
+    /**
+     * Unique serial number assigned to the demand signal. Demand signals created for canary/demo
+     * customer groups always use serial number 0.
+     *
+     * @return the value
+     */
+    public Long getSerialNumber() {
+        return serialNumber;
+    }
+
     /** The current lifecycle state of the resource. */
     public enum LifecycleState implements com.oracle.bmc.http.internal.BmcEnum {
         Creating("CREATING"),
@@ -591,6 +662,75 @@ public final class OccmDemandSignal
         return systemTags;
     }
 
+    /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER
+     * means the customer API; OBO means the internal API. Absent when no creation audit event
+     * identifies the source.
+     */
+    public enum CreationSource implements com.oracle.bmc.http.internal.BmcEnum {
+        Customer("CUSTOMER"),
+        Obo("OBO"),
+
+        /**
+         * This value is used if a service returns a value for this enum that is not recognized by
+         * this version of the SDK.
+         */
+        UnknownEnumValue(null);
+
+        private static final org.slf4j.Logger LOG =
+                org.slf4j.LoggerFactory.getLogger(CreationSource.class);
+
+        private final String value;
+        private static java.util.Map<String, CreationSource> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (CreationSource v : CreationSource.values()) {
+                if (v != UnknownEnumValue) {
+                    map.put(v.getValue(), v);
+                }
+            }
+        }
+
+        CreationSource(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static CreationSource create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            LOG.warn(
+                    "Received unknown value '{}' for enum 'CreationSource', returning UnknownEnumValue",
+                    key);
+            return UnknownEnumValue;
+        }
+    };
+    /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER
+     * means the customer API; OBO means the internal API. Absent when no creation audit event
+     * identifies the source.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("creationSource")
+    private final CreationSource creationSource;
+
+    /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER
+     * means the customer API; OBO means the internal API. Absent when no creation audit event
+     * identifies the source.
+     *
+     * @return the value
+     */
+    public CreationSource getCreationSource() {
+        return creationSource;
+    }
+
     /** The time when the demand signal was created. */
     @com.fasterxml.jackson.annotation.JsonProperty("timeCreated")
     private final java.util.Date timeCreated;
@@ -637,10 +777,12 @@ public final class OccmDemandSignal
         sb.append(", lifecycleDetails=").append(String.valueOf(this.lifecycleDetails));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", description=").append(String.valueOf(this.description));
+        sb.append(", serialNumber=").append(String.valueOf(this.serialNumber));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(", systemTags=").append(String.valueOf(this.systemTags));
+        sb.append(", creationSource=").append(String.valueOf(this.creationSource));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
         sb.append(")");
@@ -662,10 +804,12 @@ public final class OccmDemandSignal
                 && java.util.Objects.equals(this.lifecycleDetails, other.lifecycleDetails)
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.description, other.description)
+                && java.util.Objects.equals(this.serialNumber, other.serialNumber)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && java.util.Objects.equals(this.systemTags, other.systemTags)
+                && java.util.Objects.equals(this.creationSource, other.creationSource)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
                 && super.equals(other);
@@ -684,12 +828,16 @@ public final class OccmDemandSignal
                         + (this.lifecycleDetails == null ? 43 : this.lifecycleDetails.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
+        result = (result * PRIME) + (this.serialNumber == null ? 43 : this.serialNumber.hashCode());
         result =
                 (result * PRIME)
                         + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + (this.systemTags == null ? 43 : this.systemTags.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.creationSource == null ? 43 : this.creationSource.hashCode());
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());
         result = (result * PRIME) + super.hashCode();

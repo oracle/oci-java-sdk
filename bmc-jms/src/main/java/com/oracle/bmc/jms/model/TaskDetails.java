@@ -32,6 +32,9 @@ package com.oracle.bmc.jms.model;
             value = CryptoTaskDetails.class,
             name = "CRYPTO"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(
+            value = ExportDataTaskDetails.class,
+            name = "EXPORT_DATA"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(
             value = JavaMigrationTaskDetails.class,
             name = "JAVA_MIGRATION"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(
@@ -108,6 +111,7 @@ public class TaskDetails extends com.oracle.bmc.http.client.internal.ExplicitlyS
         PerformanceTuning("PERFORMANCE_TUNING"),
         AddInstallationSite("ADD_INSTALLATION_SITE"),
         RemoveInstallationSite("REMOVE_INSTALLATION_SITE"),
+        ExportData("EXPORT_DATA"),
 
         /**
          * This value is used if a service returns a value for this enum that is not recognized by

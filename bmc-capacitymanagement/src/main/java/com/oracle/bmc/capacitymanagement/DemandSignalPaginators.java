@@ -43,6 +43,136 @@ public class DemandSignalPaginators {
 
     /**
      * Creates a new iterable which will iterate over the responses received from the
+     * listOccmCapacityMoveRequests operation. This iterable will fetch more data from the server as
+     * needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListOccmCapacityMoveRequestsResponse>
+            listOccmCapacityMoveRequestsResponseIterator(
+                    final ListOccmCapacityMoveRequestsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListOccmCapacityMoveRequestsRequest.Builder,
+                ListOccmCapacityMoveRequestsRequest,
+                ListOccmCapacityMoveRequestsResponse>(
+                new java.util.function.Supplier<ListOccmCapacityMoveRequestsRequest.Builder>() {
+                    @Override
+                    public ListOccmCapacityMoveRequestsRequest.Builder get() {
+                        return ListOccmCapacityMoveRequestsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListOccmCapacityMoveRequestsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmCapacityMoveRequestsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmCapacityMoveRequestsRequest.Builder>,
+                        ListOccmCapacityMoveRequestsRequest>() {
+                    @Override
+                    public ListOccmCapacityMoveRequestsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmCapacityMoveRequestsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmCapacityMoveRequestsRequest,
+                        ListOccmCapacityMoveRequestsResponse>() {
+                    @Override
+                    public ListOccmCapacityMoveRequestsResponse apply(
+                            ListOccmCapacityMoveRequestsRequest request) {
+                        return client.listOccmCapacityMoveRequests(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.capacitymanagement.model.OccmCapacityMoveRequestSummary} objects contained in
+     * responses from the listOccmCapacityMoveRequests operation. This iterable will fetch more data
+     * from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.capacitymanagement.model.OccmCapacityMoveRequestSummary} objects contained
+     *     in responses received from the service.
+     */
+    public Iterable<com.oracle.bmc.capacitymanagement.model.OccmCapacityMoveRequestSummary>
+            listOccmCapacityMoveRequestsRecordIterator(
+                    final ListOccmCapacityMoveRequestsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListOccmCapacityMoveRequestsRequest.Builder,
+                ListOccmCapacityMoveRequestsRequest,
+                ListOccmCapacityMoveRequestsResponse,
+                com.oracle.bmc.capacitymanagement.model.OccmCapacityMoveRequestSummary>(
+                new java.util.function.Supplier<ListOccmCapacityMoveRequestsRequest.Builder>() {
+                    @Override
+                    public ListOccmCapacityMoveRequestsRequest.Builder get() {
+                        return ListOccmCapacityMoveRequestsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListOccmCapacityMoveRequestsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmCapacityMoveRequestsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmCapacityMoveRequestsRequest.Builder>,
+                        ListOccmCapacityMoveRequestsRequest>() {
+                    @Override
+                    public ListOccmCapacityMoveRequestsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmCapacityMoveRequestsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmCapacityMoveRequestsRequest,
+                        ListOccmCapacityMoveRequestsResponse>() {
+                    @Override
+                    public ListOccmCapacityMoveRequestsResponse apply(
+                            ListOccmCapacityMoveRequestsRequest request) {
+                        return client.listOccmCapacityMoveRequests(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmCapacityMoveRequestsResponse,
+                        java.util.List<
+                                com.oracle.bmc.capacitymanagement.model
+                                        .OccmCapacityMoveRequestSummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.capacitymanagement.model
+                                            .OccmCapacityMoveRequestSummary>
+                            apply(ListOccmCapacityMoveRequestsResponse response) {
+                        return response.getOccmCapacityMoveRequestCollection().getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
      * listOccmDemandSignalCatalogResources operation. This iterable will fetch more data from the
      * server as needed.
      *
@@ -307,6 +437,559 @@ public class DemandSignalPaginators {
 
     /**
      * Creates a new iterable which will iterate over the responses received from the
+     * listOccmDemandSignalDeliveryFulfillments operation. This iterable will fetch more data from
+     * the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListOccmDemandSignalDeliveryFulfillmentsResponse>
+            listOccmDemandSignalDeliveryFulfillmentsResponseIterator(
+                    final ListOccmDemandSignalDeliveryFulfillmentsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder,
+                ListOccmDemandSignalDeliveryFulfillmentsRequest,
+                ListOccmDemandSignalDeliveryFulfillmentsResponse>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder get() {
+                        return ListOccmDemandSignalDeliveryFulfillmentsRequest.builder()
+                                .copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalDeliveryFulfillmentsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder>,
+                        ListOccmDemandSignalDeliveryFulfillmentsRequest>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryFulfillmentsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryFulfillmentsRequest,
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryFulfillmentsResponse apply(
+                            ListOccmDemandSignalDeliveryFulfillmentsRequest request) {
+                        return client.listOccmDemandSignalDeliveryFulfillments(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryFulfillmentSummary} objects
+     * contained in responses from the listOccmDemandSignalDeliveryFulfillments operation. This
+     * iterable will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryFulfillmentSummary}
+     *     objects contained in responses received from the service.
+     */
+    public Iterable<
+                    com.oracle.bmc.capacitymanagement.model
+                            .OccmDemandSignalDeliveryFulfillmentSummary>
+            listOccmDemandSignalDeliveryFulfillmentsRecordIterator(
+                    final ListOccmDemandSignalDeliveryFulfillmentsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder,
+                ListOccmDemandSignalDeliveryFulfillmentsRequest,
+                ListOccmDemandSignalDeliveryFulfillmentsResponse,
+                com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryFulfillmentSummary>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder get() {
+                        return ListOccmDemandSignalDeliveryFulfillmentsRequest.builder()
+                                .copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalDeliveryFulfillmentsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder>,
+                        ListOccmDemandSignalDeliveryFulfillmentsRequest>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryFulfillmentsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalDeliveryFulfillmentsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryFulfillmentsRequest,
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryFulfillmentsResponse apply(
+                            ListOccmDemandSignalDeliveryFulfillmentsRequest request) {
+                        return client.listOccmDemandSignalDeliveryFulfillments(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryFulfillmentsResponse,
+                        java.util.List<
+                                com.oracle.bmc.capacitymanagement.model
+                                        .OccmDemandSignalDeliveryFulfillmentSummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.capacitymanagement.model
+                                            .OccmDemandSignalDeliveryFulfillmentSummary>
+                            apply(ListOccmDemandSignalDeliveryFulfillmentsResponse response) {
+                        return response.getOccmDemandSignalDeliveryFulfillmentCollection()
+                                .getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
+     * listOccmDemandSignalDeliveryHoldingAvailabilities operation. This iterable will fetch more
+     * data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse>
+            listOccmDemandSignalDeliveryHoldingAvailabilitiesResponseIterator(
+                    final ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder,
+                ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest,
+                ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder get() {
+                        return ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.builder()
+                                .copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse, String>() {
+                    @Override
+                    public String apply(
+                            ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder>,
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest
+                                                    .Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest,
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse apply(
+                            ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request) {
+                        return client.listOccmDemandSignalDeliveryHoldingAvailabilities(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryHoldingAvailabilitySummary}
+     * objects contained in responses from the listOccmDemandSignalDeliveryHoldingAvailabilities
+     * operation. This iterable will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryHoldingAvailabilitySummary}
+     *     objects contained in responses received from the service.
+     */
+    public Iterable<
+                    com.oracle.bmc.capacitymanagement.model
+                            .OccmDemandSignalDeliveryHoldingAvailabilitySummary>
+            listOccmDemandSignalDeliveryHoldingAvailabilitiesRecordIterator(
+                    final ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder,
+                ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest,
+                ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse,
+                com.oracle.bmc.capacitymanagement.model
+                        .OccmDemandSignalDeliveryHoldingAvailabilitySummary>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder get() {
+                        return ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.builder()
+                                .copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse, String>() {
+                    @Override
+                    public String apply(
+                            ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.Builder>,
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest
+                                                    .Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest,
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse apply(
+                            ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest request) {
+                        return client.listOccmDemandSignalDeliveryHoldingAvailabilities(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse,
+                        java.util.List<
+                                com.oracle.bmc.capacitymanagement.model
+                                        .OccmDemandSignalDeliveryHoldingAvailabilitySummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.capacitymanagement.model
+                                            .OccmDemandSignalDeliveryHoldingAvailabilitySummary>
+                            apply(
+                                    ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse
+                                            response) {
+                        return response.getOccmDemandSignalDeliveryHoldingAvailabilityCollection()
+                                .getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
+     * listOccmDemandSignalDeliveryResources operation. This iterable will fetch more data from the
+     * server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListOccmDemandSignalDeliveryResourcesResponse>
+            listOccmDemandSignalDeliveryResourcesResponseIterator(
+                    final ListOccmDemandSignalDeliveryResourcesRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListOccmDemandSignalDeliveryResourcesRequest.Builder,
+                ListOccmDemandSignalDeliveryResourcesRequest,
+                ListOccmDemandSignalDeliveryResourcesResponse>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalDeliveryResourcesRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryResourcesRequest.Builder get() {
+                        return ListOccmDemandSignalDeliveryResourcesRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryResourcesResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalDeliveryResourcesResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalDeliveryResourcesRequest.Builder>,
+                        ListOccmDemandSignalDeliveryResourcesRequest>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryResourcesRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalDeliveryResourcesRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryResourcesRequest,
+                        ListOccmDemandSignalDeliveryResourcesResponse>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryResourcesResponse apply(
+                            ListOccmDemandSignalDeliveryResourcesRequest request) {
+                        return client.listOccmDemandSignalDeliveryResources(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryResourceSummary} objects
+     * contained in responses from the listOccmDemandSignalDeliveryResources operation. This
+     * iterable will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryResourceSummary} objects
+     *     contained in responses received from the service.
+     */
+    public Iterable<com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryResourceSummary>
+            listOccmDemandSignalDeliveryResourcesRecordIterator(
+                    final ListOccmDemandSignalDeliveryResourcesRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListOccmDemandSignalDeliveryResourcesRequest.Builder,
+                ListOccmDemandSignalDeliveryResourcesRequest,
+                ListOccmDemandSignalDeliveryResourcesResponse,
+                com.oracle.bmc.capacitymanagement.model.OccmDemandSignalDeliveryResourceSummary>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalDeliveryResourcesRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryResourcesRequest.Builder get() {
+                        return ListOccmDemandSignalDeliveryResourcesRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryResourcesResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalDeliveryResourcesResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalDeliveryResourcesRequest.Builder>,
+                        ListOccmDemandSignalDeliveryResourcesRequest>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryResourcesRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalDeliveryResourcesRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryResourcesRequest,
+                        ListOccmDemandSignalDeliveryResourcesResponse>() {
+                    @Override
+                    public ListOccmDemandSignalDeliveryResourcesResponse apply(
+                            ListOccmDemandSignalDeliveryResourcesRequest request) {
+                        return client.listOccmDemandSignalDeliveryResources(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalDeliveryResourcesResponse,
+                        java.util.List<
+                                com.oracle.bmc.capacitymanagement.model
+                                        .OccmDemandSignalDeliveryResourceSummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.capacitymanagement.model
+                                            .OccmDemandSignalDeliveryResourceSummary>
+                            apply(ListOccmDemandSignalDeliveryResourcesResponse response) {
+                        return response.getOccmDemandSignalDeliveryResourceCollection().getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
+     * listOccmDemandSignalItemFulfillments operation. This iterable will fetch more data from the
+     * server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListOccmDemandSignalItemFulfillmentsResponse>
+            listOccmDemandSignalItemFulfillmentsResponseIterator(
+                    final ListOccmDemandSignalItemFulfillmentsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListOccmDemandSignalItemFulfillmentsRequest.Builder,
+                ListOccmDemandSignalItemFulfillmentsRequest,
+                ListOccmDemandSignalItemFulfillmentsResponse>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalItemFulfillmentsRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalItemFulfillmentsRequest.Builder get() {
+                        return ListOccmDemandSignalItemFulfillmentsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalItemFulfillmentsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalItemFulfillmentsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalItemFulfillmentsRequest.Builder>,
+                        ListOccmDemandSignalItemFulfillmentsRequest>() {
+                    @Override
+                    public ListOccmDemandSignalItemFulfillmentsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalItemFulfillmentsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalItemFulfillmentsRequest,
+                        ListOccmDemandSignalItemFulfillmentsResponse>() {
+                    @Override
+                    public ListOccmDemandSignalItemFulfillmentsResponse apply(
+                            ListOccmDemandSignalItemFulfillmentsRequest request) {
+                        return client.listOccmDemandSignalItemFulfillments(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.capacitymanagement.model.OccmDemandSignalItemFulfillmentSummary} objects
+     * contained in responses from the listOccmDemandSignalItemFulfillments operation. This iterable
+     * will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.capacitymanagement.model.OccmDemandSignalItemFulfillmentSummary} objects
+     *     contained in responses received from the service.
+     */
+    public Iterable<com.oracle.bmc.capacitymanagement.model.OccmDemandSignalItemFulfillmentSummary>
+            listOccmDemandSignalItemFulfillmentsRecordIterator(
+                    final ListOccmDemandSignalItemFulfillmentsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListOccmDemandSignalItemFulfillmentsRequest.Builder,
+                ListOccmDemandSignalItemFulfillmentsRequest,
+                ListOccmDemandSignalItemFulfillmentsResponse,
+                com.oracle.bmc.capacitymanagement.model.OccmDemandSignalItemFulfillmentSummary>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalItemFulfillmentsRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalItemFulfillmentsRequest.Builder get() {
+                        return ListOccmDemandSignalItemFulfillmentsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalItemFulfillmentsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalItemFulfillmentsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalItemFulfillmentsRequest.Builder>,
+                        ListOccmDemandSignalItemFulfillmentsRequest>() {
+                    @Override
+                    public ListOccmDemandSignalItemFulfillmentsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalItemFulfillmentsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalItemFulfillmentsRequest,
+                        ListOccmDemandSignalItemFulfillmentsResponse>() {
+                    @Override
+                    public ListOccmDemandSignalItemFulfillmentsResponse apply(
+                            ListOccmDemandSignalItemFulfillmentsRequest request) {
+                        return client.listOccmDemandSignalItemFulfillments(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalItemFulfillmentsResponse,
+                        java.util.List<
+                                com.oracle.bmc.capacitymanagement.model
+                                        .OccmDemandSignalItemFulfillmentSummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.capacitymanagement.model
+                                            .OccmDemandSignalItemFulfillmentSummary>
+                            apply(ListOccmDemandSignalItemFulfillmentsResponse response) {
+                        return response.getOccmDemandSignalItemFulfillmentCollection().getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
      * listOccmDemandSignalItems operation. This iterable will fetch more data from the server as
      * needed.
      *
@@ -428,6 +1111,140 @@ public class DemandSignalPaginators {
                                             .OccmDemandSignalItemSummary>
                             apply(ListOccmDemandSignalItemsResponse response) {
                         return response.getOccmDemandSignalItemCollection().getItems();
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the responses received from the
+     * listOccmDemandSignalNotificationConfs operation. This iterable will fetch more data from the
+     * server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListOccmDemandSignalNotificationConfsResponse>
+            listOccmDemandSignalNotificationConfsResponseIterator(
+                    final ListOccmDemandSignalNotificationConfsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListOccmDemandSignalNotificationConfsRequest.Builder,
+                ListOccmDemandSignalNotificationConfsRequest,
+                ListOccmDemandSignalNotificationConfsResponse>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalNotificationConfsRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalNotificationConfsRequest.Builder get() {
+                        return ListOccmDemandSignalNotificationConfsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalNotificationConfsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalNotificationConfsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalNotificationConfsRequest.Builder>,
+                        ListOccmDemandSignalNotificationConfsRequest>() {
+                    @Override
+                    public ListOccmDemandSignalNotificationConfsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalNotificationConfsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalNotificationConfsRequest,
+                        ListOccmDemandSignalNotificationConfsResponse>() {
+                    @Override
+                    public ListOccmDemandSignalNotificationConfsResponse apply(
+                            ListOccmDemandSignalNotificationConfsRequest request) {
+                        return client.listOccmDemandSignalNotificationConfs(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.capacitymanagement.model.OccmDemandSignalNotificationConfSummary} objects
+     * contained in responses from the listOccmDemandSignalNotificationConfs operation. This
+     * iterable will fetch more data from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.capacitymanagement.model.OccmDemandSignalNotificationConfSummary} objects
+     *     contained in responses received from the service.
+     */
+    public Iterable<com.oracle.bmc.capacitymanagement.model.OccmDemandSignalNotificationConfSummary>
+            listOccmDemandSignalNotificationConfsRecordIterator(
+                    final ListOccmDemandSignalNotificationConfsRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListOccmDemandSignalNotificationConfsRequest.Builder,
+                ListOccmDemandSignalNotificationConfsRequest,
+                ListOccmDemandSignalNotificationConfsResponse,
+                com.oracle.bmc.capacitymanagement.model.OccmDemandSignalNotificationConfSummary>(
+                new java.util.function.Supplier<
+                        ListOccmDemandSignalNotificationConfsRequest.Builder>() {
+                    @Override
+                    public ListOccmDemandSignalNotificationConfsRequest.Builder get() {
+                        return ListOccmDemandSignalNotificationConfsRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalNotificationConfsResponse, String>() {
+                    @Override
+                    public String apply(ListOccmDemandSignalNotificationConfsResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListOccmDemandSignalNotificationConfsRequest.Builder>,
+                        ListOccmDemandSignalNotificationConfsRequest>() {
+                    @Override
+                    public ListOccmDemandSignalNotificationConfsRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListOccmDemandSignalNotificationConfsRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalNotificationConfsRequest,
+                        ListOccmDemandSignalNotificationConfsResponse>() {
+                    @Override
+                    public ListOccmDemandSignalNotificationConfsResponse apply(
+                            ListOccmDemandSignalNotificationConfsRequest request) {
+                        return client.listOccmDemandSignalNotificationConfs(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListOccmDemandSignalNotificationConfsResponse,
+                        java.util.List<
+                                com.oracle.bmc.capacitymanagement.model
+                                        .OccmDemandSignalNotificationConfSummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.capacitymanagement.model
+                                            .OccmDemandSignalNotificationConfSummary>
+                            apply(ListOccmDemandSignalNotificationConfsResponse response) {
+                        return response.getOccmDemandSignalNotificationConfCollection().getItems();
                     }
                 });
     }

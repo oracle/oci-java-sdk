@@ -40,6 +40,7 @@ public final class UpdateOpensearchClusterDetails
         "loadBalancerConfig",
         "certificateConfig",
         "remoteReindexTrustConfig",
+        "loggingConfig",
         "freeformTags",
         "definedTags",
         "securityAttributes"
@@ -60,6 +61,7 @@ public final class UpdateOpensearchClusterDetails
             LoadBalancerConfig loadBalancerConfig,
             CertificateConfig certificateConfig,
             RemoteReindexTrustConfig remoteReindexTrustConfig,
+            LoggingConfig loggingConfig,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
             java.util.Map<String, java.util.Map<String, Object>> securityAttributes) {
@@ -79,6 +81,7 @@ public final class UpdateOpensearchClusterDetails
         this.loadBalancerConfig = loadBalancerConfig;
         this.certificateConfig = certificateConfig;
         this.remoteReindexTrustConfig = remoteReindexTrustConfig;
+        this.loggingConfig = loggingConfig;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
         this.securityAttributes = securityAttributes;
@@ -259,6 +262,15 @@ public final class UpdateOpensearchClusterDetails
             this.__explicitlySet__.add("remoteReindexTrustConfig");
             return this;
         }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+        private LoggingConfig loggingConfig;
+
+        public Builder loggingConfig(LoggingConfig loggingConfig) {
+            this.loggingConfig = loggingConfig;
+            this.__explicitlySet__.add("loggingConfig");
+            return this;
+        }
         /**
          * Simple key-value pair that is applied without any predefined name, type or scope. Exists
          * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
@@ -348,6 +360,7 @@ public final class UpdateOpensearchClusterDetails
                             this.loadBalancerConfig,
                             this.certificateConfig,
                             this.remoteReindexTrustConfig,
+                            this.loggingConfig,
                             this.freeformTags,
                             this.definedTags,
                             this.securityAttributes);
@@ -404,6 +417,9 @@ public final class UpdateOpensearchClusterDetails
             }
             if (model.wasPropertyExplicitlySet("remoteReindexTrustConfig")) {
                 this.remoteReindexTrustConfig(model.getRemoteReindexTrustConfig());
+            }
+            if (model.wasPropertyExplicitlySet("loggingConfig")) {
+                this.loggingConfig(model.getLoggingConfig());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -568,6 +584,13 @@ public final class UpdateOpensearchClusterDetails
         return remoteReindexTrustConfig;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+    private final LoggingConfig loggingConfig;
+
+    public LoggingConfig getLoggingConfig() {
+        return loggingConfig;
+    }
+
     /**
      * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
      * cross-compatibility only. Example: {@code {"bar-key": "value"}}
@@ -659,6 +682,7 @@ public final class UpdateOpensearchClusterDetails
         sb.append(", certificateConfig=").append(String.valueOf(this.certificateConfig));
         sb.append(", remoteReindexTrustConfig=")
                 .append(String.valueOf(this.remoteReindexTrustConfig));
+        sb.append(", loggingConfig=").append(String.valueOf(this.loggingConfig));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(", securityAttributes=").append(String.valueOf(this.securityAttributes));
@@ -697,6 +721,7 @@ public final class UpdateOpensearchClusterDetails
                 && java.util.Objects.equals(this.certificateConfig, other.certificateConfig)
                 && java.util.Objects.equals(
                         this.remoteReindexTrustConfig, other.remoteReindexTrustConfig)
+                && java.util.Objects.equals(this.loggingConfig, other.loggingConfig)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && java.util.Objects.equals(this.securityAttributes, other.securityAttributes)
@@ -762,6 +787,9 @@ public final class UpdateOpensearchClusterDetails
                         + (this.remoteReindexTrustConfig == null
                                 ? 43
                                 : this.remoteReindexTrustConfig.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.loggingConfig == null ? 43 : this.loggingConfig.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result =

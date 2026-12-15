@@ -22,6 +22,7 @@ package com.oracle.bmc.usageapi.model;
 public final class UsageSummary extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
     @java.beans.ConstructorProperties({
+        "invoiceId",
         "tenantId",
         "tenantName",
         "compartmentId",
@@ -55,6 +56,7 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
         "tags"
     })
     public UsageSummary(
+            String invoiceId,
             String tenantId,
             String tenantName,
             String compartmentId,
@@ -87,6 +89,7 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
             Boolean isForecast,
             java.util.List<Tag> tags) {
         super();
+        this.invoiceId = invoiceId;
         this.tenantId = tenantId;
         this.tenantName = tenantName;
         this.compartmentId = compartmentId;
@@ -122,6 +125,21 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
+        /** The OCID of the billing invoice when the usage is associated with an invoice. */
+        @com.fasterxml.jackson.annotation.JsonProperty("invoiceId")
+        private String invoiceId;
+
+        /**
+         * The OCID of the billing invoice when the usage is associated with an invoice.
+         *
+         * @param invoiceId the value to set
+         * @return this builder
+         */
+        public Builder invoiceId(String invoiceId) {
+            this.invoiceId = invoiceId;
+            this.__explicitlySet__.add("invoiceId");
+            return this;
+        }
         /** The tenancy OCID. */
         @com.fasterxml.jackson.annotation.JsonProperty("tenantId")
         private String tenantId;
@@ -600,6 +618,7 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
         public UsageSummary build() {
             UsageSummary model =
                     new UsageSummary(
+                            this.invoiceId,
                             this.tenantId,
                             this.tenantName,
                             this.compartmentId,
@@ -639,6 +658,9 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(UsageSummary model) {
+            if (model.wasPropertyExplicitlySet("invoiceId")) {
+                this.invoiceId(model.getInvoiceId());
+            }
             if (model.wasPropertyExplicitlySet("tenantId")) {
                 this.tenantId(model.getTenantId());
             }
@@ -743,6 +765,19 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
 
     public Builder toBuilder() {
         return new Builder().copy(this);
+    }
+
+    /** The OCID of the billing invoice when the usage is associated with an invoice. */
+    @com.fasterxml.jackson.annotation.JsonProperty("invoiceId")
+    private final String invoiceId;
+
+    /**
+     * The OCID of the billing invoice when the usage is associated with an invoice.
+     *
+     * @return the value
+     */
+    public String getInvoiceId() {
+        return invoiceId;
     }
 
     /** The tenancy OCID. */
@@ -1165,7 +1200,8 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("UsageSummary(");
         sb.append("super=").append(super.toString());
-        sb.append("tenantId=").append(String.valueOf(this.tenantId));
+        sb.append("invoiceId=").append(String.valueOf(this.invoiceId));
+        sb.append(", tenantId=").append(String.valueOf(this.tenantId));
         sb.append(", tenantName=").append(String.valueOf(this.tenantName));
         sb.append(", compartmentId=").append(String.valueOf(this.compartmentId));
         sb.append(", compartmentPath=").append(String.valueOf(this.compartmentPath));
@@ -1210,7 +1246,8 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
         }
 
         UsageSummary other = (UsageSummary) o;
-        return java.util.Objects.equals(this.tenantId, other.tenantId)
+        return java.util.Objects.equals(this.invoiceId, other.invoiceId)
+                && java.util.Objects.equals(this.tenantId, other.tenantId)
                 && java.util.Objects.equals(this.tenantName, other.tenantName)
                 && java.util.Objects.equals(this.compartmentId, other.compartmentId)
                 && java.util.Objects.equals(this.compartmentPath, other.compartmentPath)
@@ -1248,6 +1285,7 @@ public final class UsageSummary extends com.oracle.bmc.http.client.internal.Expl
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result = (result * PRIME) + (this.invoiceId == null ? 43 : this.invoiceId.hashCode());
         result = (result * PRIME) + (this.tenantId == null ? 43 : this.tenantId.hashCode());
         result = (result * PRIME) + (this.tenantName == null ? 43 : this.tenantName.hashCode());
         result =

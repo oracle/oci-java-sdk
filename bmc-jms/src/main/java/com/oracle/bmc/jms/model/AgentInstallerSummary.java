@@ -140,12 +140,14 @@ public final class AgentInstallerSummary
             this.__explicitlySet__.add("osFamily");
             return this;
         }
-        /** The target operating system architecture for the installer. */
+        /**
+         * The target operating system architecture for the installer. Deprecated, X86 enum value.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("platformArchitecture")
         private PlatformArchitectureType platformArchitecture;
 
         /**
-         * The target operating system architecture for the installer.
+         * The target operating system architecture for the installer. Deprecated, X86 enum value.
          *
          * @param platformArchitecture the value to set
          * @return this builder
@@ -156,15 +158,15 @@ public final class AgentInstallerSummary
             return this;
         }
         /**
-         * The package type (typically the file extension) of the agent software included in the
-         * installer.
+         * Deprecated. The package type (typically the file extension) of the agent software
+         * included in the installer.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("packageType")
         private PackageType packageType;
 
         /**
-         * The package type (typically the file extension) of the agent software included in the
-         * installer.
+         * Deprecated. The package type (typically the file extension) of the agent software
+         * included in the installer.
          *
          * @param packageType the value to set
          * @return this builder
@@ -356,12 +358,12 @@ public final class AgentInstallerSummary
         return osFamily;
     }
 
-    /** The target operating system architecture for the installer. */
+    /** The target operating system architecture for the installer. Deprecated, X86 enum value. */
     @com.fasterxml.jackson.annotation.JsonProperty("platformArchitecture")
     private final PlatformArchitectureType platformArchitecture;
 
     /**
-     * The target operating system architecture for the installer.
+     * The target operating system architecture for the installer. Deprecated, X86 enum value.
      *
      * @return the value
      */
@@ -370,15 +372,15 @@ public final class AgentInstallerSummary
     }
 
     /**
-     * The package type (typically the file extension) of the agent software included in the
-     * installer.
+     * Deprecated. The package type (typically the file extension) of the agent software included in
+     * the installer.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("packageType")
     private final PackageType packageType;
 
     /**
-     * The package type (typically the file extension) of the agent software included in the
-     * installer.
+     * Deprecated. The package type (typically the file extension) of the agent software included in
+     * the installer.
      *
      * @return the value
      */

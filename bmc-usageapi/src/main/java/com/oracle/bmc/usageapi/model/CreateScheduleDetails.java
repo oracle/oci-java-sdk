@@ -27,8 +27,12 @@ public final class CreateScheduleDetails
         "name",
         "compartmentId",
         "description",
+        "reportType",
+        "timeScheduleEnded",
         "outputFileFormat",
+        "outputOptions",
         "savedReportId",
+        "invoiceId",
         "resultLocation",
         "scheduleRecurrences",
         "timeScheduled",
@@ -40,8 +44,12 @@ public final class CreateScheduleDetails
             String name,
             String compartmentId,
             String description,
+            Schedule.ReportType reportType,
+            java.util.Date timeScheduleEnded,
             OutputFileFormat outputFileFormat,
+            OutputOptions outputOptions,
             String savedReportId,
+            String invoiceId,
             ResultLocation resultLocation,
             String scheduleRecurrences,
             java.util.Date timeScheduled,
@@ -52,8 +60,12 @@ public final class CreateScheduleDetails
         this.name = name;
         this.compartmentId = compartmentId;
         this.description = description;
+        this.reportType = reportType;
+        this.timeScheduleEnded = timeScheduleEnded;
         this.outputFileFormat = outputFileFormat;
+        this.outputOptions = outputOptions;
         this.savedReportId = savedReportId;
+        this.invoiceId = invoiceId;
         this.resultLocation = resultLocation;
         this.scheduleRecurrences = scheduleRecurrences;
         this.timeScheduled = timeScheduled;
@@ -109,6 +121,50 @@ public final class CreateScheduleDetails
             this.__explicitlySet__.add("description");
             return this;
         }
+        /**
+         * The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports
+         * ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId.
+         * INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For
+         * INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for
+         * EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or
+         * queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not
+         * be specified. Requests containing either property are rejected.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+        private Schedule.ReportType reportType;
+
+        /**
+         * The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports
+         * ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId.
+         * INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For
+         * INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for
+         * EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or
+         * queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not
+         * be specified. Requests containing either property are rejected.
+         *
+         * @param reportType the value to set
+         * @return this builder
+         */
+        public Builder reportType(Schedule.ReportType reportType) {
+            this.reportType = reportType;
+            this.__explicitlySet__.add("reportType");
+            return this;
+        }
+        /** The date and time after which no new scheduled runs are created. */
+        @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+        private java.util.Date timeScheduleEnded;
+
+        /**
+         * The date and time after which no new scheduled runs are created.
+         *
+         * @param timeScheduleEnded the value to set
+         * @return this builder
+         */
+        public Builder timeScheduleEnded(java.util.Date timeScheduleEnded) {
+            this.timeScheduleEnded = timeScheduleEnded;
+            this.__explicitlySet__.add("timeScheduleEnded");
+            return this;
+        }
         /** Specifies the supported output file format. */
         @com.fasterxml.jackson.annotation.JsonProperty("outputFileFormat")
         private OutputFileFormat outputFileFormat;
@@ -124,12 +180,27 @@ public final class CreateScheduleDetails
             this.__explicitlySet__.add("outputFileFormat");
             return this;
         }
-        /** The saved report ID which can also be used to generate a query. */
+
+        @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+        private OutputOptions outputOptions;
+
+        public Builder outputOptions(OutputOptions outputOptions) {
+            this.outputOptions = outputOptions;
+            this.__explicitlySet__.add("outputOptions");
+            return this;
+        }
+        /**
+         * The identifier of the saved Cost Analysis report used by this schedule. For
+         * COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be
+         * specified for INVOICE_RECONCILIATION.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("savedReportId")
         private String savedReportId;
 
         /**
-         * The saved report ID which can also be used to generate a query.
+         * The identifier of the saved Cost Analysis report used by this schedule. For
+         * COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be
+         * specified for INVOICE_RECONCILIATION.
          *
          * @param savedReportId the value to set
          * @return this builder
@@ -137,6 +208,27 @@ public final class CreateScheduleDetails
         public Builder savedReportId(String savedReportId) {
             this.savedReportId = savedReportId;
             this.__explicitlySet__.add("savedReportId");
+            return this;
+        }
+        /**
+         * The OCID of the billing invoice for which to generate the reconciliation report. Required
+         * when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be
+         * specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("invoiceId")
+        private String invoiceId;
+
+        /**
+         * The OCID of the billing invoice for which to generate the reconciliation report. Required
+         * when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be
+         * specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+         *
+         * @param invoiceId the value to set
+         * @return this builder
+         */
+        public Builder invoiceId(String invoiceId) {
+            this.invoiceId = invoiceId;
+            this.__explicitlySet__.add("invoiceId");
             return this;
         }
 
@@ -152,7 +244,8 @@ public final class CreateScheduleDetails
          * Specifies the frequency according to when the schedule will be run, in the
          * x-obmcs-recurring-time format described in [RFC 5545 section
          * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values
-         * are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and
+         * EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("scheduleRecurrences")
         private String scheduleRecurrences;
@@ -161,7 +254,8 @@ public final class CreateScheduleDetails
          * Specifies the frequency according to when the schedule will be run, in the
          * x-obmcs-recurring-time format described in [RFC 5545 section
          * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values
-         * are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and
+         * EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          *
          * @param scheduleRecurrences the value to set
          * @return this builder
@@ -250,8 +344,12 @@ public final class CreateScheduleDetails
                             this.name,
                             this.compartmentId,
                             this.description,
+                            this.reportType,
+                            this.timeScheduleEnded,
                             this.outputFileFormat,
+                            this.outputOptions,
                             this.savedReportId,
+                            this.invoiceId,
                             this.resultLocation,
                             this.scheduleRecurrences,
                             this.timeScheduled,
@@ -275,11 +373,23 @@ public final class CreateScheduleDetails
             if (model.wasPropertyExplicitlySet("description")) {
                 this.description(model.getDescription());
             }
+            if (model.wasPropertyExplicitlySet("reportType")) {
+                this.reportType(model.getReportType());
+            }
+            if (model.wasPropertyExplicitlySet("timeScheduleEnded")) {
+                this.timeScheduleEnded(model.getTimeScheduleEnded());
+            }
             if (model.wasPropertyExplicitlySet("outputFileFormat")) {
                 this.outputFileFormat(model.getOutputFileFormat());
             }
+            if (model.wasPropertyExplicitlySet("outputOptions")) {
+                this.outputOptions(model.getOutputOptions());
+            }
             if (model.wasPropertyExplicitlySet("savedReportId")) {
                 this.savedReportId(model.getSavedReportId());
+            }
+            if (model.wasPropertyExplicitlySet("invoiceId")) {
+                this.invoiceId(model.getInvoiceId());
             }
             if (model.wasPropertyExplicitlySet("resultLocation")) {
                 this.resultLocation(model.getResultLocation());
@@ -351,10 +461,51 @@ public final class CreateScheduleDetails
         return description;
     }
 
+    /**
+     * The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports
+     * ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId.
+     * INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For
+     * INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for
+     * EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties.
+     * For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests
+     * containing either property are rejected.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+    private final Schedule.ReportType reportType;
+
+    /**
+     * The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports
+     * ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId.
+     * INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For
+     * INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for
+     * EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties.
+     * For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests
+     * containing either property are rejected.
+     *
+     * @return the value
+     */
+    public Schedule.ReportType getReportType() {
+        return reportType;
+    }
+
+    /** The date and time after which no new scheduled runs are created. */
+    @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+    private final java.util.Date timeScheduleEnded;
+
+    /**
+     * The date and time after which no new scheduled runs are created.
+     *
+     * @return the value
+     */
+    public java.util.Date getTimeScheduleEnded() {
+        return timeScheduleEnded;
+    }
+
     /** Specifies the supported output file format. */
     public enum OutputFileFormat implements com.oracle.bmc.http.internal.BmcEnum {
         Csv("CSV"),
         Pdf("PDF"),
+        Parquet("PARQUET"),
         ;
 
         private final String value;
@@ -397,17 +548,49 @@ public final class CreateScheduleDetails
         return outputFileFormat;
     }
 
-    /** The saved report ID which can also be used to generate a query. */
+    @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+    private final OutputOptions outputOptions;
+
+    public OutputOptions getOutputOptions() {
+        return outputOptions;
+    }
+
+    /**
+     * The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS,
+     * specify exactly one of savedReportId or queryProperties. Must not be specified for
+     * INVOICE_RECONCILIATION.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("savedReportId")
     private final String savedReportId;
 
     /**
-     * The saved report ID which can also be used to generate a query.
+     * The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS,
+     * specify exactly one of savedReportId or queryProperties. Must not be specified for
+     * INVOICE_RECONCILIATION.
      *
      * @return the value
      */
     public String getSavedReportId() {
         return savedReportId;
+    }
+
+    /**
+     * The OCID of the billing invoice for which to generate the reconciliation report. Required
+     * when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be
+     * specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("invoiceId")
+    private final String invoiceId;
+
+    /**
+     * The OCID of the billing invoice for which to generate the reconciliation report. Required
+     * when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be
+     * specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+     *
+     * @return the value
+     */
+    public String getInvoiceId() {
+        return invoiceId;
     }
 
     @com.fasterxml.jackson.annotation.JsonProperty("resultLocation")
@@ -420,8 +603,9 @@ public final class CreateScheduleDetails
     /**
      * Specifies the frequency according to when the schedule will be run, in the
      * x-obmcs-recurring-time format described in [RFC 5545 section
-     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are :
-     * ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are:
+     * ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for
+     * INVOICE_RECONCILIATION report type.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("scheduleRecurrences")
     private final String scheduleRecurrences;
@@ -429,8 +613,9 @@ public final class CreateScheduleDetails
     /**
      * Specifies the frequency according to when the schedule will be run, in the
      * x-obmcs-recurring-time format described in [RFC 5545 section
-     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are :
-     * ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are:
+     * ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for
+     * INVOICE_RECONCILIATION report type.
      *
      * @return the value
      */
@@ -516,8 +701,12 @@ public final class CreateScheduleDetails
         sb.append("name=").append(String.valueOf(this.name));
         sb.append(", compartmentId=").append(String.valueOf(this.compartmentId));
         sb.append(", description=").append(String.valueOf(this.description));
+        sb.append(", reportType=").append(String.valueOf(this.reportType));
+        sb.append(", timeScheduleEnded=").append(String.valueOf(this.timeScheduleEnded));
         sb.append(", outputFileFormat=").append(String.valueOf(this.outputFileFormat));
+        sb.append(", outputOptions=").append(String.valueOf(this.outputOptions));
         sb.append(", savedReportId=").append(String.valueOf(this.savedReportId));
+        sb.append(", invoiceId=").append(String.valueOf(this.invoiceId));
         sb.append(", resultLocation=").append(String.valueOf(this.resultLocation));
         sb.append(", scheduleRecurrences=").append(String.valueOf(this.scheduleRecurrences));
         sb.append(", timeScheduled=").append(String.valueOf(this.timeScheduled));
@@ -541,8 +730,12 @@ public final class CreateScheduleDetails
         return java.util.Objects.equals(this.name, other.name)
                 && java.util.Objects.equals(this.compartmentId, other.compartmentId)
                 && java.util.Objects.equals(this.description, other.description)
+                && java.util.Objects.equals(this.reportType, other.reportType)
+                && java.util.Objects.equals(this.timeScheduleEnded, other.timeScheduleEnded)
                 && java.util.Objects.equals(this.outputFileFormat, other.outputFileFormat)
+                && java.util.Objects.equals(this.outputOptions, other.outputOptions)
                 && java.util.Objects.equals(this.savedReportId, other.savedReportId)
+                && java.util.Objects.equals(this.invoiceId, other.invoiceId)
                 && java.util.Objects.equals(this.resultLocation, other.resultLocation)
                 && java.util.Objects.equals(this.scheduleRecurrences, other.scheduleRecurrences)
                 && java.util.Objects.equals(this.timeScheduled, other.timeScheduled)
@@ -561,12 +754,20 @@ public final class CreateScheduleDetails
                 (result * PRIME)
                         + (this.compartmentId == null ? 43 : this.compartmentId.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
+        result = (result * PRIME) + (this.reportType == null ? 43 : this.reportType.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.timeScheduleEnded == null ? 43 : this.timeScheduleEnded.hashCode());
         result =
                 (result * PRIME)
                         + (this.outputFileFormat == null ? 43 : this.outputFileFormat.hashCode());
         result =
                 (result * PRIME)
+                        + (this.outputOptions == null ? 43 : this.outputOptions.hashCode());
+        result =
+                (result * PRIME)
                         + (this.savedReportId == null ? 43 : this.savedReportId.hashCode());
+        result = (result * PRIME) + (this.invoiceId == null ? 43 : this.invoiceId.hashCode());
         result =
                 (result * PRIME)
                         + (this.resultLocation == null ? 43 : this.resultLocation.hashCode());

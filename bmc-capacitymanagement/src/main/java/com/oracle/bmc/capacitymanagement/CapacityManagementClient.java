@@ -530,146 +530,6 @@ public class CapacityManagementClient extends com.oracle.bmc.http.internal.BaseS
     }
 
     @Override
-    public ListInternalNamespaceOccOverviewsResponse listInternalNamespaceOccOverviews(
-            ListInternalNamespaceOccOverviewsRequest request) {
-
-        Validate.notBlank(request.getNamespace().getValue(), "namespace must not be blank");
-        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
-
-        Objects.requireNonNull(request.getOccCustomerGroupId(), "occCustomerGroupId is required");
-
-        return clientCall(request, ListInternalNamespaceOccOverviewsResponse::builder)
-                .logger(LOG, "listInternalNamespaceOccOverviews")
-                .serviceDetails(
-                        "CapacityManagement",
-                        "ListInternalNamespaceOccOverviews",
-                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccOverviewCollection/ListInternalNamespaceOccOverviews")
-                .method(com.oracle.bmc.http.client.Method.GET)
-                .requestBuilder(ListInternalNamespaceOccOverviewsRequest::builder)
-                .basePath("/20231107")
-                .appendPathParam("internal")
-                .appendPathParam("namespace")
-                .appendPathParam(request.getNamespace().getValue())
-                .appendPathParam("occOverview")
-                .appendQueryParam("compartmentId", request.getCompartmentId())
-                .appendQueryParam("occCustomerGroupId", request.getOccCustomerGroupId())
-                .appendQueryParam("workloadType", request.getWorkloadType())
-                .appendQueryParam("from", request.getFrom())
-                .appendQueryParam("to", request.getTo())
-                .appendQueryParam("limit", request.getLimit())
-                .appendQueryParam("page", request.getPage())
-                .appendEnumQueryParam("sortOrder", request.getSortOrder())
-                .appendEnumQueryParam("sortBy", request.getSortBy())
-                .accept("application/json")
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-                .operationUsesDefaultRetries()
-                .handleBody(
-                        com.oracle.bmc.capacitymanagement.model.OccOverviewCollection.class,
-                        ListInternalNamespaceOccOverviewsResponse.Builder::occOverviewCollection)
-                .handleResponseHeaderString(
-                        "opc-request-id",
-                        ListInternalNamespaceOccOverviewsResponse.Builder::opcRequestId)
-                .handleResponseHeaderString(
-                        "opc-next-page",
-                        ListInternalNamespaceOccOverviewsResponse.Builder::opcNextPage)
-                .callSync();
-    }
-
-    @Override
-    public ListInternalOccHandoverResourceBlockDetailsResponse
-            listInternalOccHandoverResourceBlockDetails(
-                    ListInternalOccHandoverResourceBlockDetailsRequest request) {
-        Objects.requireNonNull(
-                request.getOccHandoverResourceBlockId(), "occHandoverResourceBlockId is required");
-
-        return clientCall(request, ListInternalOccHandoverResourceBlockDetailsResponse::builder)
-                .logger(LOG, "listInternalOccHandoverResourceBlockDetails")
-                .serviceDetails(
-                        "CapacityManagement",
-                        "ListInternalOccHandoverResourceBlockDetails",
-                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccHandoverResourceBlockDetailCollection/ListInternalOccHandoverResourceBlockDetails")
-                .method(com.oracle.bmc.http.client.Method.GET)
-                .requestBuilder(ListInternalOccHandoverResourceBlockDetailsRequest::builder)
-                .basePath("/20231107")
-                .appendPathParam("internal")
-                .appendPathParam("occHandoverResourceBlockDetails")
-                .appendQueryParam(
-                        "occHandoverResourceBlockId", request.getOccHandoverResourceBlockId())
-                .appendQueryParam("hostId", request.getHostId())
-                .appendQueryParam("limit", request.getLimit())
-                .appendQueryParam("page", request.getPage())
-                .appendEnumQueryParam("sortOrder", request.getSortOrder())
-                .appendEnumQueryParam("sortBy", request.getSortBy())
-                .accept("application/json")
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-                .operationUsesDefaultRetries()
-                .handleBody(
-                        com.oracle.bmc.capacitymanagement.model
-                                .OccHandoverResourceBlockDetailCollection.class,
-                        ListInternalOccHandoverResourceBlockDetailsResponse.Builder
-                                ::occHandoverResourceBlockDetailCollection)
-                .handleResponseHeaderString(
-                        "opc-request-id",
-                        ListInternalOccHandoverResourceBlockDetailsResponse.Builder::opcRequestId)
-                .handleResponseHeaderString(
-                        "opc-next-page",
-                        ListInternalOccHandoverResourceBlockDetailsResponse.Builder::opcNextPage)
-                .callSync();
-    }
-
-    @Override
-    public ListInternalOccHandoverResourceBlocksResponse listInternalOccHandoverResourceBlocks(
-            ListInternalOccHandoverResourceBlocksRequest request) {
-        Objects.requireNonNull(request.getNamespace(), "namespace is required");
-
-        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
-
-        Objects.requireNonNull(request.getOccCustomerGroupId(), "occCustomerGroupId is required");
-
-        return clientCall(request, ListInternalOccHandoverResourceBlocksResponse::builder)
-                .logger(LOG, "listInternalOccHandoverResourceBlocks")
-                .serviceDetails(
-                        "CapacityManagement",
-                        "ListInternalOccHandoverResourceBlocks",
-                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccHandoverResourceBlockCollection/ListInternalOccHandoverResourceBlocks")
-                .method(com.oracle.bmc.http.client.Method.GET)
-                .requestBuilder(ListInternalOccHandoverResourceBlocksRequest::builder)
-                .basePath("/20231107")
-                .appendPathParam("internal")
-                .appendPathParam("occHandoverResourceBlocks")
-                .appendEnumQueryParam("namespace", request.getNamespace())
-                .appendQueryParam("compartmentId", request.getCompartmentId())
-                .appendQueryParam("occCustomerGroupId", request.getOccCustomerGroupId())
-                .appendQueryParam("handoverResourceName", request.getHandoverResourceName())
-                .appendQueryParam(
-                        "handoverDateGreaterThanOrEqualTo",
-                        request.getHandoverDateGreaterThanOrEqualTo())
-                .appendQueryParam(
-                        "handoverDateLessThanOrEqualTo", request.getHandoverDateLessThanOrEqualTo())
-                .appendQueryParam(
-                        "occHandoverResourceBlockId", request.getOccHandoverResourceBlockId())
-                .appendQueryParam("limit", request.getLimit())
-                .appendQueryParam("page", request.getPage())
-                .appendEnumQueryParam("sortOrder", request.getSortOrder())
-                .appendEnumQueryParam("sortBy", request.getSortBy())
-                .accept("application/json")
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-                .operationUsesDefaultRetries()
-                .handleBody(
-                        com.oracle.bmc.capacitymanagement.model.OccHandoverResourceBlockCollection
-                                .class,
-                        ListInternalOccHandoverResourceBlocksResponse.Builder
-                                ::occHandoverResourceBlockCollection)
-                .handleResponseHeaderString(
-                        "opc-request-id",
-                        ListInternalOccHandoverResourceBlocksResponse.Builder::opcRequestId)
-                .handleResponseHeaderString(
-                        "opc-next-page",
-                        ListInternalOccHandoverResourceBlocksResponse.Builder::opcNextPage)
-                .callSync();
-    }
-
-    @Override
     public ListOccAvailabilitiesResponse listOccAvailabilities(
             ListOccAvailabilitiesRequest request) {
 
@@ -751,51 +611,6 @@ public class CapacityManagementClient extends com.oracle.bmc.http.internal.BaseS
     }
 
     @Override
-    public ListOccAvailabilityCatalogsInternalResponse listOccAvailabilityCatalogsInternal(
-            ListOccAvailabilityCatalogsInternalRequest request) {
-        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
-
-        Objects.requireNonNull(request.getOccCustomerGroupId(), "occCustomerGroupId is required");
-
-        return clientCall(request, ListOccAvailabilityCatalogsInternalResponse::builder)
-                .logger(LOG, "listOccAvailabilityCatalogsInternal")
-                .serviceDetails(
-                        "CapacityManagement",
-                        "ListOccAvailabilityCatalogsInternal",
-                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccAvailabilityCatalogCollection/ListOccAvailabilityCatalogsInternal")
-                .method(com.oracle.bmc.http.client.Method.GET)
-                .requestBuilder(ListOccAvailabilityCatalogsInternalRequest::builder)
-                .basePath("/20231107")
-                .appendPathParam("internal")
-                .appendPathParam("occAvailabilityCatalogs")
-                .appendQueryParam("compartmentId", request.getCompartmentId())
-                .appendEnumQueryParam("namespace", request.getNamespace())
-                .appendQueryParam("id", request.getId())
-                .appendQueryParam("displayName", request.getDisplayName())
-                .appendEnumQueryParam("catalogState", request.getCatalogState())
-                .appendQueryParam("occCustomerGroupId", request.getOccCustomerGroupId())
-                .appendQueryParam("limit", request.getLimit())
-                .appendQueryParam("page", request.getPage())
-                .appendEnumQueryParam("sortOrder", request.getSortOrder())
-                .appendEnumQueryParam("sortBy", request.getSortBy())
-                .accept("application/json")
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-                .operationUsesDefaultRetries()
-                .handleBody(
-                        com.oracle.bmc.capacitymanagement.model.OccAvailabilityCatalogCollection
-                                .class,
-                        ListOccAvailabilityCatalogsInternalResponse.Builder
-                                ::occAvailabilityCatalogCollection)
-                .handleResponseHeaderString(
-                        "opc-request-id",
-                        ListOccAvailabilityCatalogsInternalResponse.Builder::opcRequestId)
-                .handleResponseHeaderString(
-                        "opc-next-page",
-                        ListOccAvailabilityCatalogsInternalResponse.Builder::opcNextPage)
-                .callSync();
-    }
-
-    @Override
     public ListOccCapacityRequestsResponse listOccCapacityRequests(
             ListOccCapacityRequestsRequest request) {
         Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
@@ -830,51 +645,6 @@ public class CapacityManagementClient extends com.oracle.bmc.http.internal.BaseS
                         "opc-request-id", ListOccCapacityRequestsResponse.Builder::opcRequestId)
                 .handleResponseHeaderString(
                         "opc-next-page", ListOccCapacityRequestsResponse.Builder::opcNextPage)
-                .callSync();
-    }
-
-    @Override
-    public ListOccCapacityRequestsInternalResponse listOccCapacityRequestsInternal(
-            ListOccCapacityRequestsInternalRequest request) {
-        Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
-
-        Objects.requireNonNull(request.getOccCustomerGroupId(), "occCustomerGroupId is required");
-
-        return clientCall(request, ListOccCapacityRequestsInternalResponse::builder)
-                .logger(LOG, "listOccCapacityRequestsInternal")
-                .serviceDetails(
-                        "CapacityManagement",
-                        "ListOccCapacityRequestsInternal",
-                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccCapacityRequestCollection/ListOccCapacityRequestsInternal")
-                .method(com.oracle.bmc.http.client.Method.GET)
-                .requestBuilder(ListOccCapacityRequestsInternalRequest::builder)
-                .basePath("/20231107")
-                .appendPathParam("internal")
-                .appendPathParam("occCapacityRequests")
-                .appendQueryParam("compartmentId", request.getCompartmentId())
-                .appendQueryParam("occCustomerGroupId", request.getOccCustomerGroupId())
-                .appendQueryParam("occAvailabilityCatalogId", request.getOccAvailabilityCatalogId())
-                .appendEnumQueryParam("namespace", request.getNamespace())
-                .appendQueryParam("displayName", request.getDisplayName())
-                .appendEnumQueryParam("requestType", request.getRequestType())
-                .appendQueryParam("id", request.getId())
-                .appendQueryParam("limit", request.getLimit())
-                .appendQueryParam("page", request.getPage())
-                .appendEnumQueryParam("sortOrder", request.getSortOrder())
-                .appendEnumQueryParam("sortBy", request.getSortBy())
-                .accept("application/json")
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-                .operationUsesDefaultRetries()
-                .handleBody(
-                        com.oracle.bmc.capacitymanagement.model.OccCapacityRequestCollection.class,
-                        ListOccCapacityRequestsInternalResponse.Builder
-                                ::occCapacityRequestCollection)
-                .handleResponseHeaderString(
-                        "opc-request-id",
-                        ListOccCapacityRequestsInternalResponse.Builder::opcRequestId)
-                .handleResponseHeaderString(
-                        "opc-next-page",
-                        ListOccCapacityRequestsInternalResponse.Builder::opcNextPage)
                 .callSync();
     }
 
@@ -1038,44 +808,6 @@ public class CapacityManagementClient extends com.oracle.bmc.http.internal.BaseS
     }
 
     @Override
-    public PatchInternalOccCapacityRequestResponse patchInternalOccCapacityRequest(
-            PatchInternalOccCapacityRequestRequest request) {
-        Objects.requireNonNull(
-                request.getPatchOccCapacityRequestDetails(),
-                "patchOccCapacityRequestDetails is required");
-
-        Validate.notBlank(
-                request.getOccCapacityRequestId(), "occCapacityRequestId must not be blank");
-
-        return clientCall(request, PatchInternalOccCapacityRequestResponse::builder)
-                .logger(LOG, "patchInternalOccCapacityRequest")
-                .serviceDetails(
-                        "CapacityManagement",
-                        "PatchInternalOccCapacityRequest",
-                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccCapacityRequest/PatchInternalOccCapacityRequest")
-                .method(com.oracle.bmc.http.client.Method.PATCH)
-                .requestBuilder(PatchInternalOccCapacityRequestRequest::builder)
-                .basePath("/20231107")
-                .appendPathParam("internal")
-                .appendPathParam("occCapacityRequests")
-                .appendPathParam(request.getOccCapacityRequestId())
-                .accept("application/json")
-                .appendHeader("if-match", request.getIfMatch())
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-                .operationUsesDefaultRetries()
-                .hasBody()
-                .handleBody(
-                        com.oracle.bmc.capacitymanagement.model.OccCapacityRequest.class,
-                        PatchInternalOccCapacityRequestResponse.Builder::occCapacityRequest)
-                .handleResponseHeaderString(
-                        "opc-request-id",
-                        PatchInternalOccCapacityRequestResponse.Builder::opcRequestId)
-                .handleResponseHeaderString(
-                        "etag", PatchInternalOccCapacityRequestResponse.Builder::etag)
-                .callSync();
-    }
-
-    @Override
     public PatchOccCapacityRequestResponse patchOccCapacityRequest(
             PatchOccCapacityRequestRequest request) {
         Objects.requireNonNull(
@@ -1139,46 +871,6 @@ public class CapacityManagementClient extends com.oracle.bmc.http.internal.BaseS
                 .handleResponseHeaderString(
                         "opc-request-id",
                         PublishOccAvailabilityCatalogResponse.Builder::opcRequestId)
-                .callSync();
-    }
-
-    @Override
-    public UpdateInternalOccCapacityRequestResponse updateInternalOccCapacityRequest(
-            UpdateInternalOccCapacityRequestRequest request) {
-        Objects.requireNonNull(
-                request.getUpdateInternalOccCapacityRequestDetails(),
-                "updateInternalOccCapacityRequestDetails is required");
-
-        Validate.notBlank(
-                request.getOccCapacityRequestId(), "occCapacityRequestId must not be blank");
-
-        return clientCall(request, UpdateInternalOccCapacityRequestResponse::builder)
-                .logger(LOG, "updateInternalOccCapacityRequest")
-                .serviceDetails(
-                        "CapacityManagement",
-                        "UpdateInternalOccCapacityRequest",
-                        "https://docs.oracle.com/iaas/api/#/en/occm/20231107/OccCapacityRequest/UpdateInternalOccCapacityRequest")
-                .method(com.oracle.bmc.http.client.Method.PUT)
-                .requestBuilder(UpdateInternalOccCapacityRequestRequest::builder)
-                .basePath("/20231107")
-                .appendPathParam("internal")
-                .appendPathParam("occCapacityRequests")
-                .appendPathParam(request.getOccCapacityRequestId())
-                .accept("application/json")
-                .appendHeader("if-match", request.getIfMatch())
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-                .operationUsesDefaultRetries()
-                .hasBody()
-                .handleBody(
-                        com.oracle.bmc.capacitymanagement.model.OccCapacityRequest.class,
-                        UpdateInternalOccCapacityRequestResponse.Builder::occCapacityRequest)
-                .handleResponseHeaderString(
-                        "etag", UpdateInternalOccCapacityRequestResponse.Builder::etag)
-                .handleResponseHeaderString(
-                        "opc-request-id",
-                        UpdateInternalOccCapacityRequestResponse.Builder::opcRequestId)
-                .handleResponseHeaderInteger(
-                        "retry-after", UpdateInternalOccCapacityRequestResponse.Builder::retryAfter)
                 .callSync();
     }
 

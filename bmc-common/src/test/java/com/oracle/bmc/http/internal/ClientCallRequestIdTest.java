@@ -24,11 +24,9 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.slf4j.Logger;
 
 import static org.junit.Assert.assertEquals;
@@ -43,9 +41,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(ClientCall.class)
 public class ClientCallRequestIdTest {
     private static final String REQUEST_ID_HEADER = "opc-request-id";
 
@@ -57,7 +54,6 @@ public class ClientCallRequestIdTest {
 
     @Before
     public void setUp() {
-        PowerMockito.spy(ClientCall.class);
         when(httpClient.createRequest(any())).thenReturn(httpRequest);
         when(httpRequest.offloadExecutor(any())).thenReturn(httpRequest);
         when(httpRequest.copy()).thenReturn(httpRequest);
@@ -84,54 +80,58 @@ public class ClientCallRequestIdTest {
     @Test
     public void requestIdFailureStillExecutesSynchronousRequestWithoutGeneratedId()
             throws Exception {
-        failRequestIdGeneration();
+        try (MockedStatic<ClientCall> ignored = failRequestIdGeneration()) {
 
-        TestResponse response = call(new TestRequest()).callSync();
+            TestResponse response = call(new TestRequest()).callSync();
 
-        assertEquals(200, response.get__httpStatusCode__());
-        verify(httpRequest).header(REQUEST_ID_HEADER, null);
-        verify(httpRequest).execute();
+            assertEquals(200, response.get__httpStatusCode__());
+            verify(httpRequest).header(REQUEST_ID_HEADER, null);
+            verify(httpRequest).execute();
+        }
     }
 
     @Test
     @SuppressWarnings("unchecked")
     public void requestIdFailureStillCompletesAsynchronousRequest() throws Exception {
-        failRequestIdGeneration();
-        TestRequest request = new TestRequest();
-        AsyncHandler<TestRequest, TestResponse> handler = mock(AsyncHandler.class);
+        try (MockedStatic<ClientCall> ignored = failRequestIdGeneration()) {
+            TestRequest request = new TestRequest();
+            AsyncHandler<TestRequest, TestResponse> handler = mock(AsyncHandler.class);
 
-        TestResponse response = call(request).callAsync(handler).get(5, TimeUnit.SECONDS);
+            TestResponse response = call(request).callAsync(handler).get(5, TimeUnit.SECONDS);
 
-        assertEquals(200, response.get__httpStatusCode__());
-        verify(handler).onSuccess(same(request), same(response));
-        verify(handler, never()).onError(any(), any());
-        verify(httpRequest).execute();
+            assertEquals(200, response.get__httpStatusCode__());
+            verify(handler).onSuccess(same(request), same(response));
+            verify(handler, never()).onError(any(), any());
+            verify(httpRequest).execute();
+        }
     }
 
     @Test
     public void requestIdFailurePreservesCallerHeader() throws Exception {
-        failRequestIdGeneration();
+        try (MockedStatic<ClientCall> ignored = failRequestIdGeneration()) {
 
-        call(new TestRequest()).appendHeader(REQUEST_ID_HEADER, "caller-id").callSync();
+            call(new TestRequest()).appendHeader(REQUEST_ID_HEADER, "caller-id").callSync();
 
-        assertEquals(Collections.singletonList("caller-id"), headers.get(REQUEST_ID_HEADER));
-        verify(httpRequest, never()).header(REQUEST_ID_HEADER, null);
-        verify(httpRequest).execute();
+            assertEquals(Collections.singletonList("caller-id"), headers.get(REQUEST_ID_HEADER));
+            verify(httpRequest, never()).header(REQUEST_ID_HEADER, null);
+            verify(httpRequest).execute();
+        }
     }
 
     @Test
     public void requestIdFailurePreservesInvocationCallbackHeader() throws Exception {
-        failRequestIdGeneration();
-        TestRequest request =
-                TestRequest.builder()
-                        .invocationCallback(r -> r.header(REQUEST_ID_HEADER, "callback-id"))
-                        .build();
+        try (MockedStatic<ClientCall> ignored = failRequestIdGeneration()) {
+            TestRequest request =
+                    TestRequest.builder()
+                            .invocationCallback(r -> r.header(REQUEST_ID_HEADER, "callback-id"))
+                            .build();
 
-        call(request).callSync();
+            call(request).callSync();
 
-        assertEquals(Collections.singletonList("callback-id"), headers.get(REQUEST_ID_HEADER));
-        verify(httpRequest, never()).header(REQUEST_ID_HEADER, null);
-        verify(httpRequest).execute();
+            assertEquals(Collections.singletonList("callback-id"), headers.get(REQUEST_ID_HEADER));
+            verify(httpRequest, never()).header(REQUEST_ID_HEADER, null);
+            verify(httpRequest).execute();
+        }
     }
 
     @Test
@@ -147,37 +147,39 @@ public class ClientCallRequestIdTest {
 
     @Test
     public void invocationCallbackFailureIsNotSwallowedAfterRequestIdFailure() throws Exception {
-        failRequestIdGeneration();
-        IllegalStateException failure = new IllegalStateException("callback failure");
-        TestRequest request =
-                TestRequest.builder()
-                        .invocationCallback(
-                                r -> {
-                                    throw failure;
-                                })
-                        .build();
+        try (MockedStatic<ClientCall> ignored = failRequestIdGeneration()) {
+            IllegalStateException failure = new IllegalStateException("callback failure");
+            TestRequest request =
+                    TestRequest.builder()
+                            .invocationCallback(
+                                    r -> {
+                                        throw failure;
+                                    })
+                            .build();
 
-        BmcException thrown = assertThrows(BmcException.class, () -> call(request).callSync());
+            BmcException thrown = assertThrows(BmcException.class, () -> call(request).callSync());
 
-        assertCausedBy(failure, thrown);
-        verify(httpRequest, never()).execute();
+            assertCausedBy(failure, thrown);
+            verify(httpRequest, never()).execute();
+        }
     }
 
     @Test
     public void transportFailureIsNotSwallowedAfterRequestIdFailure() throws Exception {
-        failRequestIdGeneration();
-        IllegalStateException failure = new IllegalStateException("transport failure");
-        CompletableFuture<HttpResponse> failed = new CompletableFuture<>();
-        failed.completeExceptionally(failure);
-        when(httpRequest.execute()).thenReturn(failed);
+        try (MockedStatic<ClientCall> ignored = failRequestIdGeneration()) {
+            IllegalStateException failure = new IllegalStateException("transport failure");
+            CompletableFuture<HttpResponse> failed = new CompletableFuture<>();
+            failed.completeExceptionally(failure);
+            when(httpRequest.execute()).thenReturn(failed);
 
-        ExecutionException thrown =
-                assertThrows(
-                        ExecutionException.class,
-                        () -> call(new TestRequest()).callAsync(null).get(5, TimeUnit.SECONDS));
+            ExecutionException thrown =
+                    assertThrows(
+                            ExecutionException.class,
+                            () -> call(new TestRequest()).callAsync(null).get(5, TimeUnit.SECONDS));
 
-        assertCausedBy(failure, thrown);
-        verify(httpRequest).execute();
+            assertCausedBy(failure, thrown);
+            verify(httpRequest).execute();
+        }
     }
 
     private ClientCall<TestRequest, TestResponse, TestResponse.Builder> call(TestRequest request) {
@@ -187,9 +189,13 @@ public class ClientCallRequestIdTest {
                 .method(Method.GET);
     }
 
-    private void failRequestIdGeneration() throws Exception {
-        PowerMockito.doThrow(new ProviderException("RNG unavailable"))
-                .when(ClientCall.class, "generateRequestId");
+    private MockedStatic<ClientCall> failRequestIdGeneration() {
+        MockedStatic<ClientCall> clientCalls =
+                Mockito.mockStatic(ClientCall.class, CALLS_REAL_METHODS);
+        clientCalls
+                .when(ClientCall::generateRequestId)
+                .thenThrow(new ProviderException("RNG unavailable"));
+        return clientCalls;
     }
 
     private static void assertCausedBy(Throwable expected, Throwable actual) {

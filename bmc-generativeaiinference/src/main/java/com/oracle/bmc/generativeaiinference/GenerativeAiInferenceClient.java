@@ -114,6 +114,9 @@ public class GenerativeAiInferenceClient extends com.oracle.bmc.http.internal.Ba
                 .accept("application/json")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .operationUsesDefaultRetries()
                 .hasBody()
                 .handleBody(
@@ -146,6 +149,9 @@ public class GenerativeAiInferenceClient extends com.oracle.bmc.http.internal.Ba
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
                 .appendHeader("opc-guardrail-metadata", request.getOpcGuardrailMetadata())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .operationUsesDefaultRetries()
                 .hasBody()
                 .handleBody(
@@ -180,6 +186,9 @@ public class GenerativeAiInferenceClient extends com.oracle.bmc.http.internal.Ba
                 .accept("application/json")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .operationUsesDefaultRetries()
                 .hasBody()
                 .handleBody(
@@ -285,6 +294,9 @@ public class GenerativeAiInferenceClient extends com.oracle.bmc.http.internal.Ba
                 .accept("application/json")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .operationUsesDefaultRetries()
                 .hasBody()
                 .handleBody(

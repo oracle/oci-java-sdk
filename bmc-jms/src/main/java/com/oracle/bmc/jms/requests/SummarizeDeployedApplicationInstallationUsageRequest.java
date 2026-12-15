@@ -77,6 +77,13 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
     public String getApplicationName() {
         return applicationName;
     }
+    /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+    private java.util.List<String> labelsContains;
+
+    /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+    public java.util.List<String> getLabelsContains() {
+        return labelsContains;
+    }
     /** Filter the list with application source path contains the given value. */
     private String applicationSourcePathContains;
 
@@ -287,6 +294,31 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
             return this;
         }
 
+        /** Filter results with labels containing the given value. Multiple values are OR-ed. */
+        private java.util.List<String> labelsContains = null;
+
+        /**
+         * Filter results with labels containing the given value. Multiple values are OR-ed.
+         *
+         * @param labelsContains the value to set
+         * @return this builder instance
+         */
+        public Builder labelsContains(java.util.List<String> labelsContains) {
+            this.labelsContains = labelsContains;
+            return this;
+        }
+
+        /**
+         * Singular setter. Filter results with labels containing the given value. Multiple values
+         * are OR-ed.
+         *
+         * @param singularValue the singular value to set
+         * @return this builder instance
+         */
+        public Builder labelsContains(String singularValue) {
+            return this.labelsContains(java.util.Arrays.asList(singularValue));
+        }
+
         /** Filter the list with application source path contains the given value. */
         private String applicationSourcePathContains = null;
 
@@ -468,6 +500,7 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
             applicationKey(o.getApplicationKey());
             applicationNameContains(o.getApplicationNameContains());
             applicationName(o.getApplicationName());
+            labelsContains(o.getLabelsContains());
             applicationSourcePathContains(o.getApplicationSourcePathContains());
             libraryKey(o.getLibraryKey());
             timeStart(o.getTimeStart());
@@ -524,6 +557,7 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
             request.applicationKey = applicationKey;
             request.applicationNameContains = applicationNameContains;
             request.applicationName = applicationName;
+            request.labelsContains = labelsContains;
             request.applicationSourcePathContains = applicationSourcePathContains;
             request.libraryKey = libraryKey;
             request.timeStart = timeStart;
@@ -536,8 +570,9 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
             return request;
             // new SummarizeDeployedApplicationInstallationUsageRequest(fleetId, serverKey,
             // serverInstanceKey, managedInstanceId, applicationInstallationKey, applicationKey,
-            // applicationNameContains, applicationName, applicationSourcePathContains, libraryKey,
-            // timeStart, timeEnd, limit, page, sortOrder, sortBy, opcRequestId);
+            // applicationNameContains, applicationName, labelsContains,
+            // applicationSourcePathContains, libraryKey, timeStart, timeEnd, limit, page,
+            // sortOrder, sortBy, opcRequestId);
         }
     }
 
@@ -556,6 +591,7 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
                 .applicationKey(applicationKey)
                 .applicationNameContains(applicationNameContains)
                 .applicationName(applicationName)
+                .labelsContains(labelsContains)
                 .applicationSourcePathContains(applicationSourcePathContains)
                 .libraryKey(libraryKey)
                 .timeStart(timeStart)
@@ -590,6 +626,7 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
         sb.append(",applicationKey=").append(String.valueOf(this.applicationKey));
         sb.append(",applicationNameContains=").append(String.valueOf(this.applicationNameContains));
         sb.append(",applicationName=").append(String.valueOf(this.applicationName));
+        sb.append(",labelsContains=").append(String.valueOf(this.labelsContains));
         sb.append(",applicationSourcePathContains=")
                 .append(String.valueOf(this.applicationSourcePathContains));
         sb.append(",libraryKey=").append(String.valueOf(this.libraryKey));
@@ -626,6 +663,7 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
                 && java.util.Objects.equals(
                         this.applicationNameContains, other.applicationNameContains)
                 && java.util.Objects.equals(this.applicationName, other.applicationName)
+                && java.util.Objects.equals(this.labelsContains, other.labelsContains)
                 && java.util.Objects.equals(
                         this.applicationSourcePathContains, other.applicationSourcePathContains)
                 && java.util.Objects.equals(this.libraryKey, other.libraryKey)
@@ -666,6 +704,9 @@ public class SummarizeDeployedApplicationInstallationUsageRequest
         result =
                 (result * PRIME)
                         + (this.applicationName == null ? 43 : this.applicationName.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.labelsContains == null ? 43 : this.labelsContains.hashCode());
         result =
                 (result * PRIME)
                         + (this.applicationSourcePathContains == null

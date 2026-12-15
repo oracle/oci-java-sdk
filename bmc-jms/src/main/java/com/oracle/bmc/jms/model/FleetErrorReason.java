@@ -9,6 +9,7 @@ package com.oracle.bmc.jms.model;
 public enum FleetErrorReason implements com.oracle.bmc.http.internal.BmcEnum {
     NoManagedInstances("NO_MANAGED_INSTANCES"),
     InventoryLog("INVENTORY_LOG"),
+    GenericError("GENERIC_ERROR"),
 
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
