@@ -33,7 +33,9 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
             com.oracle.bmc.Services.serviceBuilder()
                     .serviceName(OciCacheUserClient.class.getName())
                     .serviceEndpointPrefix("")
-                    .serviceEndpointTemplate("https://redis.{region}.oci.{secondLevelDomain}")
+                    .serviceEndpointTemplate(
+                            "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}")
+                    .endpointServiceName("redis")
                     .build();
 
     private static final org.slf4j.Logger LOG =
@@ -109,12 +111,16 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
                 request.getChangeOciCacheUserCompartmentDetails(),
                 "changeOciCacheUserCompartmentDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheUserId", request.getOciCacheUserId());
+
         return clientCall(request, ChangeOciCacheUserCompartmentResponse::builder)
                 .logger(LOG, "changeOciCacheUserCompartment")
                 .serviceDetails(
                         "OciCacheUser",
                         "ChangeOciCacheUserCompartment",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheUser/ChangeOciCacheUserCompartment")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ChangeOciCacheUserCompartmentRequest::builder)
                 .basePath("/20220315")
@@ -145,12 +151,15 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
         Objects.requireNonNull(
                 request.getCreateOciCacheUserDetails(), "createOciCacheUserDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, CreateOciCacheUserResponse::builder)
                 .logger(LOG, "createOciCacheUser")
                 .serviceDetails(
                         "OciCacheUser",
                         "CreateOciCacheUser",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/CreateOciCacheUserDetails/CreateOciCacheUser")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(CreateOciCacheUserRequest::builder)
                 .basePath("/20220315")
@@ -179,12 +188,16 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getOciCacheUserId(), "ociCacheUserId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheUserId", request.getOciCacheUserId());
+
         return clientCall(request, DeleteOciCacheUserResponse::builder)
                 .logger(LOG, "deleteOciCacheUser")
                 .serviceDetails(
                         "OciCacheUser",
                         "DeleteOciCacheUser",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheUser/DeleteOciCacheUser")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.DELETE)
                 .requestBuilder(DeleteOciCacheUserRequest::builder)
                 .basePath("/20220315")
@@ -209,12 +222,16 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getOciCacheUserId(), "ociCacheUserId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheUserId", request.getOciCacheUserId());
+
         return clientCall(request, GetOciCacheUserResponse::builder)
                 .logger(LOG, "getOciCacheUser")
                 .serviceDetails(
                         "OciCacheUser",
                         "GetOciCacheUser",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheUser/GetOciCacheUser")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(GetOciCacheUserRequest::builder)
                 .basePath("/20220315")
@@ -240,12 +257,16 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getOciCacheUserId(), "ociCacheUserId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheUserId", request.getOciCacheUserId());
+
         return clientCall(request, ListAttachedRedisClustersResponse::builder)
                 .logger(LOG, "listAttachedRedisClusters")
                 .serviceDetails(
                         "OciCacheUser",
                         "ListAttachedRedisClusters",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/AttachedOciCacheCluster/ListAttachedRedisClusters")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ListAttachedRedisClustersRequest::builder)
                 .basePath("/20220315")
@@ -278,12 +299,15 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
                             ListOciCacheUsersRequest, ListOciCacheUsersResponse>
                     handler) {
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, ListOciCacheUsersResponse::builder)
                 .logger(LOG, "listOciCacheUsers")
                 .serviceDetails(
                         "OciCacheUser",
                         "ListOciCacheUsers",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheUserSummary/ListOciCacheUsers")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListOciCacheUsersRequest::builder)
                 .basePath("/20220315")
@@ -318,12 +342,16 @@ public class OciCacheUserAsyncClient extends com.oracle.bmc.http.internal.BaseAs
         Objects.requireNonNull(
                 request.getUpdateOciCacheUserDetails(), "updateOciCacheUserDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("ociCacheUserId", request.getOciCacheUserId());
+
         return clientCall(request, UpdateOciCacheUserResponse::builder)
                 .logger(LOG, "updateOciCacheUser")
                 .serviceDetails(
                         "OciCacheUser",
                         "UpdateOciCacheUser",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheUser/UpdateOciCacheUser")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.PUT)
                 .requestBuilder(UpdateOciCacheUserRequest::builder)
                 .basePath("/20220315")

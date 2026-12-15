@@ -34,7 +34,9 @@ public class OciCacheDefaultConfigSetAsyncClient
             com.oracle.bmc.Services.serviceBuilder()
                     .serviceName(OciCacheDefaultConfigSetClient.class.getName())
                     .serviceEndpointPrefix("")
-                    .serviceEndpointTemplate("https://redis.{region}.oci.{secondLevelDomain}")
+                    .serviceEndpointTemplate(
+                            "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}")
+                    .endpointServiceName("redis")
                     .build();
 
     private static final org.slf4j.Logger LOG =
@@ -111,12 +113,18 @@ public class OciCacheDefaultConfigSetAsyncClient
                 request.getOciCacheDefaultConfigSetId(),
                 "ociCacheDefaultConfigSetId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("compartmentId", request.getCompartmentId());
+        requiredParametersMap.put(
+                "ociCacheDefaultConfigSetId", request.getOciCacheDefaultConfigSetId());
+
         return clientCall(request, GetOciCacheDefaultConfigSetResponse::builder)
                 .logger(LOG, "getOciCacheDefaultConfigSet")
                 .serviceDetails(
                         "OciCacheDefaultConfigSet",
                         "GetOciCacheDefaultConfigSet",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheDefaultConfigSet/GetOciCacheDefaultConfigSet")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(GetOciCacheDefaultConfigSetRequest::builder)
                 .basePath("/20220315")
@@ -145,12 +153,16 @@ public class OciCacheDefaultConfigSetAsyncClient
                             handler) {
         Objects.requireNonNull(request.getCompartmentId(), "compartmentId is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("compartmentId", request.getCompartmentId());
+
         return clientCall(request, ListOciCacheDefaultConfigSetsResponse::builder)
                 .logger(LOG, "listOciCacheDefaultConfigSets")
                 .serviceDetails(
                         "OciCacheDefaultConfigSet",
                         "ListOciCacheDefaultConfigSets",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/OciCacheDefaultConfigSetSummary/ListOciCacheDefaultConfigSets")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListOciCacheDefaultConfigSetsRequest::builder)
                 .basePath("/20220315")

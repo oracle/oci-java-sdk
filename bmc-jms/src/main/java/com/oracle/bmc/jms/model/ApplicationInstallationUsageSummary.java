@@ -35,6 +35,8 @@ public final class ApplicationInstallationUsageSummary
         "applicationKey",
         "displayName",
         "applicationType",
+        "jmsAssignedName",
+        "labels",
         "installationPath",
         "fullClassPath",
         "operatingSystems",
@@ -53,6 +55,8 @@ public final class ApplicationInstallationUsageSummary
             String applicationKey,
             String displayName,
             String applicationType,
+            String jmsAssignedName,
+            java.util.List<ApplicationLabel> labels,
             String installationPath,
             java.util.List<String> fullClassPath,
             java.util.List<OperatingSystem> operatingSystems,
@@ -70,6 +74,8 @@ public final class ApplicationInstallationUsageSummary
         this.applicationKey = applicationKey;
         this.displayName = displayName;
         this.applicationType = applicationType;
+        this.jmsAssignedName = jmsAssignedName;
+        this.labels = labels;
         this.installationPath = installationPath;
         this.fullClassPath = fullClassPath;
         this.operatingSystems = operatingSystems;
@@ -150,6 +156,36 @@ public final class ApplicationInstallationUsageSummary
             this.__explicitlySet__.add("applicationType");
             return this;
         }
+        /** The JMS assigned name for a well-known application. */
+        @com.fasterxml.jackson.annotation.JsonProperty("jmsAssignedName")
+        private String jmsAssignedName;
+
+        /**
+         * The JMS assigned name for a well-known application.
+         *
+         * @param jmsAssignedName the value to set
+         * @return this builder
+         */
+        public Builder jmsAssignedName(String jmsAssignedName) {
+            this.jmsAssignedName = jmsAssignedName;
+            this.__explicitlySet__.add("jmsAssignedName");
+            return this;
+        }
+        /** The labels assigned to the application installation, ordered by name. */
+        @com.fasterxml.jackson.annotation.JsonProperty("labels")
+        private java.util.List<ApplicationLabel> labels;
+
+        /**
+         * The labels assigned to the application installation, ordered by name.
+         *
+         * @param labels the value to set
+         * @return this builder
+         */
+        public Builder labels(java.util.List<ApplicationLabel> labels) {
+            this.labels = labels;
+            this.__explicitlySet__.add("labels");
+            return this;
+        }
         /** The full path on which the application installation was detected. */
         @com.fasterxml.jackson.annotation.JsonProperty("installationPath")
         private String installationPath;
@@ -199,12 +235,12 @@ public final class ApplicationInstallationUsageSummary
             this.__explicitlySet__.add("operatingSystems");
             return this;
         }
-        /** The approximate count of installations running this application. */
+        /** The approximate count of installations running this application in the last 24 hours. */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateInstallationCount")
         private Integer approximateInstallationCount;
 
         /**
-         * The approximate count of installations running this application.
+         * The approximate count of installations running this application in the last 24 hours.
          *
          * @param approximateInstallationCount the value to set
          * @return this builder
@@ -214,12 +250,12 @@ public final class ApplicationInstallationUsageSummary
             this.__explicitlySet__.add("approximateInstallationCount");
             return this;
         }
-        /** The approximate count of Java Runtimes running this application. */
+        /** The approximate count of Java Runtimes running this application in the last 24 hours. */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateJreCount")
         private Integer approximateJreCount;
 
         /**
-         * The approximate count of Java Runtimes running this application.
+         * The approximate count of Java Runtimes running this application in the last 24 hours.
          *
          * @param approximateJreCount the value to set
          * @return this builder
@@ -229,12 +265,16 @@ public final class ApplicationInstallationUsageSummary
             this.__explicitlySet__.add("approximateJreCount");
             return this;
         }
-        /** The approximate count of managed instances reporting this application. */
+        /**
+         * The approximate count of managed instances reporting this application in the last 24
+         * hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
         private Integer approximateManagedInstanceCount;
 
         /**
-         * The approximate count of managed instances reporting this application.
+         * The approximate count of managed instances reporting this application in the last 24
+         * hours.
          *
          * @param approximateManagedInstanceCount the value to set
          * @return this builder
@@ -244,12 +284,12 @@ public final class ApplicationInstallationUsageSummary
             this.__explicitlySet__.add("approximateManagedInstanceCount");
             return this;
         }
-        /** The approximate count of libraries in this application. */
+        /** The approximate count of libraries in this application in the last 24 hours. */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryCount")
         private Integer approximateLibraryCount;
 
         /**
-         * The approximate count of libraries in this application.
+         * The approximate count of libraries in this application in the last 24 hours.
          *
          * @param approximateLibraryCount the value to set
          * @return this builder
@@ -369,6 +409,8 @@ public final class ApplicationInstallationUsageSummary
                             this.applicationKey,
                             this.displayName,
                             this.applicationType,
+                            this.jmsAssignedName,
+                            this.labels,
                             this.installationPath,
                             this.fullClassPath,
                             this.operatingSystems,
@@ -400,6 +442,12 @@ public final class ApplicationInstallationUsageSummary
             }
             if (model.wasPropertyExplicitlySet("applicationType")) {
                 this.applicationType(model.getApplicationType());
+            }
+            if (model.wasPropertyExplicitlySet("jmsAssignedName")) {
+                this.jmsAssignedName(model.getJmsAssignedName());
+            }
+            if (model.wasPropertyExplicitlySet("labels")) {
+                this.labels(model.getLabels());
             }
             if (model.wasPropertyExplicitlySet("installationPath")) {
                 this.installationPath(model.getInstallationPath());
@@ -506,6 +554,32 @@ public final class ApplicationInstallationUsageSummary
         return applicationType;
     }
 
+    /** The JMS assigned name for a well-known application. */
+    @com.fasterxml.jackson.annotation.JsonProperty("jmsAssignedName")
+    private final String jmsAssignedName;
+
+    /**
+     * The JMS assigned name for a well-known application.
+     *
+     * @return the value
+     */
+    public String getJmsAssignedName() {
+        return jmsAssignedName;
+    }
+
+    /** The labels assigned to the application installation, ordered by name. */
+    @com.fasterxml.jackson.annotation.JsonProperty("labels")
+    private final java.util.List<ApplicationLabel> labels;
+
+    /**
+     * The labels assigned to the application installation, ordered by name.
+     *
+     * @return the value
+     */
+    public java.util.List<ApplicationLabel> getLabels() {
+        return labels;
+    }
+
     /** The full path on which the application installation was detected. */
     @com.fasterxml.jackson.annotation.JsonProperty("installationPath")
     private final String installationPath;
@@ -549,12 +623,12 @@ public final class ApplicationInstallationUsageSummary
         return operatingSystems;
     }
 
-    /** The approximate count of installations running this application. */
+    /** The approximate count of installations running this application in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateInstallationCount")
     private final Integer approximateInstallationCount;
 
     /**
-     * The approximate count of installations running this application.
+     * The approximate count of installations running this application in the last 24 hours.
      *
      * @return the value
      */
@@ -562,12 +636,12 @@ public final class ApplicationInstallationUsageSummary
         return approximateInstallationCount;
     }
 
-    /** The approximate count of Java Runtimes running this application. */
+    /** The approximate count of Java Runtimes running this application in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateJreCount")
     private final Integer approximateJreCount;
 
     /**
-     * The approximate count of Java Runtimes running this application.
+     * The approximate count of Java Runtimes running this application in the last 24 hours.
      *
      * @return the value
      */
@@ -575,12 +649,14 @@ public final class ApplicationInstallationUsageSummary
         return approximateJreCount;
     }
 
-    /** The approximate count of managed instances reporting this application. */
+    /**
+     * The approximate count of managed instances reporting this application in the last 24 hours.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
     private final Integer approximateManagedInstanceCount;
 
     /**
-     * The approximate count of managed instances reporting this application.
+     * The approximate count of managed instances reporting this application in the last 24 hours.
      *
      * @return the value
      */
@@ -588,12 +664,12 @@ public final class ApplicationInstallationUsageSummary
         return approximateManagedInstanceCount;
     }
 
-    /** The approximate count of libraries in this application. */
+    /** The approximate count of libraries in this application in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryCount")
     private final Integer approximateLibraryCount;
 
     /**
-     * The approximate count of libraries in this application.
+     * The approximate count of libraries in this application in the last 24 hours.
      *
      * @return the value
      */
@@ -710,6 +786,8 @@ public final class ApplicationInstallationUsageSummary
         sb.append(", applicationKey=").append(String.valueOf(this.applicationKey));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", applicationType=").append(String.valueOf(this.applicationType));
+        sb.append(", jmsAssignedName=").append(String.valueOf(this.jmsAssignedName));
+        sb.append(", labels=").append(String.valueOf(this.labels));
         sb.append(", installationPath=").append(String.valueOf(this.installationPath));
         sb.append(", fullClassPath=").append(String.valueOf(this.fullClassPath));
         sb.append(", operatingSystems=").append(String.valueOf(this.operatingSystems));
@@ -744,6 +822,8 @@ public final class ApplicationInstallationUsageSummary
                 && java.util.Objects.equals(this.applicationKey, other.applicationKey)
                 && java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.applicationType, other.applicationType)
+                && java.util.Objects.equals(this.jmsAssignedName, other.jmsAssignedName)
+                && java.util.Objects.equals(this.labels, other.labels)
                 && java.util.Objects.equals(this.installationPath, other.installationPath)
                 && java.util.Objects.equals(this.fullClassPath, other.fullClassPath)
                 && java.util.Objects.equals(this.operatingSystems, other.operatingSystems)
@@ -778,6 +858,10 @@ public final class ApplicationInstallationUsageSummary
         result =
                 (result * PRIME)
                         + (this.applicationType == null ? 43 : this.applicationType.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.jmsAssignedName == null ? 43 : this.jmsAssignedName.hashCode());
+        result = (result * PRIME) + (this.labels == null ? 43 : this.labels.hashCode());
         result =
                 (result * PRIME)
                         + (this.installationPath == null ? 43 : this.installationPath.hashCode());

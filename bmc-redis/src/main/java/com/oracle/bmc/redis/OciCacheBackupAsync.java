@@ -10,7 +10,11 @@ import com.oracle.bmc.redis.responses.*;
 /**
  * Use the OCI Cache API to create and manage clusters. A cluster is a memory-based storage
  * solution. For more information, see [OCI
- * Cache](https://docs.oracle.com/iaas/Content/ocicache/home.htm).
+ * Cache](https://docs.oracle.com/iaas/Content/ocicache/home.htm). The OCI Cache API provides both
+ * IPv4-only and dual-stack (IPv4 and IPv6) endpoints. By default, OCI-published SDKs and the CLIs
+ * use IPv4-only endpoints. Use a dual-stack endpoint to connect over IPv4 or IPv6 while remaining
+ * compatible with IPv4-only endpoints. Dual-stack endpoints use the following format: {@code
+ * https://{service}.{region}.ds.oci.{secondLevelDomain}}.
  */
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20220315")
 public interface OciCacheBackupAsync extends AutoCloseable {
@@ -62,6 +66,16 @@ public interface OciCacheBackupAsync extends AutoCloseable {
      *     template
      */
     void useRealmSpecificEndpointTemplate(boolean realmSpecificEndpointTemplateEnabled);
+
+    /**
+     * Determines whether dual stack endpoint should be used or not. Set
+     * dualStackEndpointTemplateEnabled to "true" if the user wants to enable use of dual stack
+     * endpoint template. Default value is "false"
+     *
+     * @param dualStackEndpointTemplateEnabled flag to enable the use of dual stack endpoint
+     *     template
+     */
+    void enableDualStackEndpoints(boolean dualStackEndpointTemplateEnabled);
 
     /**
      * Moves an OCI Cache Backup resource from one compartment identifier to another. When provided,

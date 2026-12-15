@@ -8,23 +8,16 @@ import static org.junit.Assert.assertEquals;
 
 import com.oracle.bmc.ConfigFileReader;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.Mockito;
 
 import java.io.IOException;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({ConfigFileReader.class})
 public class ConfigFileDelegationTokenUtilsTest {
 
     @Test
     public void loadDelegationTokenStringFromDelegationFileTest() throws IOException {
-        PowerMockito.mockStatic(ConfigFileReader.class);
-        ConfigFileReader.ConfigFile configFile =
-                PowerMockito.mock(ConfigFileReader.ConfigFile.class);
-        PowerMockito.when(configFile.get("delegation_token_file"))
+        ConfigFileReader.ConfigFile configFile = Mockito.mock(ConfigFileReader.ConfigFile.class);
+        Mockito.when(configFile.get("delegation_token_file"))
                 .thenReturn("src/test/resources/unit_test_delegation_token_file");
 
         assertEquals(
@@ -34,10 +27,8 @@ public class ConfigFileDelegationTokenUtilsTest {
 
     @Test
     public void loadEmptyStringFromNonExistingDelegationTokenFileTest() throws IOException {
-        PowerMockito.mockStatic(ConfigFileReader.class);
-        ConfigFileReader.ConfigFile configFile =
-                PowerMockito.mock(ConfigFileReader.ConfigFile.class);
-        PowerMockito.when(configFile.get("delegation_token_file"))
+        ConfigFileReader.ConfigFile configFile = Mockito.mock(ConfigFileReader.ConfigFile.class);
+        Mockito.when(configFile.get("delegation_token_file"))
                 .thenReturn("src/test/resources/unit_test_delegation_file_does_not_exist");
 
         assertEquals(ConfigFileDelegationTokenUtils.parseAndGetToken(configFile), "");

@@ -264,57 +264,6 @@ public interface CapacityManagement extends AutoCloseable {
     GetOccCustomerGroupResponse getOccCustomerGroup(GetOccCustomerGroupRequest request);
 
     /**
-     * Lists an overview of all resources in that namespace in a given time interval.
-     *
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs. This operation uses
-     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
-     *     provided. The specifics of the default retry strategy are described here
-     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     *     <p><b>Example: </b>Click <a
-     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/ListInternalNamespaceOccOverviewsExample.java.html"
-     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
-     *     ListInternalNamespaceOccOverviews API.
-     */
-    ListInternalNamespaceOccOverviewsResponse listInternalNamespaceOccOverviews(
-            ListInternalNamespaceOccOverviewsRequest request);
-
-    /**
-     * List details about a given occHandoverResourceBlock.
-     *
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs. This operation uses
-     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
-     *     provided. The specifics of the default retry strategy are described here
-     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     *     <p><b>Example: </b>Click <a
-     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/ListInternalOccHandoverResourceBlockDetailsExample.java.html"
-     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
-     *     ListInternalOccHandoverResourceBlockDetails API.
-     */
-    ListInternalOccHandoverResourceBlockDetailsResponse listInternalOccHandoverResourceBlockDetails(
-            ListInternalOccHandoverResourceBlockDetailsRequest request);
-
-    /**
-     * List Occ Handover Resource blocks.
-     *
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs. This operation uses
-     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
-     *     provided. The specifics of the default retry strategy are described here
-     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     *     <p><b>Example: </b>Click <a
-     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/ListInternalOccHandoverResourceBlocksExample.java.html"
-     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
-     *     ListInternalOccHandoverResourceBlocks API.
-     */
-    ListInternalOccHandoverResourceBlocksResponse listInternalOccHandoverResourceBlocks(
-            ListInternalOccHandoverResourceBlocksRequest request);
-
-    /**
      * Lists availabilities for a particular availability catalog.
      *
      * @param request The request object containing the details to send
@@ -348,23 +297,6 @@ public interface CapacityManagement extends AutoCloseable {
             ListOccAvailabilityCatalogsRequest request);
 
     /**
-     * An internal api to list availability catalogs.
-     *
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs. This operation uses
-     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
-     *     provided. The specifics of the default retry strategy are described here
-     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     *     <p><b>Example: </b>Click <a
-     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/ListOccAvailabilityCatalogsInternalExample.java.html"
-     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
-     *     ListOccAvailabilityCatalogsInternal API.
-     */
-    ListOccAvailabilityCatalogsInternalResponse listOccAvailabilityCatalogsInternal(
-            ListOccAvailabilityCatalogsInternalRequest request);
-
-    /**
      * Lists all capacity requests.
      *
      * @param request The request object containing the details to send
@@ -379,23 +311,6 @@ public interface CapacityManagement extends AutoCloseable {
      *     ListOccCapacityRequests API.
      */
     ListOccCapacityRequestsResponse listOccCapacityRequests(ListOccCapacityRequestsRequest request);
-
-    /**
-     * An internal api to list all capacity requests.
-     *
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs. This operation uses
-     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
-     *     provided. The specifics of the default retry strategy are described here
-     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     *     <p><b>Example: </b>Click <a
-     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/ListOccCapacityRequestsInternalExample.java.html"
-     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
-     *     ListOccCapacityRequestsInternal API.
-     */
-    ListOccCapacityRequestsInternalResponse listOccCapacityRequestsInternal(
-            ListOccCapacityRequestsInternalRequest request);
 
     /**
      * Lists all the customer groups.
@@ -473,23 +388,6 @@ public interface CapacityManagement extends AutoCloseable {
      *     provided. The specifics of the default retry strategy are described here
      *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
      *     <p><b>Example: </b>Click <a
-     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/PatchInternalOccCapacityRequestExample.java.html"
-     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
-     *     PatchInternalOccCapacityRequest API.
-     */
-    PatchInternalOccCapacityRequestResponse patchInternalOccCapacityRequest(
-            PatchInternalOccCapacityRequestRequest request);
-
-    /**
-     * Updates the OccCapacityRequest by evaluating a sequence of instructions.
-     *
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs. This operation uses
-     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
-     *     provided. The specifics of the default retry strategy are described here
-     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     *     <p><b>Example: </b>Click <a
      *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/PatchOccCapacityRequestExample.java.html"
      *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
      *     PatchOccCapacityRequest API.
@@ -513,24 +411,6 @@ public interface CapacityManagement extends AutoCloseable {
      */
     PublishOccAvailabilityCatalogResponse publishOccAvailabilityCatalog(
             PublishOccAvailabilityCatalogRequest request);
-
-    /**
-     * The internal api to update the capacity request. This api will be used by operators for
-     * updating the capacity request to either completed, resubmitted or rejected.
-     *
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs. This operation uses
-     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
-     *     provided. The specifics of the default retry strategy are described here
-     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     *     <p><b>Example: </b>Click <a
-     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/capacitymanagement/UpdateInternalOccCapacityRequestExample.java.html"
-     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
-     *     UpdateInternalOccCapacityRequest API.
-     */
-    UpdateInternalOccCapacityRequestResponse updateInternalOccCapacityRequest(
-            UpdateInternalOccCapacityRequestRequest request);
 
     /**
      * The request to update the availability catalog. Currently only freeform tags can be updated

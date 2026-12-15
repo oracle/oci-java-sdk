@@ -306,12 +306,16 @@ public final class JavaServerInstanceUsage
             this.__explicitlySet__.add("jvmSecurityStatus");
             return this;
         }
-        /** The approximate count of deployed applications in the Java Server instance. */
+        /**
+         * The approximate count of deployed applications in the Java Server instance in the last 24
+         * hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateDeployedApplicationCount")
         private Integer approximateDeployedApplicationCount;
 
         /**
-         * The approximate count of deployed applications in the Java Server instance.
+         * The approximate count of deployed applications in the Java Server instance in the last 24
+         * hours.
          *
          * @param approximateDeployedApplicationCount the value to set
          * @return this builder
@@ -701,12 +705,16 @@ public final class JavaServerInstanceUsage
         return jvmSecurityStatus;
     }
 
-    /** The approximate count of deployed applications in the Java Server instance. */
+    /**
+     * The approximate count of deployed applications in the Java Server instance in the last 24
+     * hours.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateDeployedApplicationCount")
     private final Integer approximateDeployedApplicationCount;
 
     /**
-     * The approximate count of deployed applications in the Java Server instance.
+     * The approximate count of deployed applications in the Java Server instance in the last 24
+     * hours.
      *
      * @return the value
      */

@@ -159,17 +159,17 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             return this;
         }
         /**
-         * The approximate count of all unique Java Runtimes in the Fleet in the past seven days.
-         * This metric is provided on a best-effort manner, and isn't taken into account when
-         * computing the resource ETag.
+         * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This
+         * metric is provided on a best-effort manner, and isn't taken into account when computing
+         * the resource ETag.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateJreCount")
         private Integer approximateJreCount;
 
         /**
-         * The approximate count of all unique Java Runtimes in the Fleet in the past seven days.
-         * This metric is provided on a best-effort manner, and isn't taken into account when
-         * computing the resource ETag.
+         * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This
+         * metric is provided on a best-effort manner, and isn't taken into account when computing
+         * the resource ETag.
          *
          * @param approximateJreCount the value to set
          * @return this builder
@@ -180,16 +180,16 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             return this;
         }
         /**
-         * The approximate count of all unique Java installations in the Fleet in the past seven
-         * days. This metric is provided on a best-effort manner, and isn't taken into account when
+         * The approximate count of all unique Java installations in the Fleet in the last 24 hours.
+         * This metric is provided on a best-effort manner, and isn't taken into account when
          * computing the resource ETag.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateInstallationCount")
         private Integer approximateInstallationCount;
 
         /**
-         * The approximate count of all unique Java installations in the Fleet in the past seven
-         * days. This metric is provided on a best-effort manner, and isn't taken into account when
+         * The approximate count of all unique Java installations in the Fleet in the last 24 hours.
+         * This metric is provided on a best-effort manner, and isn't taken into account when
          * computing the resource ETag.
          *
          * @param approximateInstallationCount the value to set
@@ -201,17 +201,17 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             return this;
         }
         /**
-         * The approximate count of all unique applications in the Fleet in the past seven days.
-         * This metric is provided on a best-effort manner, and isn't taken into account when
-         * computing the resource ETag.
+         * The approximate count of all unique applications in the Fleet in the last 24 hours. This
+         * metric is provided on a best-effort manner, and isn't taken into account when computing
+         * the resource ETag.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
         private Integer approximateApplicationCount;
 
         /**
-         * The approximate count of all unique applications in the Fleet in the past seven days.
-         * This metric is provided on a best-effort manner, and isn't taken into account when
-         * computing the resource ETag.
+         * The approximate count of all unique applications in the Fleet in the last 24 hours. This
+         * metric is provided on a best-effort manner, and isn't taken into account when computing
+         * the resource ETag.
          *
          * @param approximateApplicationCount the value to set
          * @return this builder
@@ -222,16 +222,16 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             return this;
         }
         /**
-         * The approximate count of all unique managed instances in the Fleet in the past seven
-         * days. This metric is provided on a best-effort manner, and isn't taken into account when
+         * The approximate count of all unique managed instances in the Fleet in the last 24 hours.
+         * This metric is provided on a best-effort manner, and isn't taken into account when
          * computing the resource ETag.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
         private Integer approximateManagedInstanceCount;
 
         /**
-         * The approximate count of all unique managed instances in the Fleet in the past seven
-         * days. This metric is provided on a best-effort manner, and isn't taken into account when
+         * The approximate count of all unique managed instances in the Fleet in the last 24 hours.
+         * This metric is provided on a best-effort manner, and isn't taken into account when
          * computing the resource ETag.
          *
          * @param approximateManagedInstanceCount the value to set
@@ -243,17 +243,17 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             return this;
         }
         /**
-         * The approximate count of all unique Java servers in the Fleet in the past seven days.
-         * This metric is provided on a best-effort manner, and isn't taken into account when
-         * computing the resource ETag.
+         * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This
+         * metric is provided on a best-effort manner, and isn't taken into account when computing
+         * the resource ETag.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateJavaServerCount")
         private Integer approximateJavaServerCount;
 
         /**
-         * The approximate count of all unique Java servers in the Fleet in the past seven days.
-         * This metric is provided on a best-effort manner, and isn't taken into account when
-         * computing the resource ETag.
+         * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This
+         * metric is provided on a best-effort manner, and isn't taken into account when computing
+         * the resource ETag.
          *
          * @param approximateJavaServerCount the value to set
          * @return this builder
@@ -264,7 +264,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             return this;
         }
         /**
-         * The approximate count of all unique libraries in the Fleet in the past seven days. This
+         * The approximate count of all unique libraries in the Fleet in the last 24 hours. This
          * metric is provided on a best-effort manner, and isn't taken into account when computing
          * the resource ETag.
          */
@@ -272,7 +272,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
         private Integer approximateLibraryCount;
 
         /**
-         * The approximate count of all unique libraries in the Fleet in the past seven days. This
+         * The approximate count of all unique libraries in the Fleet in the last 24 hours. This
          * metric is provided on a best-effort manner, and isn't taken into account when computing
          * the resource ETag.
          *
@@ -285,17 +285,17 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             return this;
         }
         /**
-         * The approximate count of all unique library vulnerabilities in the Fleet in the past
-         * seven days. This metric is provided on a best-effort manner, and isn't taken into account
-         * when computing the resource ETag.
+         * The approximate count of all unique library vulnerabilities in the Fleet in the last 24
+         * hours. This metric is provided on a best-effort manner, and isn't taken into account when
+         * computing the resource ETag.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryVulnerabilityCount")
         private Integer approximateLibraryVulnerabilityCount;
 
         /**
-         * The approximate count of all unique library vulnerabilities in the Fleet in the past
-         * seven days. This metric is provided on a best-effort manner, and isn't taken into account
-         * when computing the resource ETag.
+         * The approximate count of all unique library vulnerabilities in the Fleet in the last 24
+         * hours. This metric is provided on a best-effort manner, and isn't taken into account when
+         * computing the resource ETag.
          *
          * @param approximateLibraryVulnerabilityCount the value to set
          * @return this builder
@@ -343,12 +343,12 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
             this.__explicitlySet__.add("isAdvancedFeaturesEnabled");
             return this;
         }
-        /** Whether or not export setting is enabled in this Fleet. */
+        /** Deprecated Whether or not export setting is enabled in this Fleet. */
         @com.fasterxml.jackson.annotation.JsonProperty("isExportSettingEnabled")
         private Boolean isExportSettingEnabled;
 
         /**
-         * Whether or not export setting is enabled in this Fleet.
+         * Deprecated Whether or not export setting is enabled in this Fleet.
          *
          * @param isExportSettingEnabled the value to set
          * @return this builder
@@ -634,7 +634,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     }
 
     /**
-     * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This
+     * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This
      * metric is provided on a best-effort manner, and isn't taken into account when computing the
      * resource ETag.
      */
@@ -642,7 +642,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     private final Integer approximateJreCount;
 
     /**
-     * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This
+     * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This
      * metric is provided on a best-effort manner, and isn't taken into account when computing the
      * resource ETag.
      *
@@ -653,7 +653,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     }
 
     /**
-     * The approximate count of all unique Java installations in the Fleet in the past seven days.
+     * The approximate count of all unique Java installations in the Fleet in the last 24 hours.
      * This metric is provided on a best-effort manner, and isn't taken into account when computing
      * the resource ETag.
      */
@@ -661,7 +661,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     private final Integer approximateInstallationCount;
 
     /**
-     * The approximate count of all unique Java installations in the Fleet in the past seven days.
+     * The approximate count of all unique Java installations in the Fleet in the last 24 hours.
      * This metric is provided on a best-effort manner, and isn't taken into account when computing
      * the resource ETag.
      *
@@ -672,7 +672,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     }
 
     /**
-     * The approximate count of all unique applications in the Fleet in the past seven days. This
+     * The approximate count of all unique applications in the Fleet in the last 24 hours. This
      * metric is provided on a best-effort manner, and isn't taken into account when computing the
      * resource ETag.
      */
@@ -680,7 +680,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     private final Integer approximateApplicationCount;
 
     /**
-     * The approximate count of all unique applications in the Fleet in the past seven days. This
+     * The approximate count of all unique applications in the Fleet in the last 24 hours. This
      * metric is provided on a best-effort manner, and isn't taken into account when computing the
      * resource ETag.
      *
@@ -691,17 +691,17 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     }
 
     /**
-     * The approximate count of all unique managed instances in the Fleet in the past seven days.
-     * This metric is provided on a best-effort manner, and isn't taken into account when computing
-     * the resource ETag.
+     * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This
+     * metric is provided on a best-effort manner, and isn't taken into account when computing the
+     * resource ETag.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
     private final Integer approximateManagedInstanceCount;
 
     /**
-     * The approximate count of all unique managed instances in the Fleet in the past seven days.
-     * This metric is provided on a best-effort manner, and isn't taken into account when computing
-     * the resource ETag.
+     * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This
+     * metric is provided on a best-effort manner, and isn't taken into account when computing the
+     * resource ETag.
      *
      * @return the value
      */
@@ -710,7 +710,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     }
 
     /**
-     * The approximate count of all unique Java servers in the Fleet in the past seven days. This
+     * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This
      * metric is provided on a best-effort manner, and isn't taken into account when computing the
      * resource ETag.
      */
@@ -718,7 +718,7 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     private final Integer approximateJavaServerCount;
 
     /**
-     * The approximate count of all unique Java servers in the Fleet in the past seven days. This
+     * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This
      * metric is provided on a best-effort manner, and isn't taken into account when computing the
      * resource ETag.
      *
@@ -729,17 +729,17 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     }
 
     /**
-     * The approximate count of all unique libraries in the Fleet in the past seven days. This
-     * metric is provided on a best-effort manner, and isn't taken into account when computing the
-     * resource ETag.
+     * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric
+     * is provided on a best-effort manner, and isn't taken into account when computing the resource
+     * ETag.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryCount")
     private final Integer approximateLibraryCount;
 
     /**
-     * The approximate count of all unique libraries in the Fleet in the past seven days. This
-     * metric is provided on a best-effort manner, and isn't taken into account when computing the
-     * resource ETag.
+     * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric
+     * is provided on a best-effort manner, and isn't taken into account when computing the resource
+     * ETag.
      *
      * @return the value
      */
@@ -748,16 +748,16 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
     }
 
     /**
-     * The approximate count of all unique library vulnerabilities in the Fleet in the past seven
-     * days. This metric is provided on a best-effort manner, and isn't taken into account when
+     * The approximate count of all unique library vulnerabilities in the Fleet in the last 24
+     * hours. This metric is provided on a best-effort manner, and isn't taken into account when
      * computing the resource ETag.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateLibraryVulnerabilityCount")
     private final Integer approximateLibraryVulnerabilityCount;
 
     /**
-     * The approximate count of all unique library vulnerabilities in the Fleet in the past seven
-     * days. This metric is provided on a best-effort manner, and isn't taken into account when
+     * The approximate count of all unique library vulnerabilities in the Fleet in the last 24
+     * hours. This metric is provided on a best-effort manner, and isn't taken into account when
      * computing the resource ETag.
      *
      * @return the value
@@ -797,12 +797,12 @@ public final class Fleet extends com.oracle.bmc.http.client.internal.ExplicitlyS
         return isAdvancedFeaturesEnabled;
     }
 
-    /** Whether or not export setting is enabled in this Fleet. */
+    /** Deprecated Whether or not export setting is enabled in this Fleet. */
     @com.fasterxml.jackson.annotation.JsonProperty("isExportSettingEnabled")
     private final Boolean isExportSettingEnabled;
 
     /**
-     * Whether or not export setting is enabled in this Fleet.
+     * Deprecated Whether or not export setting is enabled in this Fleet.
      *
      * @return the value
      */

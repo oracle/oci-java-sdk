@@ -35,10 +35,16 @@ public class ListOccmDemandSignalsRequest
     public String getId() {
         return id;
     }
-    /** A query parameter to filter the list of demand signals based on its state. */
+    /**
+     * Optional query parameter to filter the list of demand signals based on its state. If not
+     * provided, list results are not filtered by lifecycleDetails.
+     */
     private String lifecycleDetails;
 
-    /** A query parameter to filter the list of demand signals based on its state. */
+    /**
+     * Optional query parameter to filter the list of demand signals based on its state. If not
+     * provided, list results are not filtered by lifecycleDetails.
+     */
     public String getLifecycleDetails() {
         return lifecycleDetails;
     }
@@ -187,11 +193,15 @@ public class ListOccmDemandSignalsRequest
             return this;
         }
 
-        /** A query parameter to filter the list of demand signals based on its state. */
+        /**
+         * Optional query parameter to filter the list of demand signals based on its state. If not
+         * provided, list results are not filtered by lifecycleDetails.
+         */
         private String lifecycleDetails = null;
 
         /**
-         * A query parameter to filter the list of demand signals based on its state.
+         * Optional query parameter to filter the list of demand signals based on its state. If not
+         * provided, list results are not filtered by lifecycleDetails.
          *
          * @param lifecycleDetails the value to set
          * @return this builder instance

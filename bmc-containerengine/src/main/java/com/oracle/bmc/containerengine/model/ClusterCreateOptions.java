@@ -58,12 +58,18 @@ public final class ClusterCreateOptions
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** The OCIDs of the subnets used for Kubernetes services load balancers. */
+        /**
+         * The OCIDs of the subnets used for Kubernetes services load balancers. This property is
+         * deprecated, use {@code serviceLbConfig.loadBalancerSubnetSets} instead. Only one of the
+         * serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("serviceLbSubnetIds")
         private java.util.List<String> serviceLbSubnetIds;
 
         /**
-         * The OCIDs of the subnets used for Kubernetes services load balancers.
+         * The OCIDs of the subnets used for Kubernetes services load balancers. This property is
+         * deprecated, use {@code serviceLbConfig.loadBalancerSubnetSets} instead. Only one of the
+         * serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
          *
          * @param serviceLbSubnetIds the value to set
          * @return this builder
@@ -237,12 +243,18 @@ public final class ClusterCreateOptions
         return new Builder().copy(this);
     }
 
-    /** The OCIDs of the subnets used for Kubernetes services load balancers. */
+    /**
+     * The OCIDs of the subnets used for Kubernetes services load balancers. This property is
+     * deprecated, use {@code serviceLbConfig.loadBalancerSubnetSets} instead. Only one of the
+     * serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("serviceLbSubnetIds")
     private final java.util.List<String> serviceLbSubnetIds;
 
     /**
-     * The OCIDs of the subnets used for Kubernetes services load balancers.
+     * The OCIDs of the subnets used for Kubernetes services load balancers. This property is
+     * deprecated, use {@code serviceLbConfig.loadBalancerSubnetSets} instead. Only one of the
+     * serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
      *
      * @return the value
      */

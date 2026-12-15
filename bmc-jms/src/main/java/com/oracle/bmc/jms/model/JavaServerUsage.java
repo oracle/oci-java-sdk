@@ -139,12 +139,14 @@ public final class JavaServerUsage
             this.__explicitlySet__.add("serverInstanceCount");
             return this;
         }
-        /** The approximate count of deployed applications in the Java Server. */
+        /**
+         * The approximate count of deployed applications in the Java Server in the last 24 hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateDeployedApplicationCount")
         private Integer approximateDeployedApplicationCount;
 
         /**
-         * The approximate count of deployed applications in the Java Server.
+         * The approximate count of deployed applications in the Java Server in the last 24 hours.
          *
          * @param approximateDeployedApplicationCount the value to set
          * @return this builder
@@ -377,12 +379,12 @@ public final class JavaServerUsage
         return serverInstanceCount;
     }
 
-    /** The approximate count of deployed applications in the Java Server. */
+    /** The approximate count of deployed applications in the Java Server in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateDeployedApplicationCount")
     private final Integer approximateDeployedApplicationCount;
 
     /**
-     * The approximate count of deployed applications in the Java Server.
+     * The approximate count of deployed applications in the Java Server in the last 24 hours.
      *
      * @return the value
      */

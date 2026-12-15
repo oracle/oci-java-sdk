@@ -109,6 +109,19 @@ public class ListCryptoAnalysisResultsRequest
     public java.util.Date getTimeEnd() {
         return timeEnd;
     }
+    /**
+     * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the work
+     * request.
+     */
+    private String workRequestId;
+
+    /**
+     * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the work
+     * request.
+     */
+    public String getWorkRequestId() {
+        return workRequestId;
+    }
     /** The maximum number of items to return. */
     private Integer limit;
 
@@ -325,6 +338,24 @@ public class ListCryptoAnalysisResultsRequest
             return this;
         }
 
+        /**
+         * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the
+         * work request.
+         */
+        private String workRequestId = null;
+
+        /**
+         * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the
+         * work request.
+         *
+         * @param workRequestId the value to set
+         * @return this builder instance
+         */
+        public Builder workRequestId(String workRequestId) {
+            this.workRequestId = workRequestId;
+            return this;
+        }
+
         /** The maximum number of items to return. */
         private Integer limit = null;
 
@@ -447,6 +478,7 @@ public class ListCryptoAnalysisResultsRequest
             findingCountGreaterThan(o.getFindingCountGreaterThan());
             timeStart(o.getTimeStart());
             timeEnd(o.getTimeEnd());
+            workRequestId(o.getWorkRequestId());
             limit(o.getLimit());
             page(o.getPage());
             sortOrder(o.getSortOrder());
@@ -496,6 +528,7 @@ public class ListCryptoAnalysisResultsRequest
             request.findingCountGreaterThan = findingCountGreaterThan;
             request.timeStart = timeStart;
             request.timeEnd = timeEnd;
+            request.workRequestId = workRequestId;
             request.limit = limit;
             request.page = page;
             request.sortOrder = sortOrder;
@@ -504,8 +537,8 @@ public class ListCryptoAnalysisResultsRequest
             return request;
             // new ListCryptoAnalysisResultsRequest(fleetId, aggregationMode, managedInstanceId,
             // hostName, nonCompliantFindingCount, nonCompliantFindingCountGreaterThan,
-            // findingCount, findingCountGreaterThan, timeStart, timeEnd, limit, page, sortOrder,
-            // sortBy, opcRequestId);
+            // findingCount, findingCountGreaterThan, timeStart, timeEnd, workRequestId, limit,
+            // page, sortOrder, sortBy, opcRequestId);
         }
     }
 
@@ -526,6 +559,7 @@ public class ListCryptoAnalysisResultsRequest
                 .findingCountGreaterThan(findingCountGreaterThan)
                 .timeStart(timeStart)
                 .timeEnd(timeEnd)
+                .workRequestId(workRequestId)
                 .limit(limit)
                 .page(page)
                 .sortOrder(sortOrder)
@@ -559,6 +593,7 @@ public class ListCryptoAnalysisResultsRequest
         sb.append(",findingCountGreaterThan=").append(String.valueOf(this.findingCountGreaterThan));
         sb.append(",timeStart=").append(String.valueOf(this.timeStart));
         sb.append(",timeEnd=").append(String.valueOf(this.timeEnd));
+        sb.append(",workRequestId=").append(String.valueOf(this.workRequestId));
         sb.append(",limit=").append(String.valueOf(this.limit));
         sb.append(",page=").append(String.valueOf(this.page));
         sb.append(",sortOrder=").append(String.valueOf(this.sortOrder));
@@ -593,6 +628,7 @@ public class ListCryptoAnalysisResultsRequest
                         this.findingCountGreaterThan, other.findingCountGreaterThan)
                 && java.util.Objects.equals(this.timeStart, other.timeStart)
                 && java.util.Objects.equals(this.timeEnd, other.timeEnd)
+                && java.util.Objects.equals(this.workRequestId, other.workRequestId)
                 && java.util.Objects.equals(this.limit, other.limit)
                 && java.util.Objects.equals(this.page, other.page)
                 && java.util.Objects.equals(this.sortOrder, other.sortOrder)
@@ -630,6 +666,9 @@ public class ListCryptoAnalysisResultsRequest
                                 : this.findingCountGreaterThan.hashCode());
         result = (result * PRIME) + (this.timeStart == null ? 43 : this.timeStart.hashCode());
         result = (result * PRIME) + (this.timeEnd == null ? 43 : this.timeEnd.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.workRequestId == null ? 43 : this.workRequestId.hashCode());
         result = (result * PRIME) + (this.limit == null ? 43 : this.limit.hashCode());
         result = (result * PRIME) + (this.page == null ? 43 : this.page.hashCode());
         result = (result * PRIME) + (this.sortOrder == null ? 43 : this.sortOrder.hashCode());

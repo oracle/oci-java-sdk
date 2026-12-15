@@ -28,8 +28,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
         "resultLocation",
         "description",
         "timeNextRun",
+        "reportType",
+        "timeScheduleEnded",
         "outputFileFormat",
+        "outputOptions",
         "savedReportId",
+        "invoiceId",
         "scheduleRecurrences",
         "timeScheduled",
         "queryProperties",
@@ -46,8 +50,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
             ResultLocation resultLocation,
             String description,
             java.util.Date timeNextRun,
+            ReportType reportType,
+            java.util.Date timeScheduleEnded,
             OutputFileFormat outputFileFormat,
+            OutputOptions outputOptions,
             String savedReportId,
+            String invoiceId,
             String scheduleRecurrences,
             java.util.Date timeScheduled,
             QueryProperties queryProperties,
@@ -63,8 +71,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
         this.resultLocation = resultLocation;
         this.description = description;
         this.timeNextRun = timeNextRun;
+        this.reportType = reportType;
+        this.timeScheduleEnded = timeScheduleEnded;
         this.outputFileFormat = outputFileFormat;
+        this.outputOptions = outputOptions;
         this.savedReportId = savedReportId;
+        this.invoiceId = invoiceId;
         this.scheduleRecurrences = scheduleRecurrences;
         this.timeScheduled = timeScheduled;
         this.queryProperties = queryProperties;
@@ -77,12 +89,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** The OCID representing a unique shedule. */
+        /** The OCID representing a unique schedule. */
         @com.fasterxml.jackson.annotation.JsonProperty("id")
         private String id;
 
         /**
-         * The OCID representing a unique shedule.
+         * The OCID representing a unique schedule.
          *
          * @param id the value to set
          * @return this builder
@@ -161,6 +173,46 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
             this.__explicitlySet__.add("timeNextRun");
             return this;
         }
+        /**
+         * The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis
+         * report or inline query properties. INVOICE_RECONCILIATION generates reports using
+         * invoice-aware usage data.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+        private ReportType reportType;
+
+        /**
+         * The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis
+         * report or inline query properties. INVOICE_RECONCILIATION generates reports using
+         * invoice-aware usage data.
+         *
+         * @param reportType the value to set
+         * @return this builder
+         */
+        public Builder reportType(ReportType reportType) {
+            this.reportType = reportType;
+            this.__explicitlySet__.add("reportType");
+            return this;
+        }
+        /**
+         * The date and time after which no new scheduled runs are created. Defaults to one year
+         * after timeScheduled when omitted.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+        private java.util.Date timeScheduleEnded;
+
+        /**
+         * The date and time after which no new scheduled runs are created. Defaults to one year
+         * after timeScheduled when omitted.
+         *
+         * @param timeScheduleEnded the value to set
+         * @return this builder
+         */
+        public Builder timeScheduleEnded(java.util.Date timeScheduleEnded) {
+            this.timeScheduleEnded = timeScheduleEnded;
+            this.__explicitlySet__.add("timeScheduleEnded");
+            return this;
+        }
         /** Specifies the supported output file format. */
         @com.fasterxml.jackson.annotation.JsonProperty("outputFileFormat")
         private OutputFileFormat outputFileFormat;
@@ -176,12 +228,25 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
             this.__explicitlySet__.add("outputFileFormat");
             return this;
         }
-        /** The saved report ID which can also be used to generate a query. */
+
+        @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+        private OutputOptions outputOptions;
+
+        public Builder outputOptions(OutputOptions outputOptions) {
+            this.outputOptions = outputOptions;
+            this.__explicitlySet__.add("outputOptions");
+            return this;
+        }
+        /**
+         * The identifier of the saved Cost Analysis report used by this schedule. Populated only
+         * for schedules created using a saved report.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("savedReportId")
         private String savedReportId;
 
         /**
-         * The saved report ID which can also be used to generate a query.
+         * The identifier of the saved Cost Analysis report used by this schedule. Populated only
+         * for schedules created using a saved report.
          *
          * @param savedReportId the value to set
          * @return this builder
@@ -192,10 +257,30 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
             return this;
         }
         /**
+         * The OCID of the billing invoice associated with this schedule. Populated only for
+         * INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("invoiceId")
+        private String invoiceId;
+
+        /**
+         * The OCID of the billing invoice associated with this schedule. Populated only for
+         * INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+         *
+         * @param invoiceId the value to set
+         * @return this builder
+         */
+        public Builder invoiceId(String invoiceId) {
+            this.invoiceId = invoiceId;
+            this.__explicitlySet__.add("invoiceId");
+            return this;
+        }
+        /**
          * Specifies the frequency according to when the schedule will be run, in the
          * x-obmcs-recurring-time format described in [RFC 5545 section
          * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values
-         * are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and
+         * EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("scheduleRecurrences")
         private String scheduleRecurrences;
@@ -204,7 +289,8 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
          * Specifies the frequency according to when the schedule will be run, in the
          * x-obmcs-recurring-time format described in [RFC 5545 section
          * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values
-         * are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and
+         * EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          *
          * @param scheduleRecurrences the value to set
          * @return this builder
@@ -347,8 +433,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
                             this.resultLocation,
                             this.description,
                             this.timeNextRun,
+                            this.reportType,
+                            this.timeScheduleEnded,
                             this.outputFileFormat,
+                            this.outputOptions,
                             this.savedReportId,
+                            this.invoiceId,
                             this.scheduleRecurrences,
                             this.timeScheduled,
                             this.queryProperties,
@@ -383,11 +473,23 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
             if (model.wasPropertyExplicitlySet("timeNextRun")) {
                 this.timeNextRun(model.getTimeNextRun());
             }
+            if (model.wasPropertyExplicitlySet("reportType")) {
+                this.reportType(model.getReportType());
+            }
+            if (model.wasPropertyExplicitlySet("timeScheduleEnded")) {
+                this.timeScheduleEnded(model.getTimeScheduleEnded());
+            }
             if (model.wasPropertyExplicitlySet("outputFileFormat")) {
                 this.outputFileFormat(model.getOutputFileFormat());
             }
+            if (model.wasPropertyExplicitlySet("outputOptions")) {
+                this.outputOptions(model.getOutputOptions());
+            }
             if (model.wasPropertyExplicitlySet("savedReportId")) {
                 this.savedReportId(model.getSavedReportId());
+            }
+            if (model.wasPropertyExplicitlySet("invoiceId")) {
+                this.invoiceId(model.getInvoiceId());
             }
             if (model.wasPropertyExplicitlySet("scheduleRecurrences")) {
                 this.scheduleRecurrences(model.getScheduleRecurrences());
@@ -426,12 +528,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
         return new Builder().copy(this);
     }
 
-    /** The OCID representing a unique shedule. */
+    /** The OCID representing a unique schedule. */
     @com.fasterxml.jackson.annotation.JsonProperty("id")
     private final String id;
 
     /**
-     * The OCID representing a unique shedule.
+     * The OCID representing a unique schedule.
      *
      * @return the value
      */
@@ -498,10 +600,97 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
         return timeNextRun;
     }
 
+    /**
+     * The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report
+     * or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware
+     * usage data.
+     */
+    public enum ReportType implements com.oracle.bmc.http.internal.BmcEnum {
+        CostAnalysis("COST_ANALYSIS"),
+        InvoiceReconciliation("INVOICE_RECONCILIATION"),
+
+        /**
+         * This value is used if a service returns a value for this enum that is not recognized by
+         * this version of the SDK.
+         */
+        UnknownEnumValue(null);
+
+        private static final org.slf4j.Logger LOG =
+                org.slf4j.LoggerFactory.getLogger(ReportType.class);
+
+        private final String value;
+        private static java.util.Map<String, ReportType> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (ReportType v : ReportType.values()) {
+                if (v != UnknownEnumValue) {
+                    map.put(v.getValue(), v);
+                }
+            }
+        }
+
+        ReportType(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static ReportType create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            LOG.warn(
+                    "Received unknown value '{}' for enum 'ReportType', returning UnknownEnumValue",
+                    key);
+            return UnknownEnumValue;
+        }
+    };
+    /**
+     * The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report
+     * or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware
+     * usage data.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+    private final ReportType reportType;
+
+    /**
+     * The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report
+     * or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware
+     * usage data.
+     *
+     * @return the value
+     */
+    public ReportType getReportType() {
+        return reportType;
+    }
+
+    /**
+     * The date and time after which no new scheduled runs are created. Defaults to one year after
+     * timeScheduled when omitted.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+    private final java.util.Date timeScheduleEnded;
+
+    /**
+     * The date and time after which no new scheduled runs are created. Defaults to one year after
+     * timeScheduled when omitted.
+     *
+     * @return the value
+     */
+    public java.util.Date getTimeScheduleEnded() {
+        return timeScheduleEnded;
+    }
+
     /** Specifies the supported output file format. */
     public enum OutputFileFormat implements com.oracle.bmc.http.internal.BmcEnum {
         Csv("CSV"),
         Pdf("PDF"),
+        Parquet("PARQUET"),
 
         /**
          * This value is used if a service returns a value for this enum that is not recognized by
@@ -557,12 +746,23 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
         return outputFileFormat;
     }
 
-    /** The saved report ID which can also be used to generate a query. */
+    @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+    private final OutputOptions outputOptions;
+
+    public OutputOptions getOutputOptions() {
+        return outputOptions;
+    }
+
+    /**
+     * The identifier of the saved Cost Analysis report used by this schedule. Populated only for
+     * schedules created using a saved report.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("savedReportId")
     private final String savedReportId;
 
     /**
-     * The saved report ID which can also be used to generate a query.
+     * The identifier of the saved Cost Analysis report used by this schedule. Populated only for
+     * schedules created using a saved report.
      *
      * @return the value
      */
@@ -571,10 +771,28 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
     }
 
     /**
+     * The OCID of the billing invoice associated with this schedule. Populated only for
+     * INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("invoiceId")
+    private final String invoiceId;
+
+    /**
+     * The OCID of the billing invoice associated with this schedule. Populated only for
+     * INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+     *
+     * @return the value
+     */
+    public String getInvoiceId() {
+        return invoiceId;
+    }
+
+    /**
      * Specifies the frequency according to when the schedule will be run, in the
      * x-obmcs-recurring-time format described in [RFC 5545 section
-     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are :
-     * ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are:
+     * ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for
+     * INVOICE_RECONCILIATION report type.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("scheduleRecurrences")
     private final String scheduleRecurrences;
@@ -582,8 +800,9 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
     /**
      * Specifies the frequency according to when the schedule will be run, in the
      * x-obmcs-recurring-time format described in [RFC 5545 section
-     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are :
-     * ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are:
+     * ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for
+     * INVOICE_RECONCILIATION report type.
      *
      * @return the value
      */
@@ -763,8 +982,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
         sb.append(", resultLocation=").append(String.valueOf(this.resultLocation));
         sb.append(", description=").append(String.valueOf(this.description));
         sb.append(", timeNextRun=").append(String.valueOf(this.timeNextRun));
+        sb.append(", reportType=").append(String.valueOf(this.reportType));
+        sb.append(", timeScheduleEnded=").append(String.valueOf(this.timeScheduleEnded));
         sb.append(", outputFileFormat=").append(String.valueOf(this.outputFileFormat));
+        sb.append(", outputOptions=").append(String.valueOf(this.outputOptions));
         sb.append(", savedReportId=").append(String.valueOf(this.savedReportId));
+        sb.append(", invoiceId=").append(String.valueOf(this.invoiceId));
         sb.append(", scheduleRecurrences=").append(String.valueOf(this.scheduleRecurrences));
         sb.append(", timeScheduled=").append(String.valueOf(this.timeScheduled));
         sb.append(", queryProperties=").append(String.valueOf(this.queryProperties));
@@ -793,8 +1016,12 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
                 && java.util.Objects.equals(this.resultLocation, other.resultLocation)
                 && java.util.Objects.equals(this.description, other.description)
                 && java.util.Objects.equals(this.timeNextRun, other.timeNextRun)
+                && java.util.Objects.equals(this.reportType, other.reportType)
+                && java.util.Objects.equals(this.timeScheduleEnded, other.timeScheduleEnded)
                 && java.util.Objects.equals(this.outputFileFormat, other.outputFileFormat)
+                && java.util.Objects.equals(this.outputOptions, other.outputOptions)
                 && java.util.Objects.equals(this.savedReportId, other.savedReportId)
+                && java.util.Objects.equals(this.invoiceId, other.invoiceId)
                 && java.util.Objects.equals(this.scheduleRecurrences, other.scheduleRecurrences)
                 && java.util.Objects.equals(this.timeScheduled, other.timeScheduled)
                 && java.util.Objects.equals(this.queryProperties, other.queryProperties)
@@ -820,12 +1047,20 @@ public final class Schedule extends com.oracle.bmc.http.client.internal.Explicit
                         + (this.resultLocation == null ? 43 : this.resultLocation.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
         result = (result * PRIME) + (this.timeNextRun == null ? 43 : this.timeNextRun.hashCode());
+        result = (result * PRIME) + (this.reportType == null ? 43 : this.reportType.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.timeScheduleEnded == null ? 43 : this.timeScheduleEnded.hashCode());
         result =
                 (result * PRIME)
                         + (this.outputFileFormat == null ? 43 : this.outputFileFormat.hashCode());
         result =
                 (result * PRIME)
+                        + (this.outputOptions == null ? 43 : this.outputOptions.hashCode());
+        result =
+                (result * PRIME)
                         + (this.savedReportId == null ? 43 : this.savedReportId.hashCode());
+        result = (result * PRIME) + (this.invoiceId == null ? 43 : this.invoiceId.hashCode());
         result =
                 (result * PRIME)
                         + (this.scheduleRecurrences == null

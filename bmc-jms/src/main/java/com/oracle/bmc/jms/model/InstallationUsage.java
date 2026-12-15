@@ -218,12 +218,14 @@ public final class InstallationUsage
             this.__explicitlySet__.add("operatingSystem");
             return this;
         }
-        /** The approximate count of applications running on this installation */
+        /**
+         * The approximate count of applications running on this installation in the last 24 hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
         private Integer approximateApplicationCount;
 
         /**
-         * The approximate count of applications running on this installation
+         * The approximate count of applications running on this installation in the last 24 hours.
          *
          * @param approximateApplicationCount the value to set
          * @return this builder
@@ -233,12 +235,16 @@ public final class InstallationUsage
             this.__explicitlySet__.add("approximateApplicationCount");
             return this;
         }
-        /** The approximate count of managed instances reporting this installation */
+        /**
+         * The approximate count of managed instances reporting this installation in the last 24
+         * hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
         private Integer approximateManagedInstanceCount;
 
         /**
-         * The approximate count of managed instances reporting this installation
+         * The approximate count of managed instances reporting this installation in the last 24
+         * hours.
          *
          * @param approximateManagedInstanceCount the value to set
          * @return this builder
@@ -541,12 +547,12 @@ public final class InstallationUsage
         return operatingSystem;
     }
 
-    /** The approximate count of applications running on this installation */
+    /** The approximate count of applications running on this installation in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
     private final Integer approximateApplicationCount;
 
     /**
-     * The approximate count of applications running on this installation
+     * The approximate count of applications running on this installation in the last 24 hours.
      *
      * @return the value
      */
@@ -554,12 +560,14 @@ public final class InstallationUsage
         return approximateApplicationCount;
     }
 
-    /** The approximate count of managed instances reporting this installation */
+    /**
+     * The approximate count of managed instances reporting this installation in the last 24 hours.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateManagedInstanceCount")
     private final Integer approximateManagedInstanceCount;
 
     /**
-     * The approximate count of managed instances reporting this installation
+     * The approximate count of managed instances reporting this installation in the last 24 hours.
      *
      * @return the value
      */

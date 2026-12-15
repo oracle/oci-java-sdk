@@ -5,8 +5,8 @@
 package com.oracle.bmc.usageapi.model;
 
 /**
- * The location where usage or cost CSVs will be uploaded defined by {@code locationType}, which
- * corresponds with type-specific characteristics. <br>
+ * The destination where generated report files are uploaded. The destination type is specified by
+ * locationType. The report file format is specified by outputFileFormat. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -76,7 +76,7 @@ public class ResultLocation extends com.oracle.bmc.http.client.internal.Explicit
         return result;
     }
 
-    /** Defines the type of location where the usage or cost CSVs will be stored. */
+    /** The type of destination where generated report files are stored. */
     public enum LocationType implements com.oracle.bmc.http.internal.BmcEnum {
         ObjectStorage("OBJECT_STORAGE"),
 

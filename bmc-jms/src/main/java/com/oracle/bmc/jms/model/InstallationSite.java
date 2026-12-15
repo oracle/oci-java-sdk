@@ -135,12 +135,14 @@ public final class InstallationSite
             this.__explicitlySet__.add("operatingSystem");
             return this;
         }
-        /** The approximate count of applications running on this installation */
+        /**
+         * The approximate count of applications running on this installation in the last 24 hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
         private Integer approximateApplicationCount;
 
         /**
-         * The approximate count of applications running on this installation
+         * The approximate count of applications running on this installation in the last 24 hours.
          *
          * @param approximateApplicationCount the value to set
          * @return this builder
@@ -366,12 +368,12 @@ public final class InstallationSite
         return operatingSystem;
     }
 
-    /** The approximate count of applications running on this installation */
+    /** The approximate count of applications running on this installation in the last 24 hours. */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
     private final Integer approximateApplicationCount;
 
     /**
-     * The approximate count of applications running on this installation
+     * The approximate count of applications running on this installation in the last 24 hours.
      *
      * @return the value
      */

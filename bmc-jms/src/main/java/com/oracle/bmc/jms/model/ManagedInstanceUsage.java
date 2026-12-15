@@ -230,12 +230,16 @@ public final class ManagedInstanceUsage
             this.__explicitlySet__.add("clusterDetails");
             return this;
         }
-        /** The approximate count of applications reported by this managed instance. */
+        /**
+         * The approximate count of applications reported by this managed instance in the last 24
+         * hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
         private Integer approximateApplicationCount;
 
         /**
-         * The approximate count of applications reported by this managed instance.
+         * The approximate count of applications reported by this managed instance in the last 24
+         * hours.
          *
          * @param approximateApplicationCount the value to set
          * @return this builder
@@ -245,12 +249,16 @@ public final class ManagedInstanceUsage
             this.__explicitlySet__.add("approximateApplicationCount");
             return this;
         }
-        /** The approximate count of installations reported by this managed instance. */
+        /**
+         * The approximate count of installations reported by this managed instance in the last 24
+         * hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateInstallationCount")
         private Integer approximateInstallationCount;
 
         /**
-         * The approximate count of installations reported by this managed instance.
+         * The approximate count of installations reported by this managed instance in the last 24
+         * hours.
          *
          * @param approximateInstallationCount the value to set
          * @return this builder
@@ -260,12 +268,16 @@ public final class ManagedInstanceUsage
             this.__explicitlySet__.add("approximateInstallationCount");
             return this;
         }
-        /** The approximate count of Java Runtimes reported by this managed instance. */
+        /**
+         * The approximate count of Java Runtimes reported by this managed instance in the last 24
+         * hours.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("approximateJreCount")
         private Integer approximateJreCount;
 
         /**
-         * The approximate count of Java Runtimes reported by this managed instance.
+         * The approximate count of Java Runtimes reported by this managed instance in the last 24
+         * hours.
          *
          * @param approximateJreCount the value to set
          * @return this builder
@@ -617,12 +629,14 @@ public final class ManagedInstanceUsage
         return clusterDetails;
     }
 
-    /** The approximate count of applications reported by this managed instance. */
+    /**
+     * The approximate count of applications reported by this managed instance in the last 24 hours.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateApplicationCount")
     private final Integer approximateApplicationCount;
 
     /**
-     * The approximate count of applications reported by this managed instance.
+     * The approximate count of applications reported by this managed instance in the last 24 hours.
      *
      * @return the value
      */
@@ -630,12 +644,16 @@ public final class ManagedInstanceUsage
         return approximateApplicationCount;
     }
 
-    /** The approximate count of installations reported by this managed instance. */
+    /**
+     * The approximate count of installations reported by this managed instance in the last 24
+     * hours.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateInstallationCount")
     private final Integer approximateInstallationCount;
 
     /**
-     * The approximate count of installations reported by this managed instance.
+     * The approximate count of installations reported by this managed instance in the last 24
+     * hours.
      *
      * @return the value
      */
@@ -643,12 +661,16 @@ public final class ManagedInstanceUsage
         return approximateInstallationCount;
     }
 
-    /** The approximate count of Java Runtimes reported by this managed instance. */
+    /**
+     * The approximate count of Java Runtimes reported by this managed instance in the last 24
+     * hours.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("approximateJreCount")
     private final Integer approximateJreCount;
 
     /**
-     * The approximate count of Java Runtimes reported by this managed instance.
+     * The approximate count of Java Runtimes reported by this managed instance in the last 24
+     * hours.
      *
      * @return the value
      */

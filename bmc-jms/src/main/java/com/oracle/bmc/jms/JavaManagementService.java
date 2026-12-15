@@ -12,9 +12,15 @@ import com.oracle.bmc.jms.responses.*;
  * Management](https://docs.oracle.com/en-us/iaas/jms/doc/fleet-management.html) feature of Java
  * Management Service to monitor and manage the usage of Java in your enterprise. Use these APIs to
  * manage fleets, configure managed instances to report to fleets, and gain insights into the Java
- * workloads running on these instances by carrying out basic and advanced features. This service
- * client uses CircuitBreakerUtils.DEFAULT_CIRCUIT_BREAKER for all the operations by default if no
- * circuit breaker configuration is defined by the user.
+ * workloads running on these instances by carrying out basic and advanced features.
+ *
+ * <p>The Java Management Service Fleets API provides both IPv4 and dual-stack (IPv4 and IPv6)
+ * endpoints. Use the IPv4 endpoint if your environment supports IPv4 only. Use the dual-stack
+ * endpoint if you want to connect over IPv6 while maintaining compatibility with IPv4. Dual-stack
+ * endpoints are identified by .ds. in the endpoint hostname.
+ *
+ * <p>This service client uses CircuitBreakerUtils.DEFAULT_CIRCUIT_BREAKER for all the operations by
+ * default if no circuit breaker configuration is defined by the user.
  */
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20210610")
 public interface JavaManagementService extends AutoCloseable {
@@ -93,6 +99,21 @@ public interface JavaManagementService extends AutoCloseable {
      */
     AddFleetInstallationSitesResponse addFleetInstallationSites(
             AddFleetInstallationSitesRequest request);
+
+    /**
+     * Assigns a manual label to applications and/or deployed applications in the specified fleet.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/AssignLabelExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use AssignLabel API.
+     */
+    AssignLabelResponse assignLabel(AssignLabelRequest request);
 
     /**
      * Deletes the work request specified by an identifier.
@@ -197,6 +218,21 @@ public interface JavaManagementService extends AutoCloseable {
      *     API.
      */
     CreateJmsPluginResponse createJmsPlugin(CreateJmsPluginRequest request);
+
+    /**
+     * Creates a label in the specified fleet.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/CreateLabelExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use CreateLabel API.
+     */
+    CreateLabelResponse createLabel(CreateLabelRequest request);
 
     /**
      * Create a task schedule using the information provided.
@@ -314,6 +350,21 @@ public interface JavaManagementService extends AutoCloseable {
     DeleteJmsPluginResponse deleteJmsPlugin(DeleteJmsPluginRequest request);
 
     /**
+     * Deletes a label with the specified identifier.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/DeleteLabelExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use DeleteLabel API.
+     */
+    DeleteLabelResponse deleteLabel(DeleteLabelRequest request);
+
+    /**
      * Deletes only the metadata of the Performance Tuning Analysis result, but the file remains in
      * the object storage.
      *
@@ -376,6 +427,21 @@ public interface JavaManagementService extends AutoCloseable {
      *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use EnableDrs API.
      */
     EnableDrsResponse enableDrs(EnableDrsRequest request);
+
+    /**
+     * Exports labels from the specified fleet to Object Storage.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/ExportLabelsExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use ExportLabels API.
+     */
+    ExportLabelsResponse exportLabels(ExportLabelsRequest request);
 
     /**
      * Generates Agent Deploy Script for Fleet using the information provided.
@@ -460,7 +526,7 @@ public interface JavaManagementService extends AutoCloseable {
     GetDrsFileResponse getDrsFile(GetDrsFileRequest request);
 
     /**
-     * Returns export setting for the specified fleet.
+     * Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -476,7 +542,7 @@ public interface JavaManagementService extends AutoCloseable {
     GetExportSettingResponse getExportSetting(GetExportSettingRequest request);
 
     /**
-     * Returns last export status for the specified fleet.
+     * Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -603,6 +669,21 @@ public interface JavaManagementService extends AutoCloseable {
     GetJmsPluginResponse getJmsPlugin(GetJmsPluginRequest request);
 
     /**
+     * Retrieves a label with the specified identifier.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/GetLabelExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use GetLabel API.
+     */
+    GetLabelResponse getLabel(GetLabelRequest request);
+
+    /**
      * Retrieve metadata of the Performance Tuning Analysis result.
      *
      * @param request The request object containing the details to send
@@ -649,6 +730,21 @@ public interface JavaManagementService extends AutoCloseable {
      *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use GetWorkRequest API.
      */
     GetWorkRequestResponse getWorkRequest(GetWorkRequestRequest request);
+
+    /**
+     * Imports labels into the specified fleet from Object Storage.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/ImportLabelsExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use ImportLabels API.
+     */
+    ImportLabelsResponse importLabels(ImportLabelsRequest request);
 
     /**
      * Returns a list of the agent installer information.
@@ -888,6 +984,21 @@ public interface JavaManagementService extends AutoCloseable {
      *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use ListJreUsage API.
      */
     ListJreUsageResponse listJreUsage(ListJreUsageRequest request);
+
+    /**
+     * Returns a list of labels contained by a fleet.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/ListLabelsExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use ListLabels API.
+     */
+    ListLabelsResponse listLabels(ListLabelsRequest request);
 
     /**
      * List applications where a library has been detected filtered by query parameters.
@@ -1478,6 +1589,21 @@ public interface JavaManagementService extends AutoCloseable {
             SummarizeResourceInventoryRequest request);
 
     /**
+     * Removes a manual label from applications and/or deployed applications in the specified fleet.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/UnassignLabelExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use UnassignLabel API.
+     */
+    UnassignLabelResponse unassignLabel(UnassignLabelRequest request);
+
+    /**
      * Request to perform validation of the DRS file and update the existing file in the Object
      * Storage.
      *
@@ -1494,7 +1620,8 @@ public interface JavaManagementService extends AutoCloseable {
     UpdateDrsFileResponse updateDrsFile(UpdateDrsFileRequest request);
 
     /**
-     * Updates existing export setting for the specified fleet.
+     * Updates existing export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00
+     * GMT
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -1574,6 +1701,21 @@ public interface JavaManagementService extends AutoCloseable {
      *     API.
      */
     UpdateJmsPluginResponse updateJmsPlugin(UpdateJmsPluginRequest request);
+
+    /**
+     * Updates a label with the specified identifier.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/jms/UpdateLabelExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use UpdateLabel API.
+     */
+    UpdateLabelResponse updateLabel(UpdateLabelRequest request);
 
     /**
      * Update the task schedule for the given task type.

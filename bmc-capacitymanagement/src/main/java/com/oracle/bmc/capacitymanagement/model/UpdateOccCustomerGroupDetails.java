@@ -26,6 +26,7 @@ public final class UpdateOccCustomerGroupDetails
     @java.beans.ConstructorProperties({
         "displayName",
         "description",
+        "config",
         "freeformTags",
         "definedTags",
         "status"
@@ -33,12 +34,14 @@ public final class UpdateOccCustomerGroupDetails
     public UpdateOccCustomerGroupDetails(
             String displayName,
             String description,
+            java.util.Map<String, Object> config,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
             Status status) {
         super();
         this.displayName = displayName;
         this.description = description;
+        this.config = config;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
         this.status = status;
@@ -74,6 +77,21 @@ public final class UpdateOccCustomerGroupDetails
         public Builder description(String description) {
             this.description = description;
             this.__explicitlySet__.add("description");
+            return this;
+        }
+        /** Configuration values associated with the customer group. */
+        @com.fasterxml.jackson.annotation.JsonProperty("config")
+        private java.util.Map<String, Object> config;
+
+        /**
+         * Configuration values associated with the customer group.
+         *
+         * @param config the value to set
+         * @return this builder
+         */
+        public Builder config(java.util.Map<String, Object> config) {
+            this.config = config;
+            this.__explicitlySet__.add("config");
             return this;
         }
         /**
@@ -139,6 +157,7 @@ public final class UpdateOccCustomerGroupDetails
                     new UpdateOccCustomerGroupDetails(
                             this.displayName,
                             this.description,
+                            this.config,
                             this.freeformTags,
                             this.definedTags,
                             this.status);
@@ -155,6 +174,9 @@ public final class UpdateOccCustomerGroupDetails
             }
             if (model.wasPropertyExplicitlySet("description")) {
                 this.description(model.getDescription());
+            }
+            if (model.wasPropertyExplicitlySet("config")) {
+                this.config(model.getConfig());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -202,6 +224,19 @@ public final class UpdateOccCustomerGroupDetails
      */
     public String getDescription() {
         return description;
+    }
+
+    /** Configuration values associated with the customer group. */
+    @com.fasterxml.jackson.annotation.JsonProperty("config")
+    private final java.util.Map<String, Object> config;
+
+    /**
+     * Configuration values associated with the customer group.
+     *
+     * @return the value
+     */
+    public java.util.Map<String, Object> getConfig() {
+        return config;
     }
 
     /**
@@ -301,6 +336,7 @@ public final class UpdateOccCustomerGroupDetails
         sb.append("super=").append(super.toString());
         sb.append("displayName=").append(String.valueOf(this.displayName));
         sb.append(", description=").append(String.valueOf(this.description));
+        sb.append(", config=").append(String.valueOf(this.config));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(", status=").append(String.valueOf(this.status));
@@ -320,6 +356,7 @@ public final class UpdateOccCustomerGroupDetails
         UpdateOccCustomerGroupDetails other = (UpdateOccCustomerGroupDetails) o;
         return java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.description, other.description)
+                && java.util.Objects.equals(this.config, other.config)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && java.util.Objects.equals(this.status, other.status)
@@ -332,6 +369,7 @@ public final class UpdateOccCustomerGroupDetails
         int result = 1;
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
+        result = (result * PRIME) + (this.config == null ? 43 : this.config.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + (this.status == null ? 43 : this.status.hashCode());

@@ -10,6 +10,8 @@ public enum PluginErrorReason implements com.oracle.bmc.http.internal.BmcEnum {
     RegistrationPolicy("REGISTRATION_POLICY"),
     LogResourcePolicy("LOG_RESOURCE_POLICY"),
     NoFleet("NO_FLEET"),
+    UpdateProblem("UPDATE_PROBLEM"),
+    GenericError("GENERIC_ERROR"),
 
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

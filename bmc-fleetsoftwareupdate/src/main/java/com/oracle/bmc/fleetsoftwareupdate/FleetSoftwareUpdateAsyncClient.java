@@ -1503,6 +1503,40 @@ public class FleetSoftwareUpdateAsyncClient extends com.oracle.bmc.http.internal
     }
 
     @Override
+    public java.util.concurrent.Future<ListReleaseVersionsResponse> listReleaseVersions(
+            ListReleaseVersionsRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<
+                            ListReleaseVersionsRequest, ListReleaseVersionsResponse>
+                    handler) {
+        Objects.requireNonNull(request.getVersionType(), "versionType is required");
+
+        return clientCall(request, ListReleaseVersionsResponse::builder)
+                .logger(LOG, "listReleaseVersions")
+                .serviceDetails(
+                        "FleetSoftwareUpdate",
+                        "ListReleaseVersions",
+                        "https://docs.oracle.com/iaas/api/#/en/edsfu/20220528/ReleaseVersionSummary/ListReleaseVersions")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListReleaseVersionsRequest::builder)
+                .basePath("/20220528")
+                .appendPathParam("releaseVersions")
+                .appendEnumQueryParam("versionType", request.getVersionType())
+                .appendQueryParam("majorFamily", request.getMajorFamily())
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .handleBody(
+                        com.oracle.bmc.fleetsoftwareupdate.model.ReleaseVersionCollection.class,
+                        ListReleaseVersionsResponse.Builder::releaseVersionCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id", ListReleaseVersionsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page", ListReleaseVersionsResponse.Builder::opcNextPage)
+                .callAsync(handler);
+    }
+
+    @Override
     public java.util.concurrent.Future<ListWorkRequestErrorsResponse> listWorkRequestErrors(
             ListWorkRequestErrorsRequest request,
             final com.oracle.bmc.responses.AsyncHandler<

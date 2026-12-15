@@ -18,12 +18,10 @@ import com.oracle.bmc.http.signing.SigningStrategy;
 import com.oracle.bmc.util.CircuitBreakerUtils;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import org.junit.Before;
+import org.junit.After;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
-import org.powermock.reflect.Whitebox;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -38,26 +36,48 @@ import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.RETURNS_SELF;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({HttpProvider.class, InternalBuilderAccess.class})
 public class BaseClientTest {
 
     private BasicAuthenticationDetailsProvider mockAuthProvider;
     private HttpProvider mockHttpProvider;
 
+    private MockedStatic<HttpProvider> httpProviders;
+    private MockedStatic<InternalBuilderAccess> builderAccess;
+
+    @After
+    public void tearDown() {
+        builderAccess.close();
+        httpProviders.close();
+    }
+
+    private static <T> T getInternalState(Object target, String name) {
+        for (Class<?> type = target.getClass(); type != null; type = type.getSuperclass()) {
+            try {
+                java.lang.reflect.Field field = type.getDeclaredField(name);
+                field.setAccessible(true);
+                return (T) field.get(target);
+            } catch (NoSuchFieldException e) {
+                // Continue looking in the superclass.
+            } catch (IllegalAccessException e) {
+                throw new AssertionError(e);
+            }
+        }
+        throw new AssertionError("Missing field: " + name);
+    }
+
     @Before
     public void setup() {
         mockHttpProvider = mock(HttpProvider.class);
 
-        PowerMockito.mockStatic(HttpProvider.class);
-        PowerMockito.when(HttpProvider.getDefault()).thenReturn(mockHttpProvider);
+        httpProviders = Mockito.mockStatic(HttpProvider.class);
+        httpProviders.when(HttpProvider::getDefault).thenReturn(mockHttpProvider);
 
         mockAuthProvider = mock(BasicAuthenticationDetailsProvider.class);
         RequestSigner mockRequestSigner = mock(RequestSigner.class);
@@ -66,16 +86,19 @@ public class BaseClientTest {
         when(mockRequestSignerFactory.createRequestSigner(any(), any()))
                 .thenReturn(mockRequestSigner);
 
-        PowerMockito.mockStatic(InternalBuilderAccess.class);
-        PowerMockito.when(InternalBuilderAccess.getService(any()))
+        builderAccess = Mockito.mockStatic(InternalBuilderAccess.class);
+        builderAccess
+                .when(() -> InternalBuilderAccess.getService(any()))
                 .thenReturn(TestBaseClient.SERVICE);
-        PowerMockito.when(InternalBuilderAccess.getRequestSignerFactory(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getRequestSignerFactory(any()))
                 .thenReturn(mockRequestSignerFactory);
         Map<SigningStrategy, RequestSignerFactory> factories = new HashMap<>();
         for (SigningStrategy s : SigningStrategy.values()) {
             factories.put(s, mockRequestSignerFactory);
         }
-        PowerMockito.when(InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
                 .thenReturn(factories);
     }
 
@@ -92,7 +115,7 @@ public class BaseClientTest {
             TestBaseClient client = TestBaseClient.builder().build(mockAuthProvider);
             try {
                 client.setEndpoint("https://first.example.com");
-                OciCircuitBreaker breaker = Whitebox.getInternalState(client, "circuitBreaker");
+                OciCircuitBreaker breaker = getInternalState(client, "circuitBreaker");
                 Future<?> timer = startTimer(breaker, state);
 
                 client.close();
@@ -117,7 +140,7 @@ public class BaseClientTest {
             TestBaseClient client = TestBaseClient.builder().build(mockAuthProvider);
             try {
                 client.setEndpoint("https://first.example.com");
-                OciCircuitBreaker oldBreaker = Whitebox.getInternalState(client, "circuitBreaker");
+                OciCircuitBreaker oldBreaker = getInternalState(client, "circuitBreaker");
                 Future<?> timer = startTimer(oldBreaker, state);
                 HttpClient newHttpClient = configureHttpClient(null);
 
@@ -127,10 +150,10 @@ public class BaseClientTest {
                         "Replacing the endpoint must cancel the old " + state + " timer",
                         timer.isCancelled());
                 assertEquals(CircuitBreaker.State.DISABLED, oldBreaker.getState());
-                OciCircuitBreaker newBreaker = Whitebox.getInternalState(client, "circuitBreaker");
+                OciCircuitBreaker newBreaker = getInternalState(client, "circuitBreaker");
                 assertNotSame(oldBreaker, newBreaker);
                 assertEquals(CircuitBreaker.State.CLOSED, newBreaker.getState());
-                assertSame(newHttpClient, Whitebox.getInternalState(client, "httpClient"));
+                assertSame(newHttpClient, getInternalState(client, "httpClient"));
                 verify(oldHttpClient).close();
                 // Disposing the old breaker must not stop the shared scheduler.
                 Future<?> newTimer = startTimer(newBreaker, state);
@@ -156,7 +179,7 @@ public class BaseClientTest {
 
                 client.setEndpoint("https://second.example.com");
 
-                assertSame(suppliedBreaker, Whitebox.getInternalState(client, "circuitBreaker"));
+                assertSame(suppliedBreaker, getInternalState(client, "circuitBreaker"));
                 assertFalse(timer.isCancelled());
                 assertEquals(state, suppliedBreaker.getState());
 
@@ -176,7 +199,7 @@ public class BaseClientTest {
         HttpClient httpClient = configureHttpClient(null);
         TestBaseClient client = TestBaseClient.builder().build(mockAuthProvider);
         client.setEndpoint("https://first.example.com");
-        OciCircuitBreaker breaker = Whitebox.getInternalState(client, "circuitBreaker");
+        OciCircuitBreaker breaker = getInternalState(client, "circuitBreaker");
         Future<?> timer = startTimer(breaker, CircuitBreaker.State.HALF_OPEN);
         IllegalStateException failure = new IllegalStateException("HTTP close failed");
         doThrow(failure).when(httpClient).close();
@@ -194,7 +217,7 @@ public class BaseClientTest {
         TestBaseClient client = TestBaseClient.builder().build(mockAuthProvider);
         try {
             client.setEndpoint("https://first.example.com");
-            OciCircuitBreaker breaker = Whitebox.getInternalState(client, "circuitBreaker");
+            OciCircuitBreaker breaker = getInternalState(client, "circuitBreaker");
             Future<?> timer = startTimer(breaker, CircuitBreaker.State.HALF_OPEN);
             HttpClientBuilder failingBuilder = mock(HttpClientBuilder.class, RETURNS_SELF);
             IllegalStateException failure = new IllegalStateException("HTTP build failed");
@@ -219,7 +242,8 @@ public class BaseClientTest {
         HttpClientBuilder builder = mock(HttpClientBuilder.class, RETURNS_SELF);
         when(mockHttpProvider.newBuilder()).thenReturn(builder);
         when(builder.build()).thenReturn(httpClient);
-        PowerMockito.when(InternalBuilderAccess.getConfiguration(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getConfiguration(any()))
                 .thenReturn(ClientConfiguration.builder().circuitBreaker(suppliedBreaker).build());
         return httpClient;
     }
@@ -235,9 +259,9 @@ public class BaseClientTest {
             raw.transitionToHalfOpenState();
         }
         // Inspect the scheduled task so cancellation is verified without sleeps or GC timing.
-        AtomicReference<?> stateReference = Whitebox.getInternalState(raw, "stateReference");
+        AtomicReference<?> stateReference = getInternalState(raw, "stateReference");
         Future<?> timer =
-                Whitebox.getInternalState(
+                getInternalState(
                         stateReference.get(),
                         state == CircuitBreaker.State.OPEN
                                 ? "transitionToHalfOpenFuture"

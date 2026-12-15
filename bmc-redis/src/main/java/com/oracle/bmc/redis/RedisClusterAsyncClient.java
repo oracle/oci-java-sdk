@@ -33,7 +33,9 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
             com.oracle.bmc.Services.serviceBuilder()
                     .serviceName(RedisClusterClient.class.getName())
                     .serviceEndpointPrefix("")
-                    .serviceEndpointTemplate("https://redis.{region}.oci.{secondLevelDomain}")
+                    .serviceEndpointTemplate(
+                            "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}")
+                    .endpointServiceName("redis")
                     .build();
 
     private static final org.slf4j.Logger LOG =
@@ -106,12 +108,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
         Objects.requireNonNull(
                 request.getAttachOciCacheUsersDetails(), "attachOciCacheUsersDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, AttachOciCacheUsersResponse::builder)
                 .logger(LOG, "attachOciCacheUsers")
                 .serviceDetails(
                         "RedisCluster",
                         "AttachOciCacheUsers",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/AttachOciCacheUsers")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(AttachOciCacheUsersRequest::builder)
                 .basePath("/20220315")
@@ -141,12 +147,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getWorkRequestId(), "workRequestId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("workRequestId", request.getWorkRequestId());
+
         return clientCall(request, CancelWorkRequestResponse::builder)
                 .logger(LOG, "cancelWorkRequest")
                 .serviceDetails(
                         "RedisCluster",
                         "CancelWorkRequest",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/WorkRequest/CancelWorkRequest")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.DELETE)
                 .requestBuilder(CancelWorkRequestRequest::builder)
                 .basePath("/20220315")
@@ -174,12 +184,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
                 request.getChangeRedisClusterCompartmentDetails(),
                 "changeRedisClusterCompartmentDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, ChangeRedisClusterCompartmentResponse::builder)
                 .logger(LOG, "changeRedisClusterCompartment")
                 .serviceDetails(
                         "RedisCluster",
                         "ChangeRedisClusterCompartment",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/ChangeRedisClusterCompartment")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ChangeRedisClusterCompartmentRequest::builder)
                 .basePath("/20220315")
@@ -213,12 +227,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, ConvertToSecondaryClusterResponse::builder)
                 .logger(LOG, "convertToSecondaryCluster")
                 .serviceDetails(
                         "RedisCluster",
                         "ConvertToSecondaryCluster",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/ConvertToSecondaryCluster")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ConvertToSecondaryClusterRequest::builder)
                 .basePath("/20220315")
@@ -250,12 +268,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, ConvertToStandaloneClusterResponse::builder)
                 .logger(LOG, "convertToStandaloneCluster")
                 .serviceDetails(
                         "RedisCluster",
                         "ConvertToStandaloneCluster",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/ConvertToStandaloneCluster")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ConvertToStandaloneClusterRequest::builder)
                 .basePath("/20220315")
@@ -284,12 +306,15 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
         Objects.requireNonNull(
                 request.getCreateRedisClusterDetails(), "createRedisClusterDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, CreateRedisClusterResponse::builder)
                 .logger(LOG, "createRedisCluster")
                 .serviceDetails(
                         "RedisCluster",
                         "CreateRedisCluster",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/CreateRedisCluster")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(CreateRedisClusterRequest::builder)
                 .basePath("/20220315")
@@ -318,12 +343,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, DeleteRedisClusterResponse::builder)
                 .logger(LOG, "deleteRedisCluster")
                 .serviceDetails(
                         "RedisCluster",
                         "DeleteRedisCluster",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/DeleteRedisCluster")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.DELETE)
                 .requestBuilder(DeleteRedisClusterRequest::builder)
                 .basePath("/20220315")
@@ -350,12 +379,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
         Objects.requireNonNull(
                 request.getDetachOciCacheUsersDetails(), "detachOciCacheUsersDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, DetachOciCacheUsersResponse::builder)
                 .logger(LOG, "detachOciCacheUsers")
                 .serviceDetails(
                         "RedisCluster",
                         "DetachOciCacheUsers",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/DetachOciCacheUsers")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(DetachOciCacheUsersRequest::builder)
                 .basePath("/20220315")
@@ -385,12 +418,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, GetRedisClusterResponse::builder)
                 .logger(LOG, "getRedisCluster")
                 .serviceDetails(
                         "RedisCluster",
                         "GetRedisCluster",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/GetRedisCluster")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(GetRedisClusterRequest::builder)
                 .basePath("/20220315")
@@ -416,12 +453,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getWorkRequestId(), "workRequestId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("workRequestId", request.getWorkRequestId());
+
         return clientCall(request, GetWorkRequestResponse::builder)
                 .logger(LOG, "getWorkRequest")
                 .serviceDetails(
                         "RedisCluster",
                         "GetWorkRequest",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/WorkRequest/GetWorkRequest")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(GetWorkRequestRequest::builder)
                 .basePath("/20220315")
@@ -449,12 +490,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, ListAttachedOciCacheUsersResponse::builder)
                 .logger(LOG, "listAttachedOciCacheUsers")
                 .serviceDetails(
                         "RedisCluster",
                         "ListAttachedOciCacheUsers",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/AttachedOciCacheUser/ListAttachedOciCacheUsers")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(ListAttachedOciCacheUsersRequest::builder)
                 .basePath("/20220315")
@@ -489,12 +534,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, ListRedisClusterNodesResponse::builder)
                 .logger(LOG, "listRedisClusterNodes")
                 .serviceDetails(
                         "RedisCluster",
                         "ListRedisClusterNodes",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/NodeSummary/ListRedisClusterNodes")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListRedisClusterNodesRequest::builder)
                 .basePath("/20220315")
@@ -525,12 +574,15 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
                             ListRedisClustersRequest, ListRedisClustersResponse>
                     handler) {
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, ListRedisClustersResponse::builder)
                 .logger(LOG, "listRedisClusters")
                 .serviceDetails(
                         "RedisCluster",
                         "ListRedisClusters",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisClusterSummary/ListRedisClusters")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListRedisClustersRequest::builder)
                 .basePath("/20220315")
@@ -564,12 +616,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getWorkRequestId(), "workRequestId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("workRequestId", request.getWorkRequestId());
+
         return clientCall(request, ListWorkRequestErrorsResponse::builder)
                 .logger(LOG, "listWorkRequestErrors")
                 .serviceDetails(
                         "RedisCluster",
                         "ListWorkRequestErrors",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/WorkRequestError/ListWorkRequestErrors")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListWorkRequestErrorsRequest::builder)
                 .basePath("/20220315")
@@ -601,12 +657,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getWorkRequestId(), "workRequestId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("workRequestId", request.getWorkRequestId());
+
         return clientCall(request, ListWorkRequestLogsResponse::builder)
                 .logger(LOG, "listWorkRequestLogs")
                 .serviceDetails(
                         "RedisCluster",
                         "ListWorkRequestLogs",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/WorkRequestLogEntry/ListWorkRequestLogs")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListWorkRequestLogsRequest::builder)
                 .basePath("/20220315")
@@ -636,12 +696,15 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
                             ListWorkRequestsRequest, ListWorkRequestsResponse>
                     handler) {
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+
         return clientCall(request, ListWorkRequestsResponse::builder)
                 .logger(LOG, "listWorkRequests")
                 .serviceDetails(
                         "RedisCluster",
                         "ListWorkRequests",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/WorkRequest/ListWorkRequests")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.GET)
                 .requestBuilder(ListWorkRequestsRequest::builder)
                 .basePath("/20220315")
@@ -674,12 +737,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, SwitchoverResponse::builder)
                 .logger(LOG, "switchover")
                 .serviceDetails(
                         "RedisCluster",
                         "Switchover",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/Switchover")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(SwitchoverRequest::builder)
                 .basePath("/20220315")
@@ -709,12 +776,16 @@ public class RedisClusterAsyncClient extends com.oracle.bmc.http.internal.BaseAs
         Objects.requireNonNull(
                 request.getUpdateRedisClusterDetails(), "updateRedisClusterDetails is required");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, UpdateRedisClusterResponse::builder)
                 .logger(LOG, "updateRedisCluster")
                 .serviceDetails(
                         "RedisCluster",
                         "UpdateRedisCluster",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/RedisCluster/UpdateRedisCluster")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.PUT)
                 .requestBuilder(UpdateRedisClusterRequest::builder)
                 .basePath("/20220315")

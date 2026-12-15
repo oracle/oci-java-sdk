@@ -4,7 +4,7 @@
   <parent>
     <groupId>com.oracle.oci.sdk</groupId>
     <artifactId>oci-java-sdk</artifactId>
-    <version>3.104.0</version>
+    <version>3.105.0</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
 
@@ -14,20 +14,8 @@
   <url>https://docs.oracle.com/iaas/Content/API/SDKDocs/javasdk.htm</url>
   <properties>
     <jetty.version>9.4.58.v20250814</jetty.version>
-    <maven-surefire-plugin.argLine>--illegal-access=warn
-      --add-opens=java.base/java.io=ALL-UNNAMED
-      --add-opens=java.base/java.lang=ALL-UNNAMED
-      --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
-      --add-opens=java.base/java.net=ALL-UNNAMED
-      --add-opens=java.base/java.nio.channels=ALL-UNNAMED
-      --add-opens=java.base/java.text=ALL-UNNAMED
-      --add-opens=java.base/java.security=ALL-UNNAMED
-      --add-opens=java.base/java.util=ALL-UNNAMED
-      --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
-      --add-opens=java.base/java.util.regex=ALL-UNNAMED
-      --add-opens=java.base/java.util.stream=ALL-UNNAMED
-      --add-opens=java.base/java.time=ALL-UNNAMED
-    </maven-surefire-plugin.argLine>
+    <!-- EnvironmentVariablesHelper changes ProcessEnvironment in the existing environment tests. -->
+    <maven-surefire-plugin.argLine>${mockito.agent.argLine} --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED</maven-surefire-plugin.argLine>
   </properties>
   <profiles>
     <profile>
@@ -98,12 +86,12 @@
     <dependency>
       <groupId>com.oracle.oci.sdk</groupId>
       <artifactId>oci-java-sdk-circuitbreaker</artifactId>
-      <version>3.104.0</version>
+      <version>3.105.0</version>
     </dependency>
     <dependency>
       <groupId>com.oracle.oci.sdk</groupId>
       <artifactId>oci-java-sdk-common-httpclient</artifactId>
-      <version>3.104.0</version>
+      <version>3.105.0</version>
     </dependency>
     <!-- Test dependencies -->
     <dependency>
@@ -148,7 +136,7 @@
     <dependency>
       <groupId>com.oracle.oci.sdk</groupId>
       <artifactId>oci-java-sdk-common-httpclient-jersey</artifactId>
-      <version>3.104.0</version>
+      <version>3.105.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -172,21 +160,6 @@
       <artifactId>mockito-core</artifactId>
       <scope>test</scope>
     </dependency>
-    <dependency>
-      <groupId>org.powermock</groupId>
-      <artifactId>powermock-core</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.powermock</groupId>
-      <artifactId>powermock-module-junit4</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.powermock</groupId>
-      <artifactId>powermock-api-mockito2</artifactId>
-      <scope>test</scope>
-    </dependency>
     <!-- Build only dependencies -->
     <dependency>
       <groupId>jakarta.annotation</groupId>
@@ -197,6 +170,24 @@
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
+    </dependency>
+      <dependency>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter-api</artifactId>
+          <version>5.10.0</version>
+          <scope>test</scope>
+      </dependency>
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-junit-jupiter</artifactId>
+      <version>${mockito.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.github.stefanbirkner</groupId>
+      <artifactId>system-rules</artifactId>
+      <version>1.16.0</version>
+      <scope>test</scope>
     </dependency>
   </dependencies>
 </project>

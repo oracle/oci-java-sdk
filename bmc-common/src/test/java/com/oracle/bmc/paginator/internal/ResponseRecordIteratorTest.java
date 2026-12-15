@@ -12,13 +12,11 @@ import java.util.function.Function;
 
 import org.junit.Assert;
 import org.junit.Test;
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
 
 import static org.mockito.Mockito.when;
 
-@PrepareForTest(ResponseRecordIteratorTest.class)
 public class ResponseRecordIteratorTest {
 
     @Test
@@ -56,7 +54,7 @@ public class ResponseRecordIteratorTest {
                 requestBuilderFunction = Mockito.mock(Function.class);
 
         UserRequest request = new UserRequest();
-        when(requestBuilderFunction.apply(Matchers.any())).thenReturn(request);
+        when(requestBuilderFunction.apply(ArgumentMatchers.any())).thenReturn(request);
         ResponseRecordIterator iterator =
                 new ResponseRecordIterator(
                         request,
@@ -108,7 +106,7 @@ public class ResponseRecordIteratorTest {
                 requestBuilderFunction = Mockito.mock(Function.class);
 
         UserRequest request = new UserRequest();
-        when(requestBuilderFunction.apply(Matchers.any())).thenReturn(request);
+        when(requestBuilderFunction.apply(ArgumentMatchers.any())).thenReturn(request);
         ResponseRecordIterator iterator =
                 new ResponseRecordIterator(
                         request,

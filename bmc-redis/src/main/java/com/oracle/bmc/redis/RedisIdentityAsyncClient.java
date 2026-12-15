@@ -33,7 +33,9 @@ public class RedisIdentityAsyncClient extends com.oracle.bmc.http.internal.BaseA
             com.oracle.bmc.Services.serviceBuilder()
                     .serviceName(RedisIdentityClient.class.getName())
                     .serviceEndpointPrefix("")
-                    .serviceEndpointTemplate("https://redis.{region}.oci.{secondLevelDomain}")
+                    .serviceEndpointTemplate(
+                            "https://redis.{region}.{dualStack?ds.:}oci.{secondLevelDomain}")
+                    .endpointServiceName("redis")
                     .build();
 
     private static final org.slf4j.Logger LOG =
@@ -106,12 +108,16 @@ public class RedisIdentityAsyncClient extends com.oracle.bmc.http.internal.BaseA
 
         Validate.notBlank(request.getRedisClusterId(), "redisClusterId must not be blank");
 
+        java.util.Map<String, Object> requiredParametersMap = new java.util.HashMap<>();
+        requiredParametersMap.put("redisClusterId", request.getRedisClusterId());
+
         return clientCall(request, CreateIdentityTokenResponse::builder)
                 .logger(LOG, "createIdentityToken")
                 .serviceDetails(
                         "RedisIdentity",
                         "CreateIdentityToken",
                         "https://docs.oracle.com/iaas/api/#/en/ocicache/20220315/CreateIdentityTokenDetails/CreateIdentityToken")
+                .requiredParametersMap(requiredParametersMap)
                 .method(com.oracle.bmc.http.client.Method.POST)
                 .requestBuilder(CreateIdentityTokenRequest::builder)
                 .basePath("/20220315")

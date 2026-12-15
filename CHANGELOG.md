@@ -4,6 +4,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 
+## 3.105.0 - 2026-12-15
+### Added 
+- Support for IPv6 connectivity through dual-stack endpoints in the OCI Cache service 
+- Support for storing cluster and pipeline service logs in a designated cluster in the OpenSearch service 
+- Support for filtering and grouping usage by invoice ID in the Usage API service 
+- Support for scheduling reconciliation reports for a single invoice or for each new invoice in the Usage API service 
+- Support for selecting portable subnets for public and private load balancers in the Kubernetes Engine service 
+- Support for retrieving and listing demand signal item and delivery fulfillment summaries in the OCI Control Center service 
+- Support for listing holding availability and delivered resources in the OCI Control Center service 
+- Support for creating, retrieving, and listing capacity movement requests in the OCI Control Center service 
+- Support for managing application labels and importing or exporting them in the Java Management service 
+- Support for filtering application usage by label and analysis results by work request in the Java Management service 
+- Support for scheduled and enhanced fleet data exports in the Java Management service 
+- Support for selecting Exadata release version 26.1 when creating Guest OS and ExaDB Stack collections in the Exadata Fleet Update service 
+- Support for listing supported release versions in the Exadata Fleet Update service 
+- Support for specifying preferred regions on inference requests in the Generative AI Inference service  
+
+### Breaking Changes 
+- The model classes `CreateInternalOccmDemandSignalDeliveryDetails`, `InternalOccmDemandSignal`, `InternalOccmDemandSignalCatalogResource`, `InternalOccmDemandSignalCatalogResourceCollection`, `InternalOccmDemandSignalCatalogResourceSummary`, `InternalOccmDemandSignalCollection`, `InternalOccmDemandSignalDelivery`, `InternalOccmDemandSignalDeliveryCollection`, `InternalOccmDemandSignalDeliverySummary`, `InternalOccmDemandSignalItemCollection`, `InternalOccmDemandSignalItemSummary`, `InternalOccmDemandSignalSummary`, `OccmDemandSignalCatalog`, `OccmDemandSignalCatalogCollection`, `OccmDemandSignalCatalogSummary`, `UpdateInternalOccCapacityRequestDetails`, `UpdateInternalOccmDemandSignalDeliveryDetails`, and `UpdateInternalOccmDemandSignalDetails` were removed from the OCI Control Center service 
+- The `InternalDemandSignal` and `InternalDemandSignalAsync` interfaces and the `InternalDemandSignalClient` and `InternalDemandSignalAsyncClient` clients were removed from the OCI Control Center service 
+- The methods `listInternalNamespaceOccOverviews`, `listInternalOccHandoverResourceBlockDetails`, `listInternalOccHandoverResourceBlocks`, `listOccAvailabilityCatalogsInternal`, `listOccCapacityRequestsInternal`, `patchInternalOccCapacityRequest`, and `updateInternalOccCapacityRequest` were removed from `CapacityManagement`, `CapacityManagementAsync`, `CapacityManagementClient`, and `CapacityManagementAsyncClient` in the OCI Control Center service 
+- Deprecated model constructors for `CreateOccCustomerGroupDetails`, `OccCustomerGroup`, `OccCustomerGroupSummary`, `OccmDemandSignal`, `OccmDemandSignalSummary`, and `UpdateOccCustomerGroupDetails` changed to include customer group configuration and demand signal metadata in the OCI Control Center service 
+- The deprecated constructor of `ServiceLbConfigDetails` changed to include load balancer subnet sets in the Kubernetes Engine service 
+- The deprecated constructor of `GuestOsExadataReleaseVersionFilter` changed to include custom Exadata release versions in the Exadata Fleet Update service 
+- Deprecated model constructors for `ApplicationInstallationUsageSummary`, `ApplicationUsage`, `DeployedApplicationInstallationUsageSummary`, `DeployedApplicationUsage`, and `ExportDataFilters` changed to include application labels and export filters in the Java Management service 
+- Deprecated model constructors for `CreateOpensearchClusterDetails`, `CreateOpensearchClusterPipelineDetails`, `OpensearchCluster`, `OpensearchClusterInternalDetails`, `OpensearchClusterPipeline`, `OpensearchClusterPipelineSummary`, `OpensearchClusterSummary`, `UpdateClusterSpecsDetails`, `UpdateOpensearchClusterDetails`, and `UpdateOpensearchClusterPipelineDetails` changed to include cluster and pipeline logging configuration in the OpenSearch service 
+- Deprecated model constructors for `RedisCluster` and `RedisClusterSummary` changed to include IPv6 endpoint addresses in the OCI Cache service 
+- Deprecated model constructors for `CreateScheduleDetails`, `Schedule`, `ScheduleSummary`, `ScheduledRun`, `ScheduledRunSummary`, `UpdateScheduleDetails`, and `UsageSummary` changed to include invoice IDs and scheduled report configuration and metadata in the Usage API service
+
 ## 3.104.0 - 2026-12-08
 ### Added 
 - Support for the Vector database workload of Autonomous AI Database in the Database service 

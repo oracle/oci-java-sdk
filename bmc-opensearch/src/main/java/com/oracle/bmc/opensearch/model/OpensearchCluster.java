@@ -99,7 +99,8 @@ public final class OpensearchCluster
         "maintenanceDetails",
         "loadBalancerConfig",
         "certificateConfig",
-        "remoteReindexTrustConfig"
+        "remoteReindexTrustConfig",
+        "loggingConfig"
     })
     public OpensearchCluster(
             String id,
@@ -173,7 +174,8 @@ public final class OpensearchCluster
             MaintenanceDetails maintenanceDetails,
             LoadBalancerConfig loadBalancerConfig,
             CertificateConfig certificateConfig,
-            RemoteReindexTrustConfig remoteReindexTrustConfig) {
+            RemoteReindexTrustConfig remoteReindexTrustConfig,
+            LoggingConfig loggingConfig) {
         super();
         this.id = id;
         this.displayName = displayName;
@@ -247,6 +249,7 @@ public final class OpensearchCluster
         this.loadBalancerConfig = loadBalancerConfig;
         this.certificateConfig = certificateConfig;
         this.remoteReindexTrustConfig = remoteReindexTrustConfig;
+        this.loggingConfig = loggingConfig;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -1322,6 +1325,15 @@ public final class OpensearchCluster
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+        private LoggingConfig loggingConfig;
+
+        public Builder loggingConfig(LoggingConfig loggingConfig) {
+            this.loggingConfig = loggingConfig;
+            this.__explicitlySet__.add("loggingConfig");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
@@ -1399,7 +1411,8 @@ public final class OpensearchCluster
                             this.maintenanceDetails,
                             this.loadBalancerConfig,
                             this.certificateConfig,
-                            this.remoteReindexTrustConfig);
+                            this.remoteReindexTrustConfig,
+                            this.loggingConfig);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -1624,6 +1637,9 @@ public final class OpensearchCluster
             }
             if (model.wasPropertyExplicitlySet("remoteReindexTrustConfig")) {
                 this.remoteReindexTrustConfig(model.getRemoteReindexTrustConfig());
+            }
+            if (model.wasPropertyExplicitlySet("loggingConfig")) {
+                this.loggingConfig(model.getLoggingConfig());
             }
             return this;
         }
@@ -2606,6 +2622,13 @@ public final class OpensearchCluster
         return remoteReindexTrustConfig;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+    private final LoggingConfig loggingConfig;
+
+    public LoggingConfig getLoggingConfig() {
+        return loggingConfig;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -2708,6 +2731,7 @@ public final class OpensearchCluster
         sb.append(", certificateConfig=").append(String.valueOf(this.certificateConfig));
         sb.append(", remoteReindexTrustConfig=")
                 .append(String.valueOf(this.remoteReindexTrustConfig));
+        sb.append(", loggingConfig=").append(String.valueOf(this.loggingConfig));
         sb.append(")");
         return sb.toString();
     }
@@ -2815,6 +2839,7 @@ public final class OpensearchCluster
                 && java.util.Objects.equals(this.certificateConfig, other.certificateConfig)
                 && java.util.Objects.equals(
                         this.remoteReindexTrustConfig, other.remoteReindexTrustConfig)
+                && java.util.Objects.equals(this.loggingConfig, other.loggingConfig)
                 && super.equals(other);
     }
 
@@ -3084,6 +3109,9 @@ public final class OpensearchCluster
                         + (this.remoteReindexTrustConfig == null
                                 ? 43
                                 : this.remoteReindexTrustConfig.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.loggingConfig == null ? 43 : this.loggingConfig.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

@@ -23,6 +23,8 @@ public enum OperationType implements com.oracle.bmc.http.internal.BmcEnum {
     ScanLibraryUsage("SCAN_LIBRARY_USAGE"),
     ScanLibraryDynamicUsage("SCAN_LIBRARY_DYNAMIC_USAGE"),
     ExportDataCsv("EXPORT_DATA_CSV"),
+    ExportLabels("EXPORT_LABELS"),
+    ImportLabels("IMPORT_LABELS"),
     CreateDrsFile("CREATE_DRS_FILE"),
     UpdateDrsFile("UPDATE_DRS_FILE"),
     DeleteDrsFile("DELETE_DRS_FILE"),

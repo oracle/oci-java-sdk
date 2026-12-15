@@ -13,6 +13,7 @@ import org.eclipse.jetty.websocket.api.Session;
 import org.eclipse.jetty.websocket.client.ClientUpgradeRequest;
 import org.eclipse.jetty.websocket.client.WebSocketClient;
 
+import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.Before;
@@ -44,6 +45,14 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 
 public class RealtimeSpeechClientTest {
+    private AutoCloseable mocks;
+
+    @After
+    public void closeMocks() throws Exception {
+        if (mocks != null) {
+            mocks.close();
+        }
+    }
 
     @Mock WebSocketClient mockWebsocketClient;
 
@@ -61,7 +70,7 @@ public class RealtimeSpeechClientTest {
 
     @Before
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
+        mocks = MockitoAnnotations.openMocks(this);
 
         this.realtimeSpeechClient =
                 new RealtimeSpeechClient(

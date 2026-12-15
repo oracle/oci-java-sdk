@@ -27,6 +27,10 @@ public final class ScheduleSummary
         "name",
         "description",
         "timeNextRun",
+        "reportType",
+        "timeScheduleEnded",
+        "outputFileFormat",
+        "outputOptions",
         "scheduleRecurrences",
         "timeScheduled",
         "freeformTags",
@@ -39,6 +43,10 @@ public final class ScheduleSummary
             String name,
             String description,
             java.util.Date timeNextRun,
+            Schedule.ReportType reportType,
+            java.util.Date timeScheduleEnded,
+            Schedule.OutputFileFormat outputFileFormat,
+            OutputOptions outputOptions,
             String scheduleRecurrences,
             java.util.Date timeScheduled,
             java.util.Map<String, String> freeformTags,
@@ -50,6 +58,10 @@ public final class ScheduleSummary
         this.name = name;
         this.description = description;
         this.timeNextRun = timeNextRun;
+        this.reportType = reportType;
+        this.timeScheduleEnded = timeScheduleEnded;
+        this.outputFileFormat = outputFileFormat;
+        this.outputOptions = outputOptions;
         this.scheduleRecurrences = scheduleRecurrences;
         this.timeScheduled = timeScheduled;
         this.freeformTags = freeformTags;
@@ -120,11 +132,66 @@ public final class ScheduleSummary
             this.__explicitlySet__.add("timeNextRun");
             return this;
         }
+        /** The scheduled report type. */
+        @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+        private Schedule.ReportType reportType;
+
+        /**
+         * The scheduled report type.
+         *
+         * @param reportType the value to set
+         * @return this builder
+         */
+        public Builder reportType(Schedule.ReportType reportType) {
+            this.reportType = reportType;
+            this.__explicitlySet__.add("reportType");
+            return this;
+        }
+        /** The date and time after which no new scheduled runs are created. */
+        @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+        private java.util.Date timeScheduleEnded;
+
+        /**
+         * The date and time after which no new scheduled runs are created.
+         *
+         * @param timeScheduleEnded the value to set
+         * @return this builder
+         */
+        public Builder timeScheduleEnded(java.util.Date timeScheduleEnded) {
+            this.timeScheduleEnded = timeScheduleEnded;
+            this.__explicitlySet__.add("timeScheduleEnded");
+            return this;
+        }
+        /** The scheduled report output file format. */
+        @com.fasterxml.jackson.annotation.JsonProperty("outputFileFormat")
+        private Schedule.OutputFileFormat outputFileFormat;
+
+        /**
+         * The scheduled report output file format.
+         *
+         * @param outputFileFormat the value to set
+         * @return this builder
+         */
+        public Builder outputFileFormat(Schedule.OutputFileFormat outputFileFormat) {
+            this.outputFileFormat = outputFileFormat;
+            this.__explicitlySet__.add("outputFileFormat");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+        private OutputOptions outputOptions;
+
+        public Builder outputOptions(OutputOptions outputOptions) {
+            this.outputOptions = outputOptions;
+            this.__explicitlySet__.add("outputOptions");
+            return this;
+        }
         /**
          * Specifies the frequency according to when the schedule will be run, in the
          * x-obmcs-recurring-time format described in [RFC 5545 section
          * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values
-         * are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and
+         * EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("scheduleRecurrences")
         private String scheduleRecurrences;
@@ -133,7 +200,8 @@ public final class ScheduleSummary
          * Specifies the frequency according to when the schedule will be run, in the
          * x-obmcs-recurring-time format described in [RFC 5545 section
          * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values
-         * are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and
+         * EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          *
          * @param scheduleRecurrences the value to set
          * @return this builder
@@ -250,6 +318,10 @@ public final class ScheduleSummary
                             this.name,
                             this.description,
                             this.timeNextRun,
+                            this.reportType,
+                            this.timeScheduleEnded,
+                            this.outputFileFormat,
+                            this.outputOptions,
                             this.scheduleRecurrences,
                             this.timeScheduled,
                             this.freeformTags,
@@ -275,6 +347,18 @@ public final class ScheduleSummary
             }
             if (model.wasPropertyExplicitlySet("timeNextRun")) {
                 this.timeNextRun(model.getTimeNextRun());
+            }
+            if (model.wasPropertyExplicitlySet("reportType")) {
+                this.reportType(model.getReportType());
+            }
+            if (model.wasPropertyExplicitlySet("timeScheduleEnded")) {
+                this.timeScheduleEnded(model.getTimeScheduleEnded());
+            }
+            if (model.wasPropertyExplicitlySet("outputFileFormat")) {
+                this.outputFileFormat(model.getOutputFileFormat());
+            }
+            if (model.wasPropertyExplicitlySet("outputOptions")) {
+                this.outputOptions(model.getOutputOptions());
             }
             if (model.wasPropertyExplicitlySet("scheduleRecurrences")) {
                 this.scheduleRecurrences(model.getScheduleRecurrences());
@@ -359,11 +443,58 @@ public final class ScheduleSummary
         return timeNextRun;
     }
 
+    /** The scheduled report type. */
+    @com.fasterxml.jackson.annotation.JsonProperty("reportType")
+    private final Schedule.ReportType reportType;
+
+    /**
+     * The scheduled report type.
+     *
+     * @return the value
+     */
+    public Schedule.ReportType getReportType() {
+        return reportType;
+    }
+
+    /** The date and time after which no new scheduled runs are created. */
+    @com.fasterxml.jackson.annotation.JsonProperty("timeScheduleEnded")
+    private final java.util.Date timeScheduleEnded;
+
+    /**
+     * The date and time after which no new scheduled runs are created.
+     *
+     * @return the value
+     */
+    public java.util.Date getTimeScheduleEnded() {
+        return timeScheduleEnded;
+    }
+
+    /** The scheduled report output file format. */
+    @com.fasterxml.jackson.annotation.JsonProperty("outputFileFormat")
+    private final Schedule.OutputFileFormat outputFileFormat;
+
+    /**
+     * The scheduled report output file format.
+     *
+     * @return the value
+     */
+    public Schedule.OutputFileFormat getOutputFileFormat() {
+        return outputFileFormat;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("outputOptions")
+    private final OutputOptions outputOptions;
+
+    public OutputOptions getOutputOptions() {
+        return outputOptions;
+    }
+
     /**
      * Specifies the frequency according to when the schedule will be run, in the
      * x-obmcs-recurring-time format described in [RFC 5545 section
-     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are :
-     * ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are:
+     * ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for
+     * INVOICE_RECONCILIATION report type.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("scheduleRecurrences")
     private final String scheduleRecurrences;
@@ -371,8 +502,9 @@ public final class ScheduleSummary
     /**
      * Specifies the frequency according to when the schedule will be run, in the
      * x-obmcs-recurring-time format described in [RFC 5545 section
-     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are :
-     * ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are:
+     * ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for
+     * INVOICE_RECONCILIATION report type.
      *
      * @return the value
      */
@@ -484,6 +616,10 @@ public final class ScheduleSummary
         sb.append(", name=").append(String.valueOf(this.name));
         sb.append(", description=").append(String.valueOf(this.description));
         sb.append(", timeNextRun=").append(String.valueOf(this.timeNextRun));
+        sb.append(", reportType=").append(String.valueOf(this.reportType));
+        sb.append(", timeScheduleEnded=").append(String.valueOf(this.timeScheduleEnded));
+        sb.append(", outputFileFormat=").append(String.valueOf(this.outputFileFormat));
+        sb.append(", outputOptions=").append(String.valueOf(this.outputOptions));
         sb.append(", scheduleRecurrences=").append(String.valueOf(this.scheduleRecurrences));
         sb.append(", timeScheduled=").append(String.valueOf(this.timeScheduled));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
@@ -508,6 +644,10 @@ public final class ScheduleSummary
                 && java.util.Objects.equals(this.name, other.name)
                 && java.util.Objects.equals(this.description, other.description)
                 && java.util.Objects.equals(this.timeNextRun, other.timeNextRun)
+                && java.util.Objects.equals(this.reportType, other.reportType)
+                && java.util.Objects.equals(this.timeScheduleEnded, other.timeScheduleEnded)
+                && java.util.Objects.equals(this.outputFileFormat, other.outputFileFormat)
+                && java.util.Objects.equals(this.outputOptions, other.outputOptions)
                 && java.util.Objects.equals(this.scheduleRecurrences, other.scheduleRecurrences)
                 && java.util.Objects.equals(this.timeScheduled, other.timeScheduled)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
@@ -525,6 +665,16 @@ public final class ScheduleSummary
         result = (result * PRIME) + (this.name == null ? 43 : this.name.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
         result = (result * PRIME) + (this.timeNextRun == null ? 43 : this.timeNextRun.hashCode());
+        result = (result * PRIME) + (this.reportType == null ? 43 : this.reportType.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.timeScheduleEnded == null ? 43 : this.timeScheduleEnded.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.outputFileFormat == null ? 43 : this.outputFileFormat.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.outputOptions == null ? 43 : this.outputOptions.hashCode());
         result =
                 (result * PRIME)
                         + (this.scheduleRecurrences == null

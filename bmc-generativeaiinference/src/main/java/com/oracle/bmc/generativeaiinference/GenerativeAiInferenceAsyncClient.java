@@ -124,6 +124,9 @@ public class GenerativeAiInferenceAsyncClient extends com.oracle.bmc.http.intern
                 .accept("application/json")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .hasBody()
                 .handleBody(
                         com.oracle.bmc.generativeaiinference.model.ApplyGuardrailsResult.class,
@@ -157,6 +160,9 @@ public class GenerativeAiInferenceAsyncClient extends com.oracle.bmc.http.intern
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
                 .appendHeader("opc-guardrail-metadata", request.getOpcGuardrailMetadata())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .hasBody()
                 .handleBody(
                         com.oracle.bmc.generativeaiinference.model.ChatResult.class,
@@ -193,6 +199,9 @@ public class GenerativeAiInferenceAsyncClient extends com.oracle.bmc.http.intern
                 .accept("application/json")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .hasBody()
                 .handleBody(
                         com.oracle.bmc.generativeaiinference.model.EmbedTextResult.class,
@@ -304,6 +313,9 @@ public class GenerativeAiInferenceAsyncClient extends com.oracle.bmc.http.intern
                 .accept("application/json")
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader(
+                        "opc-genai-preferred-routing-regions",
+                        request.getOpcGenaiPreferredRoutingRegions())
                 .hasBody()
                 .handleBody(
                         com.oracle.bmc.generativeaiinference.model.RerankTextResult.class,

@@ -23,15 +23,22 @@ package com.oracle.bmc.containerengine.model;
 public final class ServiceLbConfigDetails
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"freeformTags", "definedTags", "backendNsgIds"})
+    @java.beans.ConstructorProperties({
+        "freeformTags",
+        "definedTags",
+        "backendNsgIds",
+        "loadBalancerSubnetSets"
+    })
     public ServiceLbConfigDetails(
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
-            java.util.List<String> backendNsgIds) {
+            java.util.List<String> backendNsgIds,
+            java.util.List<LoadBalancerSubnetSetDetails> loadBalancerSubnetSets) {
         super();
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
         this.backendNsgIds = backendNsgIds;
+        this.loadBalancerSubnetSets = loadBalancerSubnetSets;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -106,6 +113,30 @@ public final class ServiceLbConfigDetails
             this.__explicitlySet__.add("backendNsgIds");
             return this;
         }
+        /**
+         * Ordered default subnet selections for Kubernetes Service load balancers. Allows at most
+         * one {@code PUBLIC} item and one {@code PRIVATE} item. Each item contains one regional
+         * subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load
+         * Balancers.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("loadBalancerSubnetSets")
+        private java.util.List<LoadBalancerSubnetSetDetails> loadBalancerSubnetSets;
+
+        /**
+         * Ordered default subnet selections for Kubernetes Service load balancers. Allows at most
+         * one {@code PUBLIC} item and one {@code PRIVATE} item. Each item contains one regional
+         * subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load
+         * Balancers.
+         *
+         * @param loadBalancerSubnetSets the value to set
+         * @return this builder
+         */
+        public Builder loadBalancerSubnetSets(
+                java.util.List<LoadBalancerSubnetSetDetails> loadBalancerSubnetSets) {
+            this.loadBalancerSubnetSets = loadBalancerSubnetSets;
+            this.__explicitlySet__.add("loadBalancerSubnetSets");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -113,7 +144,10 @@ public final class ServiceLbConfigDetails
         public ServiceLbConfigDetails build() {
             ServiceLbConfigDetails model =
                     new ServiceLbConfigDetails(
-                            this.freeformTags, this.definedTags, this.backendNsgIds);
+                            this.freeformTags,
+                            this.definedTags,
+                            this.backendNsgIds,
+                            this.loadBalancerSubnetSets);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -130,6 +164,9 @@ public final class ServiceLbConfigDetails
             }
             if (model.wasPropertyExplicitlySet("backendNsgIds")) {
                 this.backendNsgIds(model.getBackendNsgIds());
+            }
+            if (model.wasPropertyExplicitlySet("loadBalancerSubnetSets")) {
+                this.loadBalancerSubnetSets(model.getLoadBalancerSubnetSets());
             }
             return this;
         }
@@ -207,6 +244,25 @@ public final class ServiceLbConfigDetails
         return backendNsgIds;
     }
 
+    /**
+     * Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one
+     * {@code PUBLIC} item and one {@code PRIVATE} item. Each item contains one regional subnet or
+     * an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("loadBalancerSubnetSets")
+    private final java.util.List<LoadBalancerSubnetSetDetails> loadBalancerSubnetSets;
+
+    /**
+     * Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one
+     * {@code PUBLIC} item and one {@code PRIVATE} item. Each item contains one regional subnet or
+     * an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+     *
+     * @return the value
+     */
+    public java.util.List<LoadBalancerSubnetSetDetails> getLoadBalancerSubnetSets() {
+        return loadBalancerSubnetSets;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -225,6 +281,7 @@ public final class ServiceLbConfigDetails
         sb.append("freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(", backendNsgIds=").append(String.valueOf(this.backendNsgIds));
+        sb.append(", loadBalancerSubnetSets=").append(String.valueOf(this.loadBalancerSubnetSets));
         sb.append(")");
         return sb.toString();
     }
@@ -242,6 +299,8 @@ public final class ServiceLbConfigDetails
         return java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && java.util.Objects.equals(this.backendNsgIds, other.backendNsgIds)
+                && java.util.Objects.equals(
+                        this.loadBalancerSubnetSets, other.loadBalancerSubnetSets)
                 && super.equals(other);
     }
 
@@ -254,6 +313,11 @@ public final class ServiceLbConfigDetails
         result =
                 (result * PRIME)
                         + (this.backendNsgIds == null ? 43 : this.backendNsgIds.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.loadBalancerSubnetSets == null
+                                ? 43
+                                : this.loadBalancerSubnetSets.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

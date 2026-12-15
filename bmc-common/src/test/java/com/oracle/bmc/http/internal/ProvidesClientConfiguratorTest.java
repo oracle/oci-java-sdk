@@ -17,12 +17,9 @@ import com.oracle.bmc.http.signing.RequestSignerFactory;
 import com.oracle.bmc.http.signing.SigningStrategy;
 import com.oracle.bmc.util.CircuitBreakerUtils;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.junit.Before;
+import org.junit.After;
+import org.mockito.MockedStatic;
 
 import java.io.InputStream;
 import java.util.*;
@@ -30,15 +27,18 @@ import java.util.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({
-    HttpProvider.class,
-    InternalBuilderAccess.class,
-    LoggerFactory.class,
-    Logger.class,
-    BaseClient.class
-})
 public class ProvidesClientConfiguratorTest {
+    private MockedStatic<InternalBuilderAccess> builderAccess;
+
+    @Before
+    public void setUpStaticMocks() {
+        builderAccess = mockStatic(InternalBuilderAccess.class);
+    }
+
+    @After
+    public void closeStaticMocks() {
+        builderAccess.close();
+    }
 
     // Mocking client configurator provider
     private class AuthClientConfiguratorProvider
@@ -196,31 +196,30 @@ public class ProvidesClientConfiguratorTest {
         when(mockHttpProvider.newBuilder()).thenReturn(mockHttpClientBuilder);
 
         // Mock static methods in InternalBuilderAccess class
-        PowerMockito.mockStatic(InternalBuilderAccess.class);
-        PowerMockito.when(InternalBuilderAccess.getService(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getService(any()))
                 .thenReturn(TestBaseClient.SERVICE);
-        PowerMockito.when(InternalBuilderAccess.getRequestSignerFactory(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getRequestSignerFactory(any()))
                 .thenReturn(mockRequestSignerFactory);
 
         Map<SigningStrategy, RequestSignerFactory> factories = new HashMap<>();
         for (SigningStrategy s : SigningStrategy.values()) {
             factories.put(s, mockRequestSignerFactory);
         }
-        PowerMockito.when(InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
                 .thenReturn(factories);
-        PowerMockito.when(InternalBuilderAccess.getHttpProvider(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getHttpProvider(any()))
                 .thenReturn(mockHttpProvider);
         List<ClientConfigurator> clientConfiguratorList = new ArrayList<>();
         clientConfiguratorList.add(clientConfigurator);
 
         // passing mocked configurator as part of additional Client configurators
         //
-        // PowerMockito.when(InternalBuilderAccess.getAdditionalClientConfigurators(any())).thenReturn(clientConfiguratorList);
-
-        // Mock the logger
-        Logger mockLogger = mock(Logger.class);
-        PowerMockito.mockStatic(LoggerFactory.class);
-        when(LoggerFactory.getLogger(any(Class.class))).thenReturn(mockLogger);
+        // builderAccess.when(() ->
+        // InternalBuilderAccess.getAdditionalClientConfigurators(any())).thenReturn(clientConfiguratorList);
 
         // Mock the clientConfigurator as a mock
 
@@ -272,29 +271,28 @@ public class ProvidesClientConfiguratorTest {
         HttpProvider mockHttpProvider = mock(HttpProvider.class);
         when(mockHttpProvider.newBuilder()).thenReturn(mockHttpClientBuilder);
 
-        PowerMockito.mockStatic(InternalBuilderAccess.class);
-        PowerMockito.when(InternalBuilderAccess.getService(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getService(any()))
                 .thenReturn(TestBaseClient.SERVICE);
-        PowerMockito.when(InternalBuilderAccess.getRequestSignerFactory(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getRequestSignerFactory(any()))
                 .thenReturn(mockRequestSignerFactory);
 
         Map<SigningStrategy, RequestSignerFactory> factories = new HashMap<>();
         for (SigningStrategy s : SigningStrategy.values()) {
             factories.put(s, mockRequestSignerFactory);
         }
-        PowerMockito.when(InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
                 .thenReturn(factories);
-        PowerMockito.when(InternalBuilderAccess.getHttpProvider(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getHttpProvider(any()))
                 .thenReturn(mockHttpProvider);
 
         // passed as preferred client configurator
-        PowerMockito.when(InternalBuilderAccess.getClientConfigurator(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getClientConfigurator(any()))
                 .thenReturn(clientConfigurator);
-
-        // Mock the logger
-        Logger mockLogger = mock(Logger.class);
-        PowerMockito.mockStatic(LoggerFactory.class);
-        when(LoggerFactory.getLogger(any(Class.class))).thenReturn(mockLogger);
 
         // Create or spy on the client (TestBaseClient)
         TestBaseClient client =
@@ -338,31 +336,30 @@ public class ProvidesClientConfiguratorTest {
         when(mockHttpProvider.newBuilder()).thenReturn(mockHttpClientBuilder);
 
         // Mock static methods in InternalBuilderAccess class
-        PowerMockito.mockStatic(InternalBuilderAccess.class);
-        PowerMockito.when(InternalBuilderAccess.getService(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getService(any()))
                 .thenReturn(TestBaseClient.SERVICE);
-        PowerMockito.when(InternalBuilderAccess.getRequestSignerFactory(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getRequestSignerFactory(any()))
                 .thenReturn(mockRequestSignerFactory);
 
         Map<SigningStrategy, RequestSignerFactory> factories = new HashMap<>();
         for (SigningStrategy s : SigningStrategy.values()) {
             factories.put(s, mockRequestSignerFactory);
         }
-        PowerMockito.when(InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getSigningStrategyRequestSignerFactories(any()))
                 .thenReturn(factories);
-        PowerMockito.when(InternalBuilderAccess.getHttpProvider(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getHttpProvider(any()))
                 .thenReturn(mockHttpProvider);
         List<ClientConfigurator> clientConfiguratorList = new ArrayList<>();
         clientConfiguratorList.add(clientConfigurator);
 
         // passing mocked configurator as part of additional Client configurators
-        PowerMockito.when(InternalBuilderAccess.getAdditionalClientConfigurators(any()))
+        builderAccess
+                .when(() -> InternalBuilderAccess.getAdditionalClientConfigurators(any()))
                 .thenReturn(clientConfiguratorList);
-
-        // Mock the logger
-        Logger mockLogger = mock(Logger.class);
-        PowerMockito.mockStatic(LoggerFactory.class);
-        when(LoggerFactory.getLogger(any(Class.class))).thenReturn(mockLogger);
 
         // Mock the clientConfigurator as a mock
 

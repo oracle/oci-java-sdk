@@ -11,6 +11,9 @@ public enum ExportResources implements com.oracle.bmc.http.internal.BmcEnum {
     ManagedInstancePlusJavaRuntime("MANAGED_INSTANCE_PLUS_JAVA_RUNTIME"),
     ManagedInstancePlusJavaRuntimePlusApplication(
             "MANAGED_INSTANCE_PLUS_JAVA_RUNTIME_PLUS_APPLICATION"),
+    ManagedInstanceJavaRuntimeApplicationLibrary(
+            "MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY"),
+    UnhealthyManagedInstances("UNHEALTHY_MANAGED_INSTANCES"),
 
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

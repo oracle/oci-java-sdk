@@ -5,7 +5,8 @@
 package com.oracle.bmc.jms.model;
 
 /**
- * test <br>
+ * Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is
+ * supported in both {@code tls} and {@code certpath}; it is not supported in {@code jar}. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -39,7 +40,7 @@ public final class MinimumKeySizeSettings
         /**
          * Updates the minimum key size for the specified encryption algorithm. The JDK property
          * jdk.tls.disabledAlgorithms will be updated with the following supported actions: -
-         * Changing minimum key length for Diffie-Hellman
+         * Changing minimum key length for Diffie-Hellman - Changing minimum key length for EC
          */
         @com.fasterxml.jackson.annotation.JsonProperty("tls")
         private java.util.List<KeySizeAlgorithm> tls;
@@ -47,7 +48,7 @@ public final class MinimumKeySizeSettings
         /**
          * Updates the minimum key size for the specified encryption algorithm. The JDK property
          * jdk.tls.disabledAlgorithms will be updated with the following supported actions: -
-         * Changing minimum key length for Diffie-Hellman
+         * Changing minimum key length for Diffie-Hellman - Changing minimum key length for EC
          *
          * @param tls the value to set
          * @return this builder
@@ -60,8 +61,7 @@ public final class MinimumKeySizeSettings
         /**
          * Updates the minimum key size for the specified encryption algorithm. The JDK property
          * jdk.jar.disabledAlgorithms will be updated with the following supported actions: -
-         * Changing minimum key length for RSA signed jars - Changing minimum key length for EC -
-         * Changing minimum key length for DSA
+         * Changing minimum key length for RSA signed jars - Changing minimum key length for DSA
          */
         @com.fasterxml.jackson.annotation.JsonProperty("jar")
         private java.util.List<KeySizeAlgorithm> jar;
@@ -69,8 +69,7 @@ public final class MinimumKeySizeSettings
         /**
          * Updates the minimum key size for the specified encryption algorithm. The JDK property
          * jdk.jar.disabledAlgorithms will be updated with the following supported actions: -
-         * Changing minimum key length for RSA signed jars - Changing minimum key length for EC -
-         * Changing minimum key length for DSA
+         * Changing minimum key length for RSA signed jars - Changing minimum key length for DSA
          *
          * @param jar the value to set
          * @return this builder
@@ -143,7 +142,7 @@ public final class MinimumKeySizeSettings
     /**
      * Updates the minimum key size for the specified encryption algorithm. The JDK property
      * jdk.tls.disabledAlgorithms will be updated with the following supported actions: - Changing
-     * minimum key length for Diffie-Hellman
+     * minimum key length for Diffie-Hellman - Changing minimum key length for EC
      */
     @com.fasterxml.jackson.annotation.JsonProperty("tls")
     private final java.util.List<KeySizeAlgorithm> tls;
@@ -151,7 +150,7 @@ public final class MinimumKeySizeSettings
     /**
      * Updates the minimum key size for the specified encryption algorithm. The JDK property
      * jdk.tls.disabledAlgorithms will be updated with the following supported actions: - Changing
-     * minimum key length for Diffie-Hellman
+     * minimum key length for Diffie-Hellman - Changing minimum key length for EC
      *
      * @return the value
      */
@@ -162,8 +161,7 @@ public final class MinimumKeySizeSettings
     /**
      * Updates the minimum key size for the specified encryption algorithm. The JDK property
      * jdk.jar.disabledAlgorithms will be updated with the following supported actions: - Changing
-     * minimum key length for RSA signed jars - Changing minimum key length for EC - Changing
-     * minimum key length for DSA
+     * minimum key length for RSA signed jars - Changing minimum key length for DSA
      */
     @com.fasterxml.jackson.annotation.JsonProperty("jar")
     private final java.util.List<KeySizeAlgorithm> jar;
@@ -171,8 +169,7 @@ public final class MinimumKeySizeSettings
     /**
      * Updates the minimum key size for the specified encryption algorithm. The JDK property
      * jdk.jar.disabledAlgorithms will be updated with the following supported actions: - Changing
-     * minimum key length for RSA signed jars - Changing minimum key length for EC - Changing
-     * minimum key length for DSA
+     * minimum key length for RSA signed jars - Changing minimum key length for DSA
      *
      * @return the value
      */

@@ -162,7 +162,8 @@ public final class OccmDemandSignalDeliverySummary
          * resource.
          *
          * <p>ACCEPTED -> OCI has accepted your resource request and will deliver the quantity as
-         * specified by acceptance quantity of this resource. DECLINED -> OCI has declined you
+         * specified by acceptance quantity of this resource. IN_REVIEW -> The operators are waiting
+         * on approvals from different teams/folks in this state. DECLINED -> OCI has declined you
          * resource request. DELIVERED -> OCI has delivered the accepted quantity to the customers.
          *
          * <p>Note: Under extreme rare scenarios the delivery state can toggle between ACCEPTED and
@@ -176,7 +177,8 @@ public final class OccmDemandSignalDeliverySummary
          * resource.
          *
          * <p>ACCEPTED -> OCI has accepted your resource request and will deliver the quantity as
-         * specified by acceptance quantity of this resource. DECLINED -> OCI has declined you
+         * specified by acceptance quantity of this resource. IN_REVIEW -> The operators are waiting
+         * on approvals from different teams/folks in this state. DECLINED -> OCI has declined you
          * resource request. DELIVERED -> OCI has delivered the accepted quantity to the customers.
          *
          * <p>Note: Under extreme rare scenarios the delivery state can toggle between ACCEPTED and
@@ -490,7 +492,8 @@ public final class OccmDemandSignalDeliverySummary
      * The enum values corresponding to the various states associated with the delivery resource.
      *
      * <p>ACCEPTED -> OCI has accepted your resource request and will deliver the quantity as
-     * specified by acceptance quantity of this resource. DECLINED -> OCI has declined you resource
+     * specified by acceptance quantity of this resource. IN_REVIEW -> The operators are waiting on
+     * approvals from different teams/folks in this state. DECLINED -> OCI has declined you resource
      * request. DELIVERED -> OCI has delivered the accepted quantity to the customers.
      *
      * <p>Note: Under extreme rare scenarios the delivery state can toggle between ACCEPTED and
@@ -498,6 +501,7 @@ public final class OccmDemandSignalDeliverySummary
      */
     public enum LifecycleDetails implements com.oracle.bmc.http.internal.BmcEnum {
         Accepted("ACCEPTED"),
+        InReview("IN_REVIEW"),
         Declined("DECLINED"),
         Delivered("DELIVERED"),
 
@@ -546,7 +550,8 @@ public final class OccmDemandSignalDeliverySummary
      * The enum values corresponding to the various states associated with the delivery resource.
      *
      * <p>ACCEPTED -> OCI has accepted your resource request and will deliver the quantity as
-     * specified by acceptance quantity of this resource. DECLINED -> OCI has declined you resource
+     * specified by acceptance quantity of this resource. IN_REVIEW -> The operators are waiting on
+     * approvals from different teams/folks in this state. DECLINED -> OCI has declined you resource
      * request. DELIVERED -> OCI has delivered the accepted quantity to the customers.
      *
      * <p>Note: Under extreme rare scenarios the delivery state can toggle between ACCEPTED and
@@ -559,7 +564,8 @@ public final class OccmDemandSignalDeliverySummary
      * The enum values corresponding to the various states associated with the delivery resource.
      *
      * <p>ACCEPTED -> OCI has accepted your resource request and will deliver the quantity as
-     * specified by acceptance quantity of this resource. DECLINED -> OCI has declined you resource
+     * specified by acceptance quantity of this resource. IN_REVIEW -> The operators are waiting on
+     * approvals from different teams/folks in this state. DECLINED -> OCI has declined you resource
      * request. DELIVERED -> OCI has delivered the accepted quantity to the customers.
      *
      * <p>Note: Under extreme rare scenarios the delivery state can toggle between ACCEPTED and

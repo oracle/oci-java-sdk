@@ -10,20 +10,18 @@ import com.oracle.bmc.http.signing.SigningStrategy;
 import com.oracle.bmc.io.internal.KeepOpenInputStream;
 import com.oracle.bmc.util.StreamUtils;
 import org.junit.Before;
+import org.junit.After;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
-import org.junit.runner.RunWith;
 import org.mockito.Mock;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
+import org.mockito.MockitoAnnotations;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.Field;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.security.interfaces.RSAPrivateKey;
@@ -46,34 +44,32 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.Assert.assertNotEquals;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
-import static org.powermock.api.mockito.PowerMockito.mockStatic;
-import static org.powermock.api.mockito.PowerMockito.when;
+import static org.mockito.Mockito.when;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest({LoggerFactory.class, Serializer.class, RequestSignerImpl.class})
 public class RequestSignerImplTest {
     private static final String SERIALIZED_MAP_JSON_STRING = "{\"header\":[\"value1\",\"value2\"]}";
     private static final byte[] BYTE_BUFFER = new byte[8196];
 
     @Rule public ExpectedException thrown = ExpectedException.none();
 
-    @Mock private Logger mockLogger;
     @Mock private Serializer mockObjectMapper;
+    private MockedStatic<Serializer> serializers;
+    private AutoCloseable mocks;
+
+    @After
+    public void tearDown() throws Exception {
+        serializers.close();
+        mocks.close();
+    }
 
     @Before
     public void setUp() throws Exception {
+        mocks = MockitoAnnotations.openMocks(this);
         ThreadLocalRandom.current().nextBytes(BYTE_BUFFER);
-
-        mockStatic(LoggerFactory.class);
-        when(LoggerFactory.getLogger(any(Class.class))).thenReturn(mockLogger);
-
-        mockStatic(LoggerFactory.class);
-        when(LoggerFactory.getLogger(any(Class.class))).thenReturn(mockLogger);
-
-        mockStatic(Serializer.class);
-        when(Serializer.getDefault()).thenReturn(mockObjectMapper);
+        serializers = Mockito.mockStatic(Serializer.class);
+        serializers.when(Serializer::getDefault).thenReturn(mockObjectMapper);
         when(mockObjectMapper.writeValueAsString(any())).thenReturn(SERIALIZED_MAP_JSON_STRING);
     }
 
@@ -102,8 +98,6 @@ public class RequestSignerImplTest {
         }
     }
 
-    // Reload the classes so PowerMockito can inject the static mocks.
-    @PrepareForTest({LoggerFactory.class, Serializer.class, RequestSignerImpl.class})
     @Test
     public void ignoreCaseHeaders_whenDuplicateHeaderKeysExists() throws Exception {
         final Map<String, List<String>> headers = new HashMap<>();
@@ -127,8 +121,6 @@ public class RequestSignerImplTest {
         }
     }
 
-    // Reload the classes so PowerMockito can inject the static mocks.
-    @PrepareForTest({LoggerFactory.class, Serializer.class, RequestSignerImpl.class})
     @Test
     public void calculateStringToSign_whenDuplicateHeaderKeysExists() {
         final Map<String, List<String>> headers = new HashMap<>();
@@ -148,8 +140,6 @@ public class RequestSignerImplTest {
         }
     }
 
-    // Reload the classes so PowerMockito can inject the static mocks.
-    @PrepareForTest({LoggerFactory.class, Serializer.class, RequestSignerImpl.class})
     @Test
     public void signRequest_withOptionallySignedHeader()
             throws IllegalAccessException, NoSuchFieldException {
@@ -168,14 +158,6 @@ public class RequestSignerImplTest {
         when(keySupplier.supplyKey(keyId)).thenReturn(Optional.of(privateKey));
 
         SignatureSigner signer = mock(SignatureSigner.class);
-
-        Field signerField = RequestSignerImpl.class.getDeclaredField("SIGNER");
-        boolean wasAccessible = signerField.isAccessible();
-        signerField.setAccessible(true);
-        signerField.set(null, signer);
-        if (!wasAccessible) {
-            signerField.setAccessible(false);
-        }
 
         byte[] signature = new byte[] {1, 2, 3, 4, 5};
         when(signer.sign(any(RSAPrivateKey.class), any(byte[].class), any(String.class)))
@@ -197,7 +179,8 @@ public class RequestSignerImplTest {
                         SignedRequestVersion.getLatestVersion().getVersionName(),
                         keyId,
                         keySupplier,
-                        signingConfiguration);
+                        signingConfiguration,
+                        signer);
 
         String authorization = authHeaders.get(Constants.AUTHORIZATION_HEADER);
 

@@ -143,6 +143,31 @@ public class RequestSignerImpl implements RequestSigner {
             final String keyId,
             final KeySupplier<RSAPrivateKey> keySupplier,
             final SigningConfiguration signingConfiguration) {
+        return signRequest(
+                algorithm,
+                uri,
+                httpMethod,
+                headers,
+                body,
+                versionName,
+                keyId,
+                keySupplier,
+                signingConfiguration,
+                SIGNER);
+    }
+
+    @VisibleForTesting
+    static Map<String, String> signRequest(
+            final Algorithm algorithm,
+            final URI uri,
+            final String httpMethod,
+            final Map<String, List<String>> headers,
+            final Object body,
+            final String versionName,
+            final String keyId,
+            final KeySupplier<RSAPrivateKey> keySupplier,
+            final SigningConfiguration signingConfiguration,
+            final SignatureSigner signer) {
         Validate.notNull(algorithm, "algorithm must not be null");
         Validate.notNull(uri, "uri must not be null");
         Validate.notBlank(httpMethod, "httpMethod must not be null or empty");
@@ -210,7 +235,7 @@ public class RequestSignerImpl implements RequestSigner {
                     calculateStringToSign(
                             lowerHttpMethod, path, allHeaders, requiredHeaders, headers);
 
-            final String signature = sign(key, algorithm, stringToSign);
+            final String signature = sign(key, algorithm, stringToSign, signer);
 
             // 6) calculate the auth header and add to all the missing headers that should be added
             final String authorizationHeader =
@@ -473,9 +498,10 @@ public class RequestSignerImpl implements RequestSigner {
         return StringUtils.join(signatureParts, "\n");
     }
 
-    private static String sign(RSAPrivateKey key, Algorithm algorithm, String stringToSign) {
+    private static String sign(
+            RSAPrivateKey key, Algorithm algorithm, String stringToSign, SignatureSigner signer) {
         byte[] signature =
-                SIGNER.sign(
+                signer.sign(
                         key, stringToSign.getBytes(StandardCharsets.UTF_8), algorithm.getJvmName());
         return base64Encode(signature);
     }

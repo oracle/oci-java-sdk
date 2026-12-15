@@ -61,6 +61,47 @@ public class ChatRequest
     public String getOpcGuardrailMetadata() {
         return opcGuardrailMetadata;
     }
+    /**
+     * A comma-separated, unordered set of OCI public region identifiers that restricts model
+     * execution to the listed regions. Generative AI selects an eligible execution region only from
+     * this set, and all retries remain within the set. List order and duplicate identifiers do not
+     * specify priority, weight, or failover order. If no listed region is eligible, the request
+     * returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry
+     * region. The entry region receives, validates, and coordinates the request even when it is not
+     * listed, but model inference executes only in an eligible listed region. If the header is
+     * omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared
+     * case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain
+     * no more than 64 ASCII characters and must belong to the same realm as the entry region.
+     * Invalid values or repeated physical occurrences of the header return HTTP 400. The complete
+     * raw header value must contain only ASCII characters and must not exceed 4096 characters.
+     * Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked
+     * before splitting, trimming, normalization, or de-duplication. Values exceeding the limit
+     * return HTTP 400. The header does not require additional signature coverage. Existing
+     * authentication and authorization requirements continue to apply.
+     */
+    private String opcGenaiPreferredRoutingRegions;
+
+    /**
+     * A comma-separated, unordered set of OCI public region identifiers that restricts model
+     * execution to the listed regions. Generative AI selects an eligible execution region only from
+     * this set, and all retries remain within the set. List order and duplicate identifiers do not
+     * specify priority, weight, or failover order. If no listed region is eligible, the request
+     * returns HTTP 503 without falling back to an unlisted region or implicitly adding the entry
+     * region. The entry region receives, validates, and coordinates the request even when it is not
+     * listed, but model inference executes only in an eligible listed region. If the header is
+     * omitted, existing ordinary or routing-profile behavior applies. Values are trimmed, compared
+     * case-insensitively, normalized to lowercase, and de-duplicated. Each identifier must contain
+     * no more than 64 ASCII characters and must belong to the same realm as the entry region.
+     * Invalid values or repeated physical occurrences of the header return HTTP 400. The complete
+     * raw header value must contain only ASCII characters and must not exceed 4096 characters.
+     * Commas, duplicate identifiers, and whitespace count toward this limit. The limit is checked
+     * before splitting, trimming, normalization, or de-duplication. Values exceeding the limit
+     * return HTTP 400. The header does not require additional signature coverage. Existing
+     * authentication and authorization requirements continue to apply.
+     */
+    public String getOpcGenaiPreferredRoutingRegions() {
+        return opcGenaiPreferredRoutingRegions;
+    }
 
     /**
      * Alternative accessor for the body parameter.
@@ -151,6 +192,54 @@ public class ChatRequest
         }
 
         /**
+         * A comma-separated, unordered set of OCI public region identifiers that restricts model
+         * execution to the listed regions. Generative AI selects an eligible execution region only
+         * from this set, and all retries remain within the set. List order and duplicate
+         * identifiers do not specify priority, weight, or failover order. If no listed region is
+         * eligible, the request returns HTTP 503 without falling back to an unlisted region or
+         * implicitly adding the entry region. The entry region receives, validates, and coordinates
+         * the request even when it is not listed, but model inference executes only in an eligible
+         * listed region. If the header is omitted, existing ordinary or routing-profile behavior
+         * applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and
+         * de-duplicated. Each identifier must contain no more than 64 ASCII characters and must
+         * belong to the same realm as the entry region. Invalid values or repeated physical
+         * occurrences of the header return HTTP 400. The complete raw header value must contain
+         * only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers,
+         * and whitespace count toward this limit. The limit is checked before splitting, trimming,
+         * normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header
+         * does not require additional signature coverage. Existing authentication and authorization
+         * requirements continue to apply.
+         */
+        private String opcGenaiPreferredRoutingRegions = null;
+
+        /**
+         * A comma-separated, unordered set of OCI public region identifiers that restricts model
+         * execution to the listed regions. Generative AI selects an eligible execution region only
+         * from this set, and all retries remain within the set. List order and duplicate
+         * identifiers do not specify priority, weight, or failover order. If no listed region is
+         * eligible, the request returns HTTP 503 without falling back to an unlisted region or
+         * implicitly adding the entry region. The entry region receives, validates, and coordinates
+         * the request even when it is not listed, but model inference executes only in an eligible
+         * listed region. If the header is omitted, existing ordinary or routing-profile behavior
+         * applies. Values are trimmed, compared case-insensitively, normalized to lowercase, and
+         * de-duplicated. Each identifier must contain no more than 64 ASCII characters and must
+         * belong to the same realm as the entry region. Invalid values or repeated physical
+         * occurrences of the header return HTTP 400. The complete raw header value must contain
+         * only ASCII characters and must not exceed 4096 characters. Commas, duplicate identifiers,
+         * and whitespace count toward this limit. The limit is checked before splitting, trimming,
+         * normalization, or de-duplication. Values exceeding the limit return HTTP 400. The header
+         * does not require additional signature coverage. Existing authentication and authorization
+         * requirements continue to apply.
+         *
+         * @param opcGenaiPreferredRoutingRegions the value to set
+         * @return this builder instance
+         */
+        public Builder opcGenaiPreferredRoutingRegions(String opcGenaiPreferredRoutingRegions) {
+            this.opcGenaiPreferredRoutingRegions = opcGenaiPreferredRoutingRegions;
+            return this;
+        }
+
+        /**
          * Set the invocation callback for the request to be built.
          *
          * @param invocationCallback the invocation callback to be set for the request
@@ -184,6 +273,7 @@ public class ChatRequest
             opcRetryToken(o.getOpcRetryToken());
             opcRequestId(o.getOpcRequestId());
             opcGuardrailMetadata(o.getOpcGuardrailMetadata());
+            opcGenaiPreferredRoutingRegions(o.getOpcGenaiPreferredRoutingRegions());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -234,8 +324,10 @@ public class ChatRequest
             request.opcRetryToken = opcRetryToken;
             request.opcRequestId = opcRequestId;
             request.opcGuardrailMetadata = opcGuardrailMetadata;
+            request.opcGenaiPreferredRoutingRegions = opcGenaiPreferredRoutingRegions;
             return request;
-            // new ChatRequest(chatDetails, opcRetryToken, opcRequestId, opcGuardrailMetadata);
+            // new ChatRequest(chatDetails, opcRetryToken, opcRequestId, opcGuardrailMetadata,
+            // opcGenaiPreferredRoutingRegions);
         }
     }
 
@@ -249,7 +341,8 @@ public class ChatRequest
                 .chatDetails(chatDetails)
                 .opcRetryToken(opcRetryToken)
                 .opcRequestId(opcRequestId)
-                .opcGuardrailMetadata(opcGuardrailMetadata);
+                .opcGuardrailMetadata(opcGuardrailMetadata)
+                .opcGenaiPreferredRoutingRegions(opcGenaiPreferredRoutingRegions);
     }
 
     /**
@@ -270,6 +363,8 @@ public class ChatRequest
         sb.append(",opcRetryToken=").append(String.valueOf(this.opcRetryToken));
         sb.append(",opcRequestId=").append(String.valueOf(this.opcRequestId));
         sb.append(",opcGuardrailMetadata=").append(String.valueOf(this.opcGuardrailMetadata));
+        sb.append(",opcGenaiPreferredRoutingRegions=")
+                .append(String.valueOf(this.opcGenaiPreferredRoutingRegions));
         sb.append(")");
         return sb.toString();
     }
@@ -288,7 +383,10 @@ public class ChatRequest
                 && java.util.Objects.equals(this.chatDetails, other.chatDetails)
                 && java.util.Objects.equals(this.opcRetryToken, other.opcRetryToken)
                 && java.util.Objects.equals(this.opcRequestId, other.opcRequestId)
-                && java.util.Objects.equals(this.opcGuardrailMetadata, other.opcGuardrailMetadata);
+                && java.util.Objects.equals(this.opcGuardrailMetadata, other.opcGuardrailMetadata)
+                && java.util.Objects.equals(
+                        this.opcGenaiPreferredRoutingRegions,
+                        other.opcGenaiPreferredRoutingRegions);
     }
 
     @Override
@@ -305,6 +403,11 @@ public class ChatRequest
                         + (this.opcGuardrailMetadata == null
                                 ? 43
                                 : this.opcGuardrailMetadata.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.opcGenaiPreferredRoutingRegions == null
+                                ? 43
+                                : this.opcGenaiPreferredRoutingRegions.hashCode());
         return result;
     }
 }

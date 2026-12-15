@@ -7,6 +7,7 @@ package com.oracle.bmc.objectstorage.transfer.internal;
 import java.util.List;
 import java.util.concurrent.Executors;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
@@ -23,6 +24,14 @@ import com.oracle.bmc.objectstorage.requests.UploadPartRequest;
 import com.oracle.bmc.objectstorage.responses.UploadPartResponse;
 
 public class MultipartTransferManagerTest {
+    private AutoCloseable mocks;
+
+    @After
+    public void closeMocks() throws Exception {
+        if (mocks != null) {
+            mocks.close();
+        }
+    }
 
     private MultipartTransferManager manager;
     @Mock private ObjectStorage service;
@@ -30,7 +39,7 @@ public class MultipartTransferManagerTest {
 
     @Before
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
+        mocks = MockitoAnnotations.openMocks(this);
 
         manifest = new MultipartManifestImpl("uploadId");
         manager =

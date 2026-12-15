@@ -34,14 +34,14 @@ public final class OccmDemandSignalResourcePropertyConstraintsCollection
     public static class Builder {
         /**
          * An array of items containing detailed information about a resource's property
-         * dependecies.
+         * dependencies.
          */
         @com.fasterxml.jackson.annotation.JsonProperty("items")
         private java.util.List<OccmDemandSignalResourcePropertyConstraintsSummary> items;
 
         /**
          * An array of items containing detailed information about a resource's property
-         * dependecies.
+         * dependencies.
          *
          * @param items the value to set
          * @return this builder
@@ -84,13 +84,13 @@ public final class OccmDemandSignalResourcePropertyConstraintsCollection
     }
 
     /**
-     * An array of items containing detailed information about a resource's property dependecies.
+     * An array of items containing detailed information about a resource's property dependencies.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("items")
     private final java.util.List<OccmDemandSignalResourcePropertyConstraintsSummary> items;
 
     /**
-     * An array of items containing detailed information about a resource's property dependecies.
+     * An array of items containing detailed information about a resource's property dependencies.
      *
      * @return the value
      */

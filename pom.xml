@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.oracle.oci.sdk</groupId>
   <artifactId>oci-java-sdk</artifactId>
-  <version>3.104.0</version>
+  <version>3.105.0</version>
   <packaging>pom</packaging>
   <name>Oracle Cloud Infrastructure SDK</name>
   <description>This project contains the SDK used for Oracle Cloud Infrastructure</description>
@@ -51,9 +51,10 @@
     <resilience4jVersion>1.7.1</resilience4jVersion>
     <io.vavr.version>0.10.4</io.vavr.version>
     <maven-shade-plugin.version>3.5.0</maven-shade-plugin.version>
-    <mockito.version>2.18.0</mockito.version>
+    <mockito.version>5.23.0</mockito.version>
+    <mockito.agent.argLine>-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar</mockito.agent.argLine>
+    <argLine />
     <maven-surefire-plugin.argLine />
-    <powermock.version>2.0.2</powermock.version>
     <hk2.version>2.6.1</hk2.version>
     <dev.failsafe.version>3.2.2</dev.failsafe.version>
     <hamcrest.core.version>1.3</hamcrest.core.version>
@@ -228,22 +229,6 @@
       <activation>
         <jdk>[17,</jdk>
       </activation>
-      <properties>
-        <argLine>
-          --add-opens=java.base/java.lang=ALL-UNNAMED
-          --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
-          --add-opens=java.base/java.util=ALL-UNNAMED
-          --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
-          --add-opens=java.base/java.io=ALL-UNNAMED
-          --add-opens=java.base/java.time=ALL-UNNAMED
-          --add-opens=java.base/java.util.regex=ALL-UNNAMED
-          --add-opens=java.base/java.util.stream=ALL-UNNAMED
-          --add-opens=java.base/java.text=ALL-UNNAMED
-          --add-opens=java.base/java.security=ALL-UNNAMED
-          --add-opens=java.base/java.net=ALL-UNNAMED
-          --add-opens=java.base/java.nio.channels=ALL-UNNAMED
-        </argLine>
-      </properties>
       <build>
         <plugins>
           <plugin>
@@ -260,11 +245,8 @@
             <version>3.5.3</version>
             <configuration>
               <excludes>
-                <exclude>**/ConfigFileDelegationTokenUtilsTest.java</exclude>
-                <exclude>**/ConfigFileAuthenticationDetailsProviderTest.java</exclude>
                 <exclude>**/X509FederationClientTest.java</exclude>
                 <exclude>**/DefaultConfiguratorTest.java</exclude>
-                <exclude>**/RequestSignerImplTest.java</exclude>
               </excludes>
             </configuration>
           </plugin>
@@ -277,7 +259,47 @@
         <jdk>1.8</jdk>
       </activation>
       <properties>
+        <mockito.version>4.11.0</mockito.version>
+        <mockito.agent.argLine />
         <maven-surefire-plugin.argLine />
+      </properties>
+      <dependencies>
+        <dependency>
+          <groupId>org.mockito</groupId>
+          <artifactId>mockito-inline</artifactId>
+          <version>${mockito.version}</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+      <build>
+        <pluginManagement>
+          <plugins>
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-dependency-plugin</artifactId>
+              <executions>
+                <execution>
+                  <id>check-dependencies</id>
+                  <configuration>
+                    <ignoredUnusedDeclaredDependencies>
+                      <!-- Mockito discovers this Java 8 mock-maker extension at runtime. -->
+                      <ignoredUnusedDeclaredDependency>org.mockito:mockito-inline</ignoredUnusedDeclaredDependency>
+                    </ignoredUnusedDeclaredDependencies>
+                  </configuration>
+                </execution>
+              </executions>
+            </plugin>
+          </plugins>
+        </pluginManagement>
+      </build>
+    </profile>
+    <profile>
+      <id>java8-sanity</id>
+      <modules>
+        <module>java8-sanity</module>
+      </modules>
+      <properties>
+        <maven.test.skip>true</maven.test.skip>
       </properties>
     </profile>
   </profiles>
@@ -423,7 +445,7 @@
             <excludes>
               <exclude>${excluded.testcases}</exclude>
             </excludes>
-            <argLine>${maven-surefire-plugin.argLine}</argLine>
+            <argLine>@{argLine} ${maven-surefire-plugin.argLine}</argLine>
           </configuration>
           <executions>
             <execution>
@@ -615,24 +637,9 @@
         <version>${mockito.version}</version>
       </dependency>
       <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-api-mockito2</artifactId>
-        <version>${powermock.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-api-mockito-common</artifactId>
-        <version>1.7.4</version>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-core</artifactId>
-        <version>${powermock.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-module-junit4</artifactId>
-        <version>${powermock.version}</version>
+        <groupId>org.mockito</groupId>
+        <artifactId>mockito-junit-jupiter</artifactId>
+        <version>${mockito.version}</version>
       </dependency>
       <dependency>
         <groupId>org.slf4j</groupId>

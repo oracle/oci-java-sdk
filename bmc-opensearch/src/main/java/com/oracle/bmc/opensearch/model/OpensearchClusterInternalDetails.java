@@ -28,6 +28,7 @@ public final class OpensearchClusterInternalDetails
         "state",
         "elasticLoadBalancerIps",
         "remoteLoadBalancerIps",
+        "loggingConfig",
         "freeformTags",
         "definedTags",
         "systemTags"
@@ -36,6 +37,7 @@ public final class OpensearchClusterInternalDetails
             String state,
             java.util.List<String> elasticLoadBalancerIps,
             java.util.List<String> remoteLoadBalancerIps,
+            LoggingConfig loggingConfig,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
             java.util.Map<String, java.util.Map<String, Object>> systemTags) {
@@ -43,6 +45,7 @@ public final class OpensearchClusterInternalDetails
         this.state = state;
         this.elasticLoadBalancerIps = elasticLoadBalancerIps;
         this.remoteLoadBalancerIps = remoteLoadBalancerIps;
+        this.loggingConfig = loggingConfig;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
         this.systemTags = systemTags;
@@ -93,6 +96,15 @@ public final class OpensearchClusterInternalDetails
         public Builder remoteLoadBalancerIps(java.util.List<String> remoteLoadBalancerIps) {
             this.remoteLoadBalancerIps = remoteLoadBalancerIps;
             this.__explicitlySet__.add("remoteLoadBalancerIps");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+        private LoggingConfig loggingConfig;
+
+        public Builder loggingConfig(LoggingConfig loggingConfig) {
+            this.loggingConfig = loggingConfig;
+            this.__explicitlySet__.add("loggingConfig");
             return this;
         }
         /**
@@ -163,6 +175,7 @@ public final class OpensearchClusterInternalDetails
                             this.state,
                             this.elasticLoadBalancerIps,
                             this.remoteLoadBalancerIps,
+                            this.loggingConfig,
                             this.freeformTags,
                             this.definedTags,
                             this.systemTags);
@@ -182,6 +195,9 @@ public final class OpensearchClusterInternalDetails
             }
             if (model.wasPropertyExplicitlySet("remoteLoadBalancerIps")) {
                 this.remoteLoadBalancerIps(model.getRemoteLoadBalancerIps());
+            }
+            if (model.wasPropertyExplicitlySet("loggingConfig")) {
+                this.loggingConfig(model.getLoggingConfig());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -242,6 +258,13 @@ public final class OpensearchClusterInternalDetails
      */
     public java.util.List<String> getRemoteLoadBalancerIps() {
         return remoteLoadBalancerIps;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("loggingConfig")
+    private final LoggingConfig loggingConfig;
+
+    public LoggingConfig getLoggingConfig() {
+        return loggingConfig;
     }
 
     /**
@@ -313,6 +336,7 @@ public final class OpensearchClusterInternalDetails
         sb.append("state=").append(String.valueOf(this.state));
         sb.append(", elasticLoadBalancerIps=").append(String.valueOf(this.elasticLoadBalancerIps));
         sb.append(", remoteLoadBalancerIps=").append(String.valueOf(this.remoteLoadBalancerIps));
+        sb.append(", loggingConfig=").append(String.valueOf(this.loggingConfig));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(", systemTags=").append(String.valueOf(this.systemTags));
@@ -334,6 +358,7 @@ public final class OpensearchClusterInternalDetails
                 && java.util.Objects.equals(
                         this.elasticLoadBalancerIps, other.elasticLoadBalancerIps)
                 && java.util.Objects.equals(this.remoteLoadBalancerIps, other.remoteLoadBalancerIps)
+                && java.util.Objects.equals(this.loggingConfig, other.loggingConfig)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && java.util.Objects.equals(this.systemTags, other.systemTags)
@@ -355,6 +380,9 @@ public final class OpensearchClusterInternalDetails
                         + (this.remoteLoadBalancerIps == null
                                 ? 43
                                 : this.remoteLoadBalancerIps.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.loggingConfig == null ? 43 : this.loggingConfig.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + (this.systemTags == null ? 43 : this.systemTags.hashCode());
