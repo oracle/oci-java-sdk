@@ -23,13 +23,20 @@ package com.oracle.bmc.email.model;
 public final class UpdateSenderDetails
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"emailIpPoolId", "freeformTags", "definedTags"})
+    @java.beans.ConstructorProperties({
+        "emailIpPoolId",
+        "emailDomainId",
+        "freeformTags",
+        "definedTags"
+    })
     public UpdateSenderDetails(
             String emailIpPoolId,
+            String emailDomainId,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
         this.emailIpPoolId = emailIpPoolId;
+        this.emailDomainId = emailDomainId;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -53,6 +60,25 @@ public final class UpdateSenderDetails
         public Builder emailIpPoolId(String emailIpPoolId) {
             this.emailIpPoolId = emailIpPoolId;
             this.__explicitlySet__.add("emailIpPoolId");
+            return this;
+        }
+        /**
+         * The email domain
+         * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("emailDomainId")
+        private String emailDomainId;
+
+        /**
+         * The email domain
+         * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         *
+         * @param emailDomainId the value to set
+         * @return this builder
+         */
+        public Builder emailDomainId(String emailDomainId) {
+            this.emailDomainId = emailDomainId;
+            this.__explicitlySet__.add("emailDomainId");
             return this;
         }
         /**
@@ -113,7 +139,10 @@ public final class UpdateSenderDetails
         public UpdateSenderDetails build() {
             UpdateSenderDetails model =
                     new UpdateSenderDetails(
-                            this.emailIpPoolId, this.freeformTags, this.definedTags);
+                            this.emailIpPoolId,
+                            this.emailDomainId,
+                            this.freeformTags,
+                            this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -124,6 +153,9 @@ public final class UpdateSenderDetails
         public Builder copy(UpdateSenderDetails model) {
             if (model.wasPropertyExplicitlySet("emailIpPoolId")) {
                 this.emailIpPoolId(model.getEmailIpPoolId());
+            }
+            if (model.wasPropertyExplicitlySet("emailDomainId")) {
+                this.emailDomainId(model.getEmailDomainId());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -159,6 +191,23 @@ public final class UpdateSenderDetails
      */
     public String getEmailIpPoolId() {
         return emailIpPoolId;
+    }
+
+    /**
+     * The email domain
+     * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("emailDomainId")
+    private final String emailDomainId;
+
+    /**
+     * The email domain
+     * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     *
+     * @return the value
+     */
+    public String getEmailDomainId() {
+        return emailDomainId;
     }
 
     /**
@@ -223,6 +272,7 @@ public final class UpdateSenderDetails
         sb.append("UpdateSenderDetails(");
         sb.append("super=").append(super.toString());
         sb.append("emailIpPoolId=").append(String.valueOf(this.emailIpPoolId));
+        sb.append(", emailDomainId=").append(String.valueOf(this.emailDomainId));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -240,6 +290,7 @@ public final class UpdateSenderDetails
 
         UpdateSenderDetails other = (UpdateSenderDetails) o;
         return java.util.Objects.equals(this.emailIpPoolId, other.emailIpPoolId)
+                && java.util.Objects.equals(this.emailDomainId, other.emailDomainId)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -252,6 +303,9 @@ public final class UpdateSenderDetails
         result =
                 (result * PRIME)
                         + (this.emailIpPoolId == null ? 43 : this.emailIpPoolId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.emailDomainId == null ? 43 : this.emailDomainId.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

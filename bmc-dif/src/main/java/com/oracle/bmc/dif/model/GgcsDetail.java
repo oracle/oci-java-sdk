@@ -28,6 +28,7 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
         "publicSubnetId",
         "passwordSecretId",
         "oggVersion",
+        "deploymentType",
         "connections"
     })
     public GgcsDetail(
@@ -37,6 +38,7 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
             String publicSubnetId,
             String passwordSecretId,
             String oggVersion,
+            DeploymentType deploymentType,
             java.util.List<GgcsConnectionDetails> connections) {
         super();
         this.instanceId = instanceId;
@@ -45,6 +47,7 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
         this.publicSubnetId = publicSubnetId;
         this.passwordSecretId = passwordSecretId;
         this.oggVersion = oggVersion;
+        this.deploymentType = deploymentType;
         this.connections = connections;
     }
 
@@ -144,6 +147,21 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
             this.__explicitlySet__.add("oggVersion");
             return this;
         }
+        /** The type of GGCS Deployment. */
+        @com.fasterxml.jackson.annotation.JsonProperty("deploymentType")
+        private DeploymentType deploymentType;
+
+        /**
+         * The type of GGCS Deployment.
+         *
+         * @param deploymentType the value to set
+         * @return this builder
+         */
+        public Builder deploymentType(DeploymentType deploymentType) {
+            this.deploymentType = deploymentType;
+            this.__explicitlySet__.add("deploymentType");
+            return this;
+        }
         /** Connection details to be associated with the Goldengate deployment. */
         @com.fasterxml.jackson.annotation.JsonProperty("connections")
         private java.util.List<GgcsConnectionDetails> connections;
@@ -172,6 +190,7 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
                             this.publicSubnetId,
                             this.passwordSecretId,
                             this.oggVersion,
+                            this.deploymentType,
                             this.connections);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
@@ -198,6 +217,9 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
             }
             if (model.wasPropertyExplicitlySet("oggVersion")) {
                 this.oggVersion(model.getOggVersion());
+            }
+            if (model.wasPropertyExplicitlySet("deploymentType")) {
+                this.deploymentType(model.getDeploymentType());
             }
             if (model.wasPropertyExplicitlySet("connections")) {
                 this.connections(model.getConnections());
@@ -297,6 +319,19 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
         return oggVersion;
     }
 
+    /** The type of GGCS Deployment. */
+    @com.fasterxml.jackson.annotation.JsonProperty("deploymentType")
+    private final DeploymentType deploymentType;
+
+    /**
+     * The type of GGCS Deployment.
+     *
+     * @return the value
+     */
+    public DeploymentType getDeploymentType() {
+        return deploymentType;
+    }
+
     /** Connection details to be associated with the Goldengate deployment. */
     @com.fasterxml.jackson.annotation.JsonProperty("connections")
     private final java.util.List<GgcsConnectionDetails> connections;
@@ -331,6 +366,7 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
         sb.append(", publicSubnetId=").append(String.valueOf(this.publicSubnetId));
         sb.append(", passwordSecretId=").append(String.valueOf(this.passwordSecretId));
         sb.append(", oggVersion=").append(String.valueOf(this.oggVersion));
+        sb.append(", deploymentType=").append(String.valueOf(this.deploymentType));
         sb.append(", connections=").append(String.valueOf(this.connections));
         sb.append(")");
         return sb.toString();
@@ -352,6 +388,7 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
                 && java.util.Objects.equals(this.publicSubnetId, other.publicSubnetId)
                 && java.util.Objects.equals(this.passwordSecretId, other.passwordSecretId)
                 && java.util.Objects.equals(this.oggVersion, other.oggVersion)
+                && java.util.Objects.equals(this.deploymentType, other.deploymentType)
                 && java.util.Objects.equals(this.connections, other.connections)
                 && super.equals(other);
     }
@@ -370,6 +407,9 @@ public final class GgcsDetail extends com.oracle.bmc.http.client.internal.Explic
                 (result * PRIME)
                         + (this.passwordSecretId == null ? 43 : this.passwordSecretId.hashCode());
         result = (result * PRIME) + (this.oggVersion == null ? 43 : this.oggVersion.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.deploymentType == null ? 43 : this.deploymentType.hashCode());
         result = (result * PRIME) + (this.connections == null ? 43 : this.connections.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;

@@ -32,6 +32,13 @@ public final class UpdateStackDetails
         "dataflow",
         "objectstorage",
         "genai",
+        "managedkafka",
+        "opensearch",
+        "enterpriseai",
+        "postgresql",
+        "omk",
+        "oke",
+        "cache",
         "freeformTags",
         "definedTags"
     })
@@ -44,6 +51,13 @@ public final class UpdateStackDetails
             java.util.List<DataflowUpdateDetail> dataflow,
             java.util.List<ObjectStorageUpdateDetail> objectstorage,
             java.util.List<GenAiUpdateDetail> genai,
+            java.util.List<ManagedKafkaUpdateDetail> managedkafka,
+            java.util.List<OpenSearchUpdateDetail> opensearch,
+            java.util.List<EnterpriseAiUpdateDetail> enterpriseai,
+            java.util.List<PostgreSqlDbSystemUpdateDetail> postgresql,
+            java.util.List<OmkUpdateDetail> omk,
+            java.util.List<OkeUpdateDetail> oke,
+            java.util.List<CacheServiceUpdateDetail> cache,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
@@ -55,6 +69,13 @@ public final class UpdateStackDetails
         this.dataflow = dataflow;
         this.objectstorage = objectstorage;
         this.genai = genai;
+        this.managedkafka = managedkafka;
+        this.opensearch = opensearch;
+        this.enterpriseai = enterpriseai;
+        this.postgresql = postgresql;
+        this.omk = omk;
+        this.oke = oke;
+        this.cache = cache;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -182,6 +203,113 @@ public final class UpdateStackDetails
             return this;
         }
         /**
+         * Managed Kafka cluster details if managedkafka is included in the services to be updated.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+        private java.util.List<ManagedKafkaUpdateDetail> managedkafka;
+
+        /**
+         * Managed Kafka cluster details if managedkafka is included in the services to be updated.
+         *
+         * @param managedkafka the value to set
+         * @return this builder
+         */
+        public Builder managedkafka(java.util.List<ManagedKafkaUpdateDetail> managedkafka) {
+            this.managedkafka = managedkafka;
+            this.__explicitlySet__.add("managedkafka");
+            return this;
+        }
+        /** OpenSearch Details if opensearch is included in services to be updated. */
+        @com.fasterxml.jackson.annotation.JsonProperty("opensearch")
+        private java.util.List<OpenSearchUpdateDetail> opensearch;
+
+        /**
+         * OpenSearch Details if opensearch is included in services to be updated.
+         *
+         * @param opensearch the value to set
+         * @return this builder
+         */
+        public Builder opensearch(java.util.List<OpenSearchUpdateDetail> opensearch) {
+            this.opensearch = opensearch;
+            this.__explicitlySet__.add("opensearch");
+            return this;
+        }
+        /** Enterprise AI details if enterpriseai is included in services to be updated. */
+        @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+        private java.util.List<EnterpriseAiUpdateDetail> enterpriseai;
+
+        /**
+         * Enterprise AI details if enterpriseai is included in services to be updated.
+         *
+         * @param enterpriseai the value to set
+         * @return this builder
+         */
+        public Builder enterpriseai(java.util.List<EnterpriseAiUpdateDetail> enterpriseai) {
+            this.enterpriseai = enterpriseai;
+            this.__explicitlySet__.add("enterpriseai");
+            return this;
+        }
+        /** PostgreSql DB System details if postgresql is included in the services to be updated. */
+        @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+        private java.util.List<PostgreSqlDbSystemUpdateDetail> postgresql;
+
+        /**
+         * PostgreSql DB System details if postgresql is included in the services to be updated.
+         *
+         * @param postgresql the value to set
+         * @return this builder
+         */
+        public Builder postgresql(java.util.List<PostgreSqlDbSystemUpdateDetail> postgresql) {
+            this.postgresql = postgresql;
+            this.__explicitlySet__.add("postgresql");
+            return this;
+        }
+        /** OMK details if omk is included in services to be updated. */
+        @com.fasterxml.jackson.annotation.JsonProperty("omk")
+        private java.util.List<OmkUpdateDetail> omk;
+
+        /**
+         * OMK details if omk is included in services to be updated.
+         *
+         * @param omk the value to set
+         * @return this builder
+         */
+        public Builder omk(java.util.List<OmkUpdateDetail> omk) {
+            this.omk = omk;
+            this.__explicitlySet__.add("omk");
+            return this;
+        }
+        /** OKE details if oke is included in services to be updated. */
+        @com.fasterxml.jackson.annotation.JsonProperty("oke")
+        private java.util.List<OkeUpdateDetail> oke;
+
+        /**
+         * OKE details if oke is included in services to be updated.
+         *
+         * @param oke the value to set
+         * @return this builder
+         */
+        public Builder oke(java.util.List<OkeUpdateDetail> oke) {
+            this.oke = oke;
+            this.__explicitlySet__.add("oke");
+            return this;
+        }
+        /** OCI Cache details if CACHE is included in services to be updated. */
+        @com.fasterxml.jackson.annotation.JsonProperty("cache")
+        private java.util.List<CacheServiceUpdateDetail> cache;
+
+        /**
+         * OCI Cache details if CACHE is included in services to be updated.
+         *
+         * @param cache the value to set
+         * @return this builder
+         */
+        public Builder cache(java.util.List<CacheServiceUpdateDetail> cache) {
+            this.cache = cache;
+            this.__explicitlySet__.add("cache");
+            return this;
+        }
+        /**
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
          * name, type, or namespace. For more information, see [Resource
          * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
@@ -247,6 +375,13 @@ public final class UpdateStackDetails
                             this.dataflow,
                             this.objectstorage,
                             this.genai,
+                            this.managedkafka,
+                            this.opensearch,
+                            this.enterpriseai,
+                            this.postgresql,
+                            this.omk,
+                            this.oke,
+                            this.cache,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -280,6 +415,27 @@ public final class UpdateStackDetails
             }
             if (model.wasPropertyExplicitlySet("genai")) {
                 this.genai(model.getGenai());
+            }
+            if (model.wasPropertyExplicitlySet("managedkafka")) {
+                this.managedkafka(model.getManagedkafka());
+            }
+            if (model.wasPropertyExplicitlySet("opensearch")) {
+                this.opensearch(model.getOpensearch());
+            }
+            if (model.wasPropertyExplicitlySet("enterpriseai")) {
+                this.enterpriseai(model.getEnterpriseai());
+            }
+            if (model.wasPropertyExplicitlySet("postgresql")) {
+                this.postgresql(model.getPostgresql());
+            }
+            if (model.wasPropertyExplicitlySet("omk")) {
+                this.omk(model.getOmk());
+            }
+            if (model.wasPropertyExplicitlySet("oke")) {
+                this.oke(model.getOke());
+            }
+            if (model.wasPropertyExplicitlySet("cache")) {
+                this.cache(model.getCache());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -404,6 +560,97 @@ public final class UpdateStackDetails
         return genai;
     }
 
+    /** Managed Kafka cluster details if managedkafka is included in the services to be updated. */
+    @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+    private final java.util.List<ManagedKafkaUpdateDetail> managedkafka;
+
+    /**
+     * Managed Kafka cluster details if managedkafka is included in the services to be updated.
+     *
+     * @return the value
+     */
+    public java.util.List<ManagedKafkaUpdateDetail> getManagedkafka() {
+        return managedkafka;
+    }
+
+    /** OpenSearch Details if opensearch is included in services to be updated. */
+    @com.fasterxml.jackson.annotation.JsonProperty("opensearch")
+    private final java.util.List<OpenSearchUpdateDetail> opensearch;
+
+    /**
+     * OpenSearch Details if opensearch is included in services to be updated.
+     *
+     * @return the value
+     */
+    public java.util.List<OpenSearchUpdateDetail> getOpensearch() {
+        return opensearch;
+    }
+
+    /** Enterprise AI details if enterpriseai is included in services to be updated. */
+    @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+    private final java.util.List<EnterpriseAiUpdateDetail> enterpriseai;
+
+    /**
+     * Enterprise AI details if enterpriseai is included in services to be updated.
+     *
+     * @return the value
+     */
+    public java.util.List<EnterpriseAiUpdateDetail> getEnterpriseai() {
+        return enterpriseai;
+    }
+
+    /** PostgreSql DB System details if postgresql is included in the services to be updated. */
+    @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+    private final java.util.List<PostgreSqlDbSystemUpdateDetail> postgresql;
+
+    /**
+     * PostgreSql DB System details if postgresql is included in the services to be updated.
+     *
+     * @return the value
+     */
+    public java.util.List<PostgreSqlDbSystemUpdateDetail> getPostgresql() {
+        return postgresql;
+    }
+
+    /** OMK details if omk is included in services to be updated. */
+    @com.fasterxml.jackson.annotation.JsonProperty("omk")
+    private final java.util.List<OmkUpdateDetail> omk;
+
+    /**
+     * OMK details if omk is included in services to be updated.
+     *
+     * @return the value
+     */
+    public java.util.List<OmkUpdateDetail> getOmk() {
+        return omk;
+    }
+
+    /** OKE details if oke is included in services to be updated. */
+    @com.fasterxml.jackson.annotation.JsonProperty("oke")
+    private final java.util.List<OkeUpdateDetail> oke;
+
+    /**
+     * OKE details if oke is included in services to be updated.
+     *
+     * @return the value
+     */
+    public java.util.List<OkeUpdateDetail> getOke() {
+        return oke;
+    }
+
+    /** OCI Cache details if CACHE is included in services to be updated. */
+    @com.fasterxml.jackson.annotation.JsonProperty("cache")
+    private final java.util.List<CacheServiceUpdateDetail> cache;
+
+    /**
+     * OCI Cache details if CACHE is included in services to be updated.
+     *
+     * @return the value
+     */
+    public java.util.List<CacheServiceUpdateDetail> getCache() {
+        return cache;
+    }
+
     /**
      * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
      * name, type, or namespace. For more information, see [Resource
@@ -473,6 +720,13 @@ public final class UpdateStackDetails
         sb.append(", dataflow=").append(String.valueOf(this.dataflow));
         sb.append(", objectstorage=").append(String.valueOf(this.objectstorage));
         sb.append(", genai=").append(String.valueOf(this.genai));
+        sb.append(", managedkafka=").append(String.valueOf(this.managedkafka));
+        sb.append(", opensearch=").append(String.valueOf(this.opensearch));
+        sb.append(", enterpriseai=").append(String.valueOf(this.enterpriseai));
+        sb.append(", postgresql=").append(String.valueOf(this.postgresql));
+        sb.append(", omk=").append(String.valueOf(this.omk));
+        sb.append(", oke=").append(String.valueOf(this.oke));
+        sb.append(", cache=").append(String.valueOf(this.cache));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -497,6 +751,13 @@ public final class UpdateStackDetails
                 && java.util.Objects.equals(this.dataflow, other.dataflow)
                 && java.util.Objects.equals(this.objectstorage, other.objectstorage)
                 && java.util.Objects.equals(this.genai, other.genai)
+                && java.util.Objects.equals(this.managedkafka, other.managedkafka)
+                && java.util.Objects.equals(this.opensearch, other.opensearch)
+                && java.util.Objects.equals(this.enterpriseai, other.enterpriseai)
+                && java.util.Objects.equals(this.postgresql, other.postgresql)
+                && java.util.Objects.equals(this.omk, other.omk)
+                && java.util.Objects.equals(this.oke, other.oke)
+                && java.util.Objects.equals(this.cache, other.cache)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -520,6 +781,13 @@ public final class UpdateStackDetails
                 (result * PRIME)
                         + (this.objectstorage == null ? 43 : this.objectstorage.hashCode());
         result = (result * PRIME) + (this.genai == null ? 43 : this.genai.hashCode());
+        result = (result * PRIME) + (this.managedkafka == null ? 43 : this.managedkafka.hashCode());
+        result = (result * PRIME) + (this.opensearch == null ? 43 : this.opensearch.hashCode());
+        result = (result * PRIME) + (this.enterpriseai == null ? 43 : this.enterpriseai.hashCode());
+        result = (result * PRIME) + (this.postgresql == null ? 43 : this.postgresql.hashCode());
+        result = (result * PRIME) + (this.omk == null ? 43 : this.omk.hashCode());
+        result = (result * PRIME) + (this.oke == null ? 43 : this.oke.hashCode());
+        result = (result * PRIME) + (this.cache == null ? 43 : this.cache.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

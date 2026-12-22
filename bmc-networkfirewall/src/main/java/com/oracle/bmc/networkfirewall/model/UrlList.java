@@ -23,6 +23,7 @@ package com.oracle.bmc.networkfirewall.model;
 public final class UrlList extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
     @java.beans.ConstructorProperties({
+        "type",
         "name",
         "urls",
         "totalUrls",
@@ -30,12 +31,14 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
         "description"
     })
     public UrlList(
+            UrlListType type,
             String name,
             java.util.List<UrlPattern> urls,
             Integer totalUrls,
             String parentResourceId,
             String description) {
         super();
+        this.type = type;
         this.name = name;
         this.urls = urls;
         this.totalUrls = totalUrls;
@@ -45,6 +48,25 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
+        /**
+         * Type of URL list. Individual URL list operations return CUSTOM; PREDEFINED entries are
+         * available only through ListUrlLists.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("type")
+        private UrlListType type;
+
+        /**
+         * Type of URL list. Individual URL list operations return CUSTOM; PREDEFINED entries are
+         * available only through ListUrlLists.
+         *
+         * @param type the value to set
+         * @return this builder
+         */
+        public Builder type(UrlListType type) {
+            this.type = type;
+            this.__explicitlySet__.add("type");
+            return this;
+        }
         /** Unique name identifier for the URL list. */
         @com.fasterxml.jackson.annotation.JsonProperty("name")
         private String name;
@@ -127,6 +149,7 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
         public UrlList build() {
             UrlList model =
                     new UrlList(
+                            this.type,
                             this.name,
                             this.urls,
                             this.totalUrls,
@@ -140,6 +163,9 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(UrlList model) {
+            if (model.wasPropertyExplicitlySet("type")) {
+                this.type(model.getType());
+            }
             if (model.wasPropertyExplicitlySet("name")) {
                 this.name(model.getName());
             }
@@ -166,6 +192,23 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
 
     public Builder toBuilder() {
         return new Builder().copy(this);
+    }
+
+    /**
+     * Type of URL list. Individual URL list operations return CUSTOM; PREDEFINED entries are
+     * available only through ListUrlLists.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("type")
+    private final UrlListType type;
+
+    /**
+     * Type of URL list. Individual URL list operations return CUSTOM; PREDEFINED entries are
+     * available only through ListUrlLists.
+     *
+     * @return the value
+     */
+    public UrlListType getType() {
+        return type;
     }
 
     /** Unique name identifier for the URL list. */
@@ -248,7 +291,8 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("UrlList(");
         sb.append("super=").append(super.toString());
-        sb.append("name=").append(String.valueOf(this.name));
+        sb.append("type=").append(String.valueOf(this.type));
+        sb.append(", name=").append(String.valueOf(this.name));
         sb.append(", urls=").append(String.valueOf(this.urls));
         sb.append(", totalUrls=").append(String.valueOf(this.totalUrls));
         sb.append(", parentResourceId=").append(String.valueOf(this.parentResourceId));
@@ -267,7 +311,8 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
         }
 
         UrlList other = (UrlList) o;
-        return java.util.Objects.equals(this.name, other.name)
+        return java.util.Objects.equals(this.type, other.type)
+                && java.util.Objects.equals(this.name, other.name)
                 && java.util.Objects.equals(this.urls, other.urls)
                 && java.util.Objects.equals(this.totalUrls, other.totalUrls)
                 && java.util.Objects.equals(this.parentResourceId, other.parentResourceId)
@@ -279,6 +324,7 @@ public final class UrlList extends com.oracle.bmc.http.client.internal.Explicitl
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result = (result * PRIME) + (this.type == null ? 43 : this.type.hashCode());
         result = (result * PRIME) + (this.name == null ? 43 : this.name.hashCode());
         result = (result * PRIME) + (this.urls == null ? 43 : this.urls.hashCode());
         result = (result * PRIME) + (this.totalUrls == null ? 43 : this.totalUrls.hashCode());

@@ -22,10 +22,21 @@ package com.oracle.bmc.networkfirewall.model;
 public final class UrlListSummary
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"name", "totalUrls", "parentResourceId", "description"})
+    @java.beans.ConstructorProperties({
+        "type",
+        "name",
+        "totalUrls",
+        "parentResourceId",
+        "description"
+    })
     public UrlListSummary(
-            String name, Integer totalUrls, String parentResourceId, String description) {
+            UrlListType type,
+            String name,
+            Integer totalUrls,
+            String parentResourceId,
+            String description) {
         super();
+        this.type = type;
         this.name = name;
         this.totalUrls = totalUrls;
         this.parentResourceId = parentResourceId;
@@ -34,12 +45,35 @@ public final class UrlListSummary
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** Name of URL List */
+        /**
+         * Identifies a customer-managed URL list (CUSTOM) or a read-only predefined URL category
+         * (PREDEFINED).
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("type")
+        private UrlListType type;
+
+        /**
+         * Identifies a customer-managed URL list (CUSTOM) or a read-only predefined URL category
+         * (PREDEFINED).
+         *
+         * @param type the value to set
+         * @return this builder
+         */
+        public Builder type(UrlListType type) {
+            this.type = type;
+            this.__explicitlySet__.add("type");
+            return this;
+        }
+        /**
+         * Name of the custom URL list (2 to 28 characters) or, only when urlListType is PREDEFINED,
+         * the predefined category (2 to 128 characters).
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("name")
         private String name;
 
         /**
-         * Name of URL List
+         * Name of the custom URL list (2 to 28 characters) or, only when urlListType is PREDEFINED,
+         * the predefined category (2 to 128 characters).
          *
          * @param name the value to set
          * @return this builder
@@ -49,12 +83,18 @@ public final class UrlListSummary
             this.__explicitlySet__.add("name");
             return this;
         }
-        /** Total count of URLs in the URL List */
+        /**
+         * Total count of URLs in the custom URL list. Always returned for CUSTOM, including when
+         * urlListType is omitted. Omitted only for PREDEFINED catalog entries, whose URL pattern
+         * counts are not exposed.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("totalUrls")
         private Integer totalUrls;
 
         /**
-         * Total count of URLs in the URL List
+         * Total count of URLs in the custom URL list. Always returned for CUSTOM, including when
+         * urlListType is omitted. Omitted only for PREDEFINED catalog entries, whose URL pattern
+         * counts are not exposed.
          *
          * @param totalUrls the value to set
          * @return this builder
@@ -64,12 +104,12 @@ public final class UrlListSummary
             this.__explicitlySet__.add("totalUrls");
             return this;
         }
-        /** OCID of the Network Firewall Policy this mapped secret belongs to. */
+        /** OCID of the Network Firewall Policy used to list this entry. */
         @com.fasterxml.jackson.annotation.JsonProperty("parentResourceId")
         private String parentResourceId;
 
         /**
-         * OCID of the Network Firewall Policy this mapped secret belongs to.
+         * OCID of the Network Firewall Policy used to list this entry.
          *
          * @param parentResourceId the value to set
          * @return this builder
@@ -101,7 +141,11 @@ public final class UrlListSummary
         public UrlListSummary build() {
             UrlListSummary model =
                     new UrlListSummary(
-                            this.name, this.totalUrls, this.parentResourceId, this.description);
+                            this.type,
+                            this.name,
+                            this.totalUrls,
+                            this.parentResourceId,
+                            this.description);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -110,6 +154,9 @@ public final class UrlListSummary
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(UrlListSummary model) {
+            if (model.wasPropertyExplicitlySet("type")) {
+                this.type(model.getType());
+            }
             if (model.wasPropertyExplicitlySet("name")) {
                 this.name(model.getName());
             }
@@ -135,12 +182,33 @@ public final class UrlListSummary
         return new Builder().copy(this);
     }
 
-    /** Name of URL List */
+    /**
+     * Identifies a customer-managed URL list (CUSTOM) or a read-only predefined URL category
+     * (PREDEFINED).
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("type")
+    private final UrlListType type;
+
+    /**
+     * Identifies a customer-managed URL list (CUSTOM) or a read-only predefined URL category
+     * (PREDEFINED).
+     *
+     * @return the value
+     */
+    public UrlListType getType() {
+        return type;
+    }
+
+    /**
+     * Name of the custom URL list (2 to 28 characters) or, only when urlListType is PREDEFINED, the
+     * predefined category (2 to 128 characters).
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("name")
     private final String name;
 
     /**
-     * Name of URL List
+     * Name of the custom URL list (2 to 28 characters) or, only when urlListType is PREDEFINED, the
+     * predefined category (2 to 128 characters).
      *
      * @return the value
      */
@@ -148,12 +216,18 @@ public final class UrlListSummary
         return name;
     }
 
-    /** Total count of URLs in the URL List */
+    /**
+     * Total count of URLs in the custom URL list. Always returned for CUSTOM, including when
+     * urlListType is omitted. Omitted only for PREDEFINED catalog entries, whose URL pattern counts
+     * are not exposed.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("totalUrls")
     private final Integer totalUrls;
 
     /**
-     * Total count of URLs in the URL List
+     * Total count of URLs in the custom URL list. Always returned for CUSTOM, including when
+     * urlListType is omitted. Omitted only for PREDEFINED catalog entries, whose URL pattern counts
+     * are not exposed.
      *
      * @return the value
      */
@@ -161,12 +235,12 @@ public final class UrlListSummary
         return totalUrls;
     }
 
-    /** OCID of the Network Firewall Policy this mapped secret belongs to. */
+    /** OCID of the Network Firewall Policy used to list this entry. */
     @com.fasterxml.jackson.annotation.JsonProperty("parentResourceId")
     private final String parentResourceId;
 
     /**
-     * OCID of the Network Firewall Policy this mapped secret belongs to.
+     * OCID of the Network Firewall Policy used to list this entry.
      *
      * @return the value
      */
@@ -202,7 +276,8 @@ public final class UrlListSummary
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("UrlListSummary(");
         sb.append("super=").append(super.toString());
-        sb.append("name=").append(String.valueOf(this.name));
+        sb.append("type=").append(String.valueOf(this.type));
+        sb.append(", name=").append(String.valueOf(this.name));
         sb.append(", totalUrls=").append(String.valueOf(this.totalUrls));
         sb.append(", parentResourceId=").append(String.valueOf(this.parentResourceId));
         sb.append(", description=").append(String.valueOf(this.description));
@@ -220,7 +295,8 @@ public final class UrlListSummary
         }
 
         UrlListSummary other = (UrlListSummary) o;
-        return java.util.Objects.equals(this.name, other.name)
+        return java.util.Objects.equals(this.type, other.type)
+                && java.util.Objects.equals(this.name, other.name)
                 && java.util.Objects.equals(this.totalUrls, other.totalUrls)
                 && java.util.Objects.equals(this.parentResourceId, other.parentResourceId)
                 && java.util.Objects.equals(this.description, other.description)
@@ -231,6 +307,7 @@ public final class UrlListSummary
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result = (result * PRIME) + (this.type == null ? 43 : this.type.hashCode());
         result = (result * PRIME) + (this.name == null ? 43 : this.name.hashCode());
         result = (result * PRIME) + (this.totalUrls == null ? 43 : this.totalUrls.hashCode());
         result =

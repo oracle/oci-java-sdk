@@ -27,17 +27,23 @@ public final class OkeArtifactsDetail
         "instanceId",
         "secrets",
         "manifestObjectStoragePath",
+        "action",
+        "helmChartDetails",
         "componentValueOverrides"
     })
     public OkeArtifactsDetail(
             String instanceId,
             java.util.List<SecretDetail> secrets,
             String manifestObjectStoragePath,
+            OkeArtifactAction action,
+            java.util.List<HelmChartDetails> helmChartDetails,
             java.util.List<ComponentValueOverride> componentValueOverrides) {
         super();
         this.instanceId = instanceId;
         this.secrets = secrets;
         this.manifestObjectStoragePath = manifestObjectStoragePath;
+        this.action = action;
+        this.helmChartDetails = helmChartDetails;
         this.componentValueOverrides = componentValueOverrides;
     }
 
@@ -93,6 +99,52 @@ public final class OkeArtifactsDetail
             return this;
         }
         /**
+         * Helm chart action for this OKE artifact deployment. This field is required when
+         * helmChartDetails is provided, and helmChartDetails is required when this field is
+         * provided. Omit both fields for a non-Helm OKE artifact deployment.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("action")
+        private OkeArtifactAction action;
+
+        /**
+         * Helm chart action for this OKE artifact deployment. This field is required when
+         * helmChartDetails is provided, and helmChartDetails is required when this field is
+         * provided. Omit both fields for a non-Helm OKE artifact deployment.
+         *
+         * @param action the value to set
+         * @return this builder
+         */
+        public Builder action(OkeArtifactAction action) {
+            this.action = action;
+            this.__explicitlySet__.add("action");
+            return this;
+        }
+        /**
+         * Helm charts to create or delete as independent Helm releases. This field is required when
+         * action is provided, and action is required when this field is provided. Omit both fields
+         * for a non-Helm OKE artifact deployment. Each releaseName must be unique within this list.
+         * The releaseName is used as the Helm release name. Helm charts may be deployed in
+         * parallel.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("helmChartDetails")
+        private java.util.List<HelmChartDetails> helmChartDetails;
+
+        /**
+         * Helm charts to create or delete as independent Helm releases. This field is required when
+         * action is provided, and action is required when this field is provided. Omit both fields
+         * for a non-Helm OKE artifact deployment. Each releaseName must be unique within this list.
+         * The releaseName is used as the Helm release name. Helm charts may be deployed in
+         * parallel.
+         *
+         * @param helmChartDetails the value to set
+         * @return this builder
+         */
+        public Builder helmChartDetails(java.util.List<HelmChartDetails> helmChartDetails) {
+            this.helmChartDetails = helmChartDetails;
+            this.__explicitlySet__.add("helmChartDetails");
+            return this;
+        }
+        /**
          * Component overrides for stack specific parameters applied during artifact template
          * rendering.
          */
@@ -122,6 +174,8 @@ public final class OkeArtifactsDetail
                             this.instanceId,
                             this.secrets,
                             this.manifestObjectStoragePath,
+                            this.action,
+                            this.helmChartDetails,
                             this.componentValueOverrides);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
@@ -139,6 +193,12 @@ public final class OkeArtifactsDetail
             }
             if (model.wasPropertyExplicitlySet("manifestObjectStoragePath")) {
                 this.manifestObjectStoragePath(model.getManifestObjectStoragePath());
+            }
+            if (model.wasPropertyExplicitlySet("action")) {
+                this.action(model.getAction());
+            }
+            if (model.wasPropertyExplicitlySet("helmChartDetails")) {
+                this.helmChartDetails(model.getHelmChartDetails());
             }
             if (model.wasPropertyExplicitlySet("componentValueOverrides")) {
                 this.componentValueOverrides(model.getComponentValueOverrides());
@@ -200,6 +260,46 @@ public final class OkeArtifactsDetail
     }
 
     /**
+     * Helm chart action for this OKE artifact deployment. This field is required when
+     * helmChartDetails is provided, and helmChartDetails is required when this field is provided.
+     * Omit both fields for a non-Helm OKE artifact deployment.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("action")
+    private final OkeArtifactAction action;
+
+    /**
+     * Helm chart action for this OKE artifact deployment. This field is required when
+     * helmChartDetails is provided, and helmChartDetails is required when this field is provided.
+     * Omit both fields for a non-Helm OKE artifact deployment.
+     *
+     * @return the value
+     */
+    public OkeArtifactAction getAction() {
+        return action;
+    }
+
+    /**
+     * Helm charts to create or delete as independent Helm releases. This field is required when
+     * action is provided, and action is required when this field is provided. Omit both fields for
+     * a non-Helm OKE artifact deployment. Each releaseName must be unique within this list. The
+     * releaseName is used as the Helm release name. Helm charts may be deployed in parallel.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("helmChartDetails")
+    private final java.util.List<HelmChartDetails> helmChartDetails;
+
+    /**
+     * Helm charts to create or delete as independent Helm releases. This field is required when
+     * action is provided, and action is required when this field is provided. Omit both fields for
+     * a non-Helm OKE artifact deployment. Each releaseName must be unique within this list. The
+     * releaseName is used as the Helm release name. Helm charts may be deployed in parallel.
+     *
+     * @return the value
+     */
+    public java.util.List<HelmChartDetails> getHelmChartDetails() {
+        return helmChartDetails;
+    }
+
+    /**
      * Component overrides for stack specific parameters applied during artifact template rendering.
      */
     @com.fasterxml.jackson.annotation.JsonProperty("componentValueOverrides")
@@ -233,6 +333,8 @@ public final class OkeArtifactsDetail
         sb.append(", secrets=").append(String.valueOf(this.secrets));
         sb.append(", manifestObjectStoragePath=")
                 .append(String.valueOf(this.manifestObjectStoragePath));
+        sb.append(", action=").append(String.valueOf(this.action));
+        sb.append(", helmChartDetails=").append(String.valueOf(this.helmChartDetails));
         sb.append(", componentValueOverrides=")
                 .append(String.valueOf(this.componentValueOverrides));
         sb.append(")");
@@ -253,6 +355,8 @@ public final class OkeArtifactsDetail
                 && java.util.Objects.equals(this.secrets, other.secrets)
                 && java.util.Objects.equals(
                         this.manifestObjectStoragePath, other.manifestObjectStoragePath)
+                && java.util.Objects.equals(this.action, other.action)
+                && java.util.Objects.equals(this.helmChartDetails, other.helmChartDetails)
                 && java.util.Objects.equals(
                         this.componentValueOverrides, other.componentValueOverrides)
                 && super.equals(other);
@@ -269,6 +373,10 @@ public final class OkeArtifactsDetail
                         + (this.manifestObjectStoragePath == null
                                 ? 43
                                 : this.manifestObjectStoragePath.hashCode());
+        result = (result * PRIME) + (this.action == null ? 43 : this.action.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.helmChartDetails == null ? 43 : this.helmChartDetails.hashCode());
         result =
                 (result * PRIME)
                         + (this.componentValueOverrides == null

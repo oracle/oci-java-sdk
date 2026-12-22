@@ -228,21 +228,6 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
             this.__explicitlySet__.add("termId");
             return this;
         }
-        /** Custom link to the listing */
-        @com.fasterxml.jackson.annotation.JsonProperty("vanityUrl")
-        private String vanityUrl;
-
-        /**
-         * Custom link to the listing
-         *
-         * @param vanityUrl the value to set
-         * @return this builder
-         */
-        public Builder vanityUrl(String vanityUrl) {
-            this.vanityUrl = vanityUrl;
-            this.__explicitlySet__.add("vanityUrl");
-            return this;
-        }
         /** OCIDs of service listings attached to lead gen listing */
         @com.fasterxml.jackson.annotation.JsonProperty("recommendedServiceProviderListingIds")
         private java.util.List<String> recommendedServiceProviderListingIds;
@@ -304,6 +289,21 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
             this.__explicitlySet__.add("isRoverExportable");
             return this;
         }
+        /** Custom link to the listing */
+        @com.fasterxml.jackson.annotation.JsonProperty("vanityUrl")
+        private String vanityUrl;
+
+        /**
+         * Custom link to the listing
+         *
+         * @param vanityUrl the value to set
+         * @return this builder
+         */
+        public Builder vanityUrl(String vanityUrl) {
+            this.vanityUrl = vanityUrl;
+            this.__explicitlySet__.add("vanityUrl");
+            return this;
+        }
         /** Url to demo of the listing */
         @com.fasterxml.jackson.annotation.JsonProperty("demoUrl")
         private String demoUrl;
@@ -360,11 +360,11 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
                             this.products,
                             this.partnerRegistrationUrl,
                             this.termId,
-                            this.vanityUrl,
                             this.recommendedServiceProviderListingIds,
                             this.availabilityAndPricingPolicy,
                             this.pricingPlans,
                             this.isRoverExportable,
+                            this.vanityUrl,
                             this.demoUrl,
                             this.selfPacedTrainingUrl);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -432,9 +432,6 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
             if (model.wasPropertyExplicitlySet("termId")) {
                 this.termId(model.getTermId());
             }
-            if (model.wasPropertyExplicitlySet("vanityUrl")) {
-                this.vanityUrl(model.getVanityUrl());
-            }
             if (model.wasPropertyExplicitlySet("recommendedServiceProviderListingIds")) {
                 this.recommendedServiceProviderListingIds(
                         model.getRecommendedServiceProviderListingIds());
@@ -447,6 +444,9 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
             }
             if (model.wasPropertyExplicitlySet("isRoverExportable")) {
                 this.isRoverExportable(model.getIsRoverExportable());
+            }
+            if (model.wasPropertyExplicitlySet("vanityUrl")) {
+                this.vanityUrl(model.getVanityUrl());
             }
             if (model.wasPropertyExplicitlySet("demoUrl")) {
                 this.demoUrl(model.getDemoUrl());
@@ -488,11 +488,11 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
             java.util.List<ListingProduct> products,
             String partnerRegistrationUrl,
             String termId,
-            String vanityUrl,
             java.util.List<String> recommendedServiceProviderListingIds,
             String availabilityAndPricingPolicy,
             java.util.List<PricingPlan> pricingPlans,
             Boolean isRoverExportable,
+            String vanityUrl,
             String demoUrl,
             String selfPacedTrainingUrl) {
         super(
@@ -515,11 +515,11 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
         this.products = products;
         this.partnerRegistrationUrl = partnerRegistrationUrl;
         this.termId = termId;
-        this.vanityUrl = vanityUrl;
         this.recommendedServiceProviderListingIds = recommendedServiceProviderListingIds;
         this.availabilityAndPricingPolicy = availabilityAndPricingPolicy;
         this.pricingPlans = pricingPlans;
         this.isRoverExportable = isRoverExportable;
+        this.vanityUrl = vanityUrl;
         this.demoUrl = demoUrl;
         this.selfPacedTrainingUrl = selfPacedTrainingUrl;
     }
@@ -596,19 +596,6 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
         return termId;
     }
 
-    /** Custom link to the listing */
-    @com.fasterxml.jackson.annotation.JsonProperty("vanityUrl")
-    private final String vanityUrl;
-
-    /**
-     * Custom link to the listing
-     *
-     * @return the value
-     */
-    public String getVanityUrl() {
-        return vanityUrl;
-    }
-
     /** OCIDs of service listings attached to lead gen listing */
     @com.fasterxml.jackson.annotation.JsonProperty("recommendedServiceProviderListingIds")
     private final java.util.List<String> recommendedServiceProviderListingIds;
@@ -661,6 +648,19 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
         return isRoverExportable;
     }
 
+    /** Custom link to the listing */
+    @com.fasterxml.jackson.annotation.JsonProperty("vanityUrl")
+    private final String vanityUrl;
+
+    /**
+     * Custom link to the listing
+     *
+     * @return the value
+     */
+    public String getVanityUrl() {
+        return vanityUrl;
+    }
+
     /** Url to demo of the listing */
     @com.fasterxml.jackson.annotation.JsonProperty("demoUrl")
     private final String demoUrl;
@@ -708,13 +708,13 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
         sb.append(", products=").append(String.valueOf(this.products));
         sb.append(", partnerRegistrationUrl=").append(String.valueOf(this.partnerRegistrationUrl));
         sb.append(", termId=").append(String.valueOf(this.termId));
-        sb.append(", vanityUrl=").append(String.valueOf(this.vanityUrl));
         sb.append(", recommendedServiceProviderListingIds=")
                 .append(String.valueOf(this.recommendedServiceProviderListingIds));
         sb.append(", availabilityAndPricingPolicy=")
                 .append(String.valueOf(this.availabilityAndPricingPolicy));
         sb.append(", pricingPlans=").append(String.valueOf(this.pricingPlans));
         sb.append(", isRoverExportable=").append(String.valueOf(this.isRoverExportable));
+        sb.append(", vanityUrl=").append(String.valueOf(this.vanityUrl));
         sb.append(", demoUrl=").append(String.valueOf(this.demoUrl));
         sb.append(", selfPacedTrainingUrl=").append(String.valueOf(this.selfPacedTrainingUrl));
         sb.append(")");
@@ -738,7 +738,6 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
                 && java.util.Objects.equals(
                         this.partnerRegistrationUrl, other.partnerRegistrationUrl)
                 && java.util.Objects.equals(this.termId, other.termId)
-                && java.util.Objects.equals(this.vanityUrl, other.vanityUrl)
                 && java.util.Objects.equals(
                         this.recommendedServiceProviderListingIds,
                         other.recommendedServiceProviderListingIds)
@@ -746,6 +745,7 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
                         this.availabilityAndPricingPolicy, other.availabilityAndPricingPolicy)
                 && java.util.Objects.equals(this.pricingPlans, other.pricingPlans)
                 && java.util.Objects.equals(this.isRoverExportable, other.isRoverExportable)
+                && java.util.Objects.equals(this.vanityUrl, other.vanityUrl)
                 && java.util.Objects.equals(this.demoUrl, other.demoUrl)
                 && java.util.Objects.equals(this.selfPacedTrainingUrl, other.selfPacedTrainingUrl)
                 && super.equals(other);
@@ -771,7 +771,6 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
                                 ? 43
                                 : this.partnerRegistrationUrl.hashCode());
         result = (result * PRIME) + (this.termId == null ? 43 : this.termId.hashCode());
-        result = (result * PRIME) + (this.vanityUrl == null ? 43 : this.vanityUrl.hashCode());
         result =
                 (result * PRIME)
                         + (this.recommendedServiceProviderListingIds == null
@@ -786,6 +785,7 @@ public final class UpdateOciListingRevisionDetails extends UpdateListingRevision
         result =
                 (result * PRIME)
                         + (this.isRoverExportable == null ? 43 : this.isRoverExportable.hashCode());
+        result = (result * PRIME) + (this.vanityUrl == null ? 43 : this.vanityUrl.hashCode());
         result = (result * PRIME) + (this.demoUrl == null ? 43 : this.demoUrl.hashCode());
         result =
                 (result * PRIME)

@@ -27,18 +27,21 @@ public final class ObjectStorageDetail
         "instanceId",
         "objectVersioning",
         "storageTier",
-        "autoTiering"
+        "autoTiering",
+        "externalDataLake"
     })
     public ObjectStorageDetail(
             String instanceId,
             ObjectVersioning objectVersioning,
             StorageTier storageTier,
-            AutoTiering autoTiering) {
+            AutoTiering autoTiering,
+            BucketReference externalDataLake) {
         super();
         this.instanceId = instanceId;
         this.objectVersioning = objectVersioning;
         this.storageTier = storageTier;
         this.autoTiering = autoTiering;
+        this.externalDataLake = externalDataLake;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -116,6 +119,15 @@ public final class ObjectStorageDetail
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("externalDataLake")
+        private BucketReference externalDataLake;
+
+        public Builder externalDataLake(BucketReference externalDataLake) {
+            this.externalDataLake = externalDataLake;
+            this.__explicitlySet__.add("externalDataLake");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
@@ -125,7 +137,8 @@ public final class ObjectStorageDetail
                             this.instanceId,
                             this.objectVersioning,
                             this.storageTier,
-                            this.autoTiering);
+                            this.autoTiering,
+                            this.externalDataLake);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -145,6 +158,9 @@ public final class ObjectStorageDetail
             }
             if (model.wasPropertyExplicitlySet("autoTiering")) {
                 this.autoTiering(model.getAutoTiering());
+            }
+            if (model.wasPropertyExplicitlySet("externalDataLake")) {
+                this.externalDataLake(model.getExternalDataLake());
             }
             return this;
         }
@@ -221,6 +237,13 @@ public final class ObjectStorageDetail
         return autoTiering;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("externalDataLake")
+    private final BucketReference externalDataLake;
+
+    public BucketReference getExternalDataLake() {
+        return externalDataLake;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -240,6 +263,7 @@ public final class ObjectStorageDetail
         sb.append(", objectVersioning=").append(String.valueOf(this.objectVersioning));
         sb.append(", storageTier=").append(String.valueOf(this.storageTier));
         sb.append(", autoTiering=").append(String.valueOf(this.autoTiering));
+        sb.append(", externalDataLake=").append(String.valueOf(this.externalDataLake));
         sb.append(")");
         return sb.toString();
     }
@@ -258,6 +282,7 @@ public final class ObjectStorageDetail
                 && java.util.Objects.equals(this.objectVersioning, other.objectVersioning)
                 && java.util.Objects.equals(this.storageTier, other.storageTier)
                 && java.util.Objects.equals(this.autoTiering, other.autoTiering)
+                && java.util.Objects.equals(this.externalDataLake, other.externalDataLake)
                 && super.equals(other);
     }
 
@@ -271,6 +296,9 @@ public final class ObjectStorageDetail
                         + (this.objectVersioning == null ? 43 : this.objectVersioning.hashCode());
         result = (result * PRIME) + (this.storageTier == null ? 43 : this.storageTier.hashCode());
         result = (result * PRIME) + (this.autoTiering == null ? 43 : this.autoTiering.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.externalDataLake == null ? 43 : this.externalDataLake.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

@@ -33,7 +33,13 @@ public final class AddServiceDetails
         "genai",
         "aidataplatform",
         "omk",
-        "oke"
+        "oke",
+        "managedkafka",
+        "dataintegration",
+        "enterpriseai",
+        "opensearch",
+        "postgresql",
+        "cache"
     })
     public AddServiceDetails(
             java.util.List<StackTemplate> stackTemplates,
@@ -45,7 +51,13 @@ public final class AddServiceDetails
             java.util.List<GenAiDetail> genai,
             java.util.List<AiDataPlatformDetail> aidataplatform,
             java.util.List<OmkDetail> omk,
-            java.util.List<OkeDetail> oke) {
+            java.util.List<OkeDetail> oke,
+            java.util.List<ManagedKafkaDetail> managedkafka,
+            java.util.List<DataIntegrationDetail> dataintegration,
+            java.util.List<EnterpriseAiDetail> enterpriseai,
+            java.util.List<OpenSearchDetail> opensearch,
+            java.util.List<PostgreSqlDbSystemDetail> postgresql,
+            java.util.List<CacheServiceDetail> cache) {
         super();
         this.stackTemplates = stackTemplates;
         this.services = services;
@@ -57,6 +69,12 @@ public final class AddServiceDetails
         this.aidataplatform = aidataplatform;
         this.omk = omk;
         this.oke = oke;
+        this.managedkafka = managedkafka;
+        this.dataintegration = dataintegration;
+        this.enterpriseai = enterpriseai;
+        this.opensearch = opensearch;
+        this.postgresql = postgresql;
+        this.cache = cache;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -211,6 +229,98 @@ public final class AddServiceDetails
             this.__explicitlySet__.add("oke");
             return this;
         }
+        /**
+         * Managed Kafka cluster details if managedkafka is included in the services to be added.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+        private java.util.List<ManagedKafkaDetail> managedkafka;
+
+        /**
+         * Managed Kafka cluster details if managedkafka is included in the services to be added.
+         *
+         * @param managedkafka the value to set
+         * @return this builder
+         */
+        public Builder managedkafka(java.util.List<ManagedKafkaDetail> managedkafka) {
+            this.managedkafka = managedkafka;
+            this.__explicitlySet__.add("managedkafka");
+            return this;
+        }
+        /** Data Integration Details if Data Integration is included in services to be added. */
+        @com.fasterxml.jackson.annotation.JsonProperty("dataintegration")
+        private java.util.List<DataIntegrationDetail> dataintegration;
+
+        /**
+         * Data Integration Details if Data Integration is included in services to be added.
+         *
+         * @param dataintegration the value to set
+         * @return this builder
+         */
+        public Builder dataintegration(java.util.List<DataIntegrationDetail> dataintegration) {
+            this.dataintegration = dataintegration;
+            this.__explicitlySet__.add("dataintegration");
+            return this;
+        }
+        /** Enterprise AI details if enterpriseai is included in services to be added. */
+        @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+        private java.util.List<EnterpriseAiDetail> enterpriseai;
+
+        /**
+         * Enterprise AI details if enterpriseai is included in services to be added.
+         *
+         * @param enterpriseai the value to set
+         * @return this builder
+         */
+        public Builder enterpriseai(java.util.List<EnterpriseAiDetail> enterpriseai) {
+            this.enterpriseai = enterpriseai;
+            this.__explicitlySet__.add("enterpriseai");
+            return this;
+        }
+        /** OpenSearch details if opensearch is included in services to be added. */
+        @com.fasterxml.jackson.annotation.JsonProperty("opensearch")
+        private java.util.List<OpenSearchDetail> opensearch;
+
+        /**
+         * OpenSearch details if opensearch is included in services to be added.
+         *
+         * @param opensearch the value to set
+         * @return this builder
+         */
+        public Builder opensearch(java.util.List<OpenSearchDetail> opensearch) {
+            this.opensearch = opensearch;
+            this.__explicitlySet__.add("opensearch");
+            return this;
+        }
+        /** PostgreSql DB System details if postgresql is included in the services to be added. */
+        @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+        private java.util.List<PostgreSqlDbSystemDetail> postgresql;
+
+        /**
+         * PostgreSql DB System details if postgresql is included in the services to be added.
+         *
+         * @param postgresql the value to set
+         * @return this builder
+         */
+        public Builder postgresql(java.util.List<PostgreSqlDbSystemDetail> postgresql) {
+            this.postgresql = postgresql;
+            this.__explicitlySet__.add("postgresql");
+            return this;
+        }
+        /** OCI Cache details if CACHE is included in services to be added. */
+        @com.fasterxml.jackson.annotation.JsonProperty("cache")
+        private java.util.List<CacheServiceDetail> cache;
+
+        /**
+         * OCI Cache details if CACHE is included in services to be added.
+         *
+         * @param cache the value to set
+         * @return this builder
+         */
+        public Builder cache(java.util.List<CacheServiceDetail> cache) {
+            this.cache = cache;
+            this.__explicitlySet__.add("cache");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -227,7 +337,13 @@ public final class AddServiceDetails
                             this.genai,
                             this.aidataplatform,
                             this.omk,
-                            this.oke);
+                            this.oke,
+                            this.managedkafka,
+                            this.dataintegration,
+                            this.enterpriseai,
+                            this.opensearch,
+                            this.postgresql,
+                            this.cache);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -265,6 +381,24 @@ public final class AddServiceDetails
             }
             if (model.wasPropertyExplicitlySet("oke")) {
                 this.oke(model.getOke());
+            }
+            if (model.wasPropertyExplicitlySet("managedkafka")) {
+                this.managedkafka(model.getManagedkafka());
+            }
+            if (model.wasPropertyExplicitlySet("dataintegration")) {
+                this.dataintegration(model.getDataintegration());
+            }
+            if (model.wasPropertyExplicitlySet("enterpriseai")) {
+                this.enterpriseai(model.getEnterpriseai());
+            }
+            if (model.wasPropertyExplicitlySet("opensearch")) {
+                this.opensearch(model.getOpensearch());
+            }
+            if (model.wasPropertyExplicitlySet("postgresql")) {
+                this.postgresql(model.getPostgresql());
+            }
+            if (model.wasPropertyExplicitlySet("cache")) {
+                this.cache(model.getCache());
             }
             return this;
         }
@@ -409,6 +543,84 @@ public final class AddServiceDetails
         return oke;
     }
 
+    /** Managed Kafka cluster details if managedkafka is included in the services to be added. */
+    @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+    private final java.util.List<ManagedKafkaDetail> managedkafka;
+
+    /**
+     * Managed Kafka cluster details if managedkafka is included in the services to be added.
+     *
+     * @return the value
+     */
+    public java.util.List<ManagedKafkaDetail> getManagedkafka() {
+        return managedkafka;
+    }
+
+    /** Data Integration Details if Data Integration is included in services to be added. */
+    @com.fasterxml.jackson.annotation.JsonProperty("dataintegration")
+    private final java.util.List<DataIntegrationDetail> dataintegration;
+
+    /**
+     * Data Integration Details if Data Integration is included in services to be added.
+     *
+     * @return the value
+     */
+    public java.util.List<DataIntegrationDetail> getDataintegration() {
+        return dataintegration;
+    }
+
+    /** Enterprise AI details if enterpriseai is included in services to be added. */
+    @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+    private final java.util.List<EnterpriseAiDetail> enterpriseai;
+
+    /**
+     * Enterprise AI details if enterpriseai is included in services to be added.
+     *
+     * @return the value
+     */
+    public java.util.List<EnterpriseAiDetail> getEnterpriseai() {
+        return enterpriseai;
+    }
+
+    /** OpenSearch details if opensearch is included in services to be added. */
+    @com.fasterxml.jackson.annotation.JsonProperty("opensearch")
+    private final java.util.List<OpenSearchDetail> opensearch;
+
+    /**
+     * OpenSearch details if opensearch is included in services to be added.
+     *
+     * @return the value
+     */
+    public java.util.List<OpenSearchDetail> getOpensearch() {
+        return opensearch;
+    }
+
+    /** PostgreSql DB System details if postgresql is included in the services to be added. */
+    @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+    private final java.util.List<PostgreSqlDbSystemDetail> postgresql;
+
+    /**
+     * PostgreSql DB System details if postgresql is included in the services to be added.
+     *
+     * @return the value
+     */
+    public java.util.List<PostgreSqlDbSystemDetail> getPostgresql() {
+        return postgresql;
+    }
+
+    /** OCI Cache details if CACHE is included in services to be added. */
+    @com.fasterxml.jackson.annotation.JsonProperty("cache")
+    private final java.util.List<CacheServiceDetail> cache;
+
+    /**
+     * OCI Cache details if CACHE is included in services to be added.
+     *
+     * @return the value
+     */
+    public java.util.List<CacheServiceDetail> getCache() {
+        return cache;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -434,6 +646,12 @@ public final class AddServiceDetails
         sb.append(", aidataplatform=").append(String.valueOf(this.aidataplatform));
         sb.append(", omk=").append(String.valueOf(this.omk));
         sb.append(", oke=").append(String.valueOf(this.oke));
+        sb.append(", managedkafka=").append(String.valueOf(this.managedkafka));
+        sb.append(", dataintegration=").append(String.valueOf(this.dataintegration));
+        sb.append(", enterpriseai=").append(String.valueOf(this.enterpriseai));
+        sb.append(", opensearch=").append(String.valueOf(this.opensearch));
+        sb.append(", postgresql=").append(String.valueOf(this.postgresql));
+        sb.append(", cache=").append(String.valueOf(this.cache));
         sb.append(")");
         return sb.toString();
     }
@@ -458,6 +676,12 @@ public final class AddServiceDetails
                 && java.util.Objects.equals(this.aidataplatform, other.aidataplatform)
                 && java.util.Objects.equals(this.omk, other.omk)
                 && java.util.Objects.equals(this.oke, other.oke)
+                && java.util.Objects.equals(this.managedkafka, other.managedkafka)
+                && java.util.Objects.equals(this.dataintegration, other.dataintegration)
+                && java.util.Objects.equals(this.enterpriseai, other.enterpriseai)
+                && java.util.Objects.equals(this.opensearch, other.opensearch)
+                && java.util.Objects.equals(this.postgresql, other.postgresql)
+                && java.util.Objects.equals(this.cache, other.cache)
                 && super.equals(other);
     }
 
@@ -481,6 +705,14 @@ public final class AddServiceDetails
                         + (this.aidataplatform == null ? 43 : this.aidataplatform.hashCode());
         result = (result * PRIME) + (this.omk == null ? 43 : this.omk.hashCode());
         result = (result * PRIME) + (this.oke == null ? 43 : this.oke.hashCode());
+        result = (result * PRIME) + (this.managedkafka == null ? 43 : this.managedkafka.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.dataintegration == null ? 43 : this.dataintegration.hashCode());
+        result = (result * PRIME) + (this.enterpriseai == null ? 43 : this.enterpriseai.hashCode());
+        result = (result * PRIME) + (this.opensearch == null ? 43 : this.opensearch.hashCode());
+        result = (result * PRIME) + (this.postgresql == null ? 43 : this.postgresql.hashCode());
+        result = (result * PRIME) + (this.cache == null ? 43 : this.cache.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

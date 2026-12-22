@@ -1,0 +1,218 @@
+/**
+ * Copyright (c) 2016, 2026, Oracle and/or its affiliates.  All rights reserved.
+ * This software is dual-licensed to you under the Universal Permissive License (UPL) 1.0 as shown at https://oss.oracle.com/licenses/upl or Apache License 2.0 as shown at http://www.apache.org/licenses/LICENSE-2.0. You may choose either license.
+ */
+package com.oracle.bmc.dif.model;
+
+/**
+ * Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is
+ * CUSTOM. <br>
+ * Note: Objects should always be created or deserialized using the {@link Builder}. This model
+ * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
+ * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
+ * set of all explicitly set fields called {@link Builder#__explicitlySet__}. The {@link
+ * #hashCode()} and {@link #equals(Object)} methods are implemented to take the explicitly set
+ * fields into account. The constructor, on the other hand, does not take the explicitly set fields
+ * into account (since the constructor cannot distinguish explicit {@code null} from unset {@code
+ * null}).
+ */
+@jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20250830")
+@com.fasterxml.jackson.databind.annotation.JsonDeserialize(
+        builder = EnterpriseAiOutboundNetworkingConfig.Builder.class)
+@com.fasterxml.jackson.annotation.JsonFilter(
+        com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel.EXPLICITLY_SET_FILTER_NAME)
+public final class EnterpriseAiOutboundNetworkingConfig
+        extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
+    @Deprecated
+    @java.beans.ConstructorProperties({"networkMode", "customSubnetId", "nsgIds"})
+    public EnterpriseAiOutboundNetworkingConfig(
+            NetworkMode networkMode, String customSubnetId, java.util.List<String> nsgIds) {
+        super();
+        this.networkMode = networkMode;
+        this.customSubnetId = customSubnetId;
+        this.nsgIds = nsgIds;
+    }
+
+    @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
+    public static class Builder {
+        /** Outbounding to managed internet or customer network. */
+        @com.fasterxml.jackson.annotation.JsonProperty("networkMode")
+        private NetworkMode networkMode;
+
+        /**
+         * Outbounding to managed internet or customer network.
+         *
+         * @param networkMode the value to set
+         * @return this builder
+         */
+        public Builder networkMode(NetworkMode networkMode) {
+            this.networkMode = networkMode;
+            this.__explicitlySet__.add("networkMode");
+            return this;
+        }
+        /** OCID of customer subnet when networkMode=Custom. */
+        @com.fasterxml.jackson.annotation.JsonProperty("customSubnetId")
+        private String customSubnetId;
+
+        /**
+         * OCID of customer subnet when networkMode=Custom.
+         *
+         * @param customSubnetId the value to set
+         * @return this builder
+         */
+        public Builder customSubnetId(String customSubnetId) {
+            this.customSubnetId = customSubnetId;
+            this.__explicitlySet__.add("customSubnetId");
+            return this;
+        }
+        /**
+         * A list of the OCIDs of the network security groups that the private endpoint's VNIC
+         * belongs to.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("nsgIds")
+        private java.util.List<String> nsgIds;
+
+        /**
+         * A list of the OCIDs of the network security groups that the private endpoint's VNIC
+         * belongs to.
+         *
+         * @param nsgIds the value to set
+         * @return this builder
+         */
+        public Builder nsgIds(java.util.List<String> nsgIds) {
+            this.nsgIds = nsgIds;
+            this.__explicitlySet__.add("nsgIds");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonIgnore
+        private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
+
+        public EnterpriseAiOutboundNetworkingConfig build() {
+            EnterpriseAiOutboundNetworkingConfig model =
+                    new EnterpriseAiOutboundNetworkingConfig(
+                            this.networkMode, this.customSubnetId, this.nsgIds);
+            for (String explicitlySetProperty : this.__explicitlySet__) {
+                model.markPropertyAsExplicitlySet(explicitlySetProperty);
+            }
+            return model;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonIgnore
+        public Builder copy(EnterpriseAiOutboundNetworkingConfig model) {
+            if (model.wasPropertyExplicitlySet("networkMode")) {
+                this.networkMode(model.getNetworkMode());
+            }
+            if (model.wasPropertyExplicitlySet("customSubnetId")) {
+                this.customSubnetId(model.getCustomSubnetId());
+            }
+            if (model.wasPropertyExplicitlySet("nsgIds")) {
+                this.nsgIds(model.getNsgIds());
+            }
+            return this;
+        }
+    }
+
+    /** Create a new builder. */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public Builder toBuilder() {
+        return new Builder().copy(this);
+    }
+
+    /** Outbounding to managed internet or customer network. */
+    @com.fasterxml.jackson.annotation.JsonProperty("networkMode")
+    private final NetworkMode networkMode;
+
+    /**
+     * Outbounding to managed internet or customer network.
+     *
+     * @return the value
+     */
+    public NetworkMode getNetworkMode() {
+        return networkMode;
+    }
+
+    /** OCID of customer subnet when networkMode=Custom. */
+    @com.fasterxml.jackson.annotation.JsonProperty("customSubnetId")
+    private final String customSubnetId;
+
+    /**
+     * OCID of customer subnet when networkMode=Custom.
+     *
+     * @return the value
+     */
+    public String getCustomSubnetId() {
+        return customSubnetId;
+    }
+
+    /**
+     * A list of the OCIDs of the network security groups that the private endpoint's VNIC belongs
+     * to.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("nsgIds")
+    private final java.util.List<String> nsgIds;
+
+    /**
+     * A list of the OCIDs of the network security groups that the private endpoint's VNIC belongs
+     * to.
+     *
+     * @return the value
+     */
+    public java.util.List<String> getNsgIds() {
+        return nsgIds;
+    }
+
+    @Override
+    public String toString() {
+        return this.toString(true);
+    }
+
+    /**
+     * Return a string representation of the object.
+     *
+     * @param includeByteArrayContents true to include the full contents of byte arrays
+     * @return string representation
+     */
+    public String toString(boolean includeByteArrayContents) {
+        java.lang.StringBuilder sb = new java.lang.StringBuilder();
+        sb.append("EnterpriseAiOutboundNetworkingConfig(");
+        sb.append("super=").append(super.toString());
+        sb.append("networkMode=").append(String.valueOf(this.networkMode));
+        sb.append(", customSubnetId=").append(String.valueOf(this.customSubnetId));
+        sb.append(", nsgIds=").append(String.valueOf(this.nsgIds));
+        sb.append(")");
+        return sb.toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof EnterpriseAiOutboundNetworkingConfig)) {
+            return false;
+        }
+
+        EnterpriseAiOutboundNetworkingConfig other = (EnterpriseAiOutboundNetworkingConfig) o;
+        return java.util.Objects.equals(this.networkMode, other.networkMode)
+                && java.util.Objects.equals(this.customSubnetId, other.customSubnetId)
+                && java.util.Objects.equals(this.nsgIds, other.nsgIds)
+                && super.equals(other);
+    }
+
+    @Override
+    public int hashCode() {
+        final int PRIME = 59;
+        int result = 1;
+        result = (result * PRIME) + (this.networkMode == null ? 43 : this.networkMode.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.customSubnetId == null ? 43 : this.customSubnetId.hashCode());
+        result = (result * PRIME) + (this.nsgIds == null ? 43 : this.nsgIds.hashCode());
+        result = (result * PRIME) + super.hashCode();
+        return result;
+    }
+}

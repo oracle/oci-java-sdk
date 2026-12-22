@@ -26,6 +26,8 @@ public final class CreateQueueDetails
     @java.beans.ConstructorProperties({
         "displayName",
         "compartmentId",
+        "queueType",
+        "fifoConfig",
         "retentionInSeconds",
         "visibilityInSeconds",
         "timeoutInSeconds",
@@ -39,6 +41,8 @@ public final class CreateQueueDetails
     public CreateQueueDetails(
             String displayName,
             String compartmentId,
+            QueueType queueType,
+            FifoQueueConfig fifoConfig,
             Integer retentionInSeconds,
             Integer visibilityInSeconds,
             Integer timeoutInSeconds,
@@ -51,6 +55,8 @@ public final class CreateQueueDetails
         super();
         this.displayName = displayName;
         this.compartmentId = compartmentId;
+        this.queueType = queueType;
+        this.fifoConfig = fifoConfig;
         this.retentionInSeconds = retentionInSeconds;
         this.visibilityInSeconds = visibilityInSeconds;
         this.timeoutInSeconds = timeoutInSeconds;
@@ -96,6 +102,30 @@ public final class CreateQueueDetails
         public Builder compartmentId(String compartmentId) {
             this.compartmentId = compartmentId;
             this.__explicitlySet__.add("compartmentId");
+            return this;
+        }
+        /** The queue type. The default is {@code STANDARD}. */
+        @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+        private QueueType queueType;
+
+        /**
+         * The queue type. The default is {@code STANDARD}.
+         *
+         * @param queueType the value to set
+         * @return this builder
+         */
+        public Builder queueType(QueueType queueType) {
+            this.queueType = queueType;
+            this.__explicitlySet__.add("queueType");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+        private FifoQueueConfig fifoConfig;
+
+        public Builder fifoConfig(FifoQueueConfig fifoConfig) {
+            this.fifoConfig = fifoConfig;
+            this.__explicitlySet__.add("fifoConfig");
             return this;
         }
         /** The retention period of messages in the queue, in seconds. */
@@ -206,12 +236,16 @@ public final class CreateQueueDetails
             this.__explicitlySet__.add("customEncryptionKeyId");
             return this;
         }
-        /** The capability to add on the queue */
+        /**
+         * The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS
+         * capability.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
         private java.util.List<CapabilityDetails> capabilities;
 
         /**
-         * The capability to add on the queue
+         * The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS
+         * capability.
          *
          * @param capabilities the value to set
          * @return this builder
@@ -269,6 +303,8 @@ public final class CreateQueueDetails
                     new CreateQueueDetails(
                             this.displayName,
                             this.compartmentId,
+                            this.queueType,
+                            this.fifoConfig,
                             this.retentionInSeconds,
                             this.visibilityInSeconds,
                             this.timeoutInSeconds,
@@ -291,6 +327,12 @@ public final class CreateQueueDetails
             }
             if (model.wasPropertyExplicitlySet("compartmentId")) {
                 this.compartmentId(model.getCompartmentId());
+            }
+            if (model.wasPropertyExplicitlySet("queueType")) {
+                this.queueType(model.getQueueType());
+            }
+            if (model.wasPropertyExplicitlySet("fifoConfig")) {
+                this.fifoConfig(model.getFifoConfig());
             }
             if (model.wasPropertyExplicitlySet("retentionInSeconds")) {
                 this.retentionInSeconds(model.getRetentionInSeconds());
@@ -360,6 +402,26 @@ public final class CreateQueueDetails
      */
     public String getCompartmentId() {
         return compartmentId;
+    }
+
+    /** The queue type. The default is {@code STANDARD}. */
+    @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+    private final QueueType queueType;
+
+    /**
+     * The queue type. The default is {@code STANDARD}.
+     *
+     * @return the value
+     */
+    public QueueType getQueueType() {
+        return queueType;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+    private final FifoQueueConfig fifoConfig;
+
+    public FifoQueueConfig getFifoConfig() {
+        return fifoConfig;
     }
 
     /** The retention period of messages in the queue, in seconds. */
@@ -456,12 +518,16 @@ public final class CreateQueueDetails
         return customEncryptionKeyId;
     }
 
-    /** The capability to add on the queue */
+    /**
+     * The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
     private final java.util.List<CapabilityDetails> capabilities;
 
     /**
-     * The capability to add on the queue
+     * The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
      *
      * @return the value
      */
@@ -520,6 +586,8 @@ public final class CreateQueueDetails
         sb.append("super=").append(super.toString());
         sb.append("displayName=").append(String.valueOf(this.displayName));
         sb.append(", compartmentId=").append(String.valueOf(this.compartmentId));
+        sb.append(", queueType=").append(String.valueOf(this.queueType));
+        sb.append(", fifoConfig=").append(String.valueOf(this.fifoConfig));
         sb.append(", retentionInSeconds=").append(String.valueOf(this.retentionInSeconds));
         sb.append(", visibilityInSeconds=").append(String.valueOf(this.visibilityInSeconds));
         sb.append(", timeoutInSeconds=").append(String.valueOf(this.timeoutInSeconds));
@@ -547,6 +615,8 @@ public final class CreateQueueDetails
         CreateQueueDetails other = (CreateQueueDetails) o;
         return java.util.Objects.equals(this.displayName, other.displayName)
                 && java.util.Objects.equals(this.compartmentId, other.compartmentId)
+                && java.util.Objects.equals(this.queueType, other.queueType)
+                && java.util.Objects.equals(this.fifoConfig, other.fifoConfig)
                 && java.util.Objects.equals(this.retentionInSeconds, other.retentionInSeconds)
                 && java.util.Objects.equals(this.visibilityInSeconds, other.visibilityInSeconds)
                 && java.util.Objects.equals(this.timeoutInSeconds, other.timeoutInSeconds)
@@ -569,6 +639,8 @@ public final class CreateQueueDetails
         result =
                 (result * PRIME)
                         + (this.compartmentId == null ? 43 : this.compartmentId.hashCode());
+        result = (result * PRIME) + (this.queueType == null ? 43 : this.queueType.hashCode());
+        result = (result * PRIME) + (this.fifoConfig == null ? 43 : this.fifoConfig.hashCode());
         result =
                 (result * PRIME)
                         + (this.retentionInSeconds == null

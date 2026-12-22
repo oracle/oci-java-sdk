@@ -28,6 +28,7 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
         "condition",
         "action",
         "inspection",
+        "inspectionProfiles",
         "position",
         "parentResourceId",
         "description"
@@ -37,6 +38,7 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
             SecurityRuleMatchCriteria condition,
             TrafficActionType action,
             TrafficInspectionType inspection,
+            SecurityRuleInspectionProfiles inspectionProfiles,
             RulePosition position,
             String parentResourceId,
             String description) {
@@ -45,6 +47,7 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
         this.condition = condition;
         this.action = action;
         this.inspection = inspection;
+        this.inspectionProfiles = inspectionProfiles;
         this.position = position;
         this.parentResourceId = parentResourceId;
         this.description = description;
@@ -131,6 +134,15 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("inspectionProfiles")
+        private SecurityRuleInspectionProfiles inspectionProfiles;
+
+        public Builder inspectionProfiles(SecurityRuleInspectionProfiles inspectionProfiles) {
+            this.inspectionProfiles = inspectionProfiles;
+            this.__explicitlySet__.add("inspectionProfiles");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonProperty("position")
         private RulePosition position;
 
@@ -180,6 +192,7 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
                             this.condition,
                             this.action,
                             this.inspection,
+                            this.inspectionProfiles,
                             this.position,
                             this.parentResourceId,
                             this.description);
@@ -202,6 +215,9 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
             }
             if (model.wasPropertyExplicitlySet("inspection")) {
                 this.inspection(model.getInspection());
+            }
+            if (model.wasPropertyExplicitlySet("inspectionProfiles")) {
+                this.inspectionProfiles(model.getInspectionProfiles());
             }
             if (model.wasPropertyExplicitlySet("position")) {
                 this.position(model.getPosition());
@@ -293,6 +309,13 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
         return inspection;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("inspectionProfiles")
+    private final SecurityRuleInspectionProfiles inspectionProfiles;
+
+    public SecurityRuleInspectionProfiles getInspectionProfiles() {
+        return inspectionProfiles;
+    }
+
     @com.fasterxml.jackson.annotation.JsonProperty("position")
     private final RulePosition position;
 
@@ -345,6 +368,7 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
         sb.append(", condition=").append(String.valueOf(this.condition));
         sb.append(", action=").append(String.valueOf(this.action));
         sb.append(", inspection=").append(String.valueOf(this.inspection));
+        sb.append(", inspectionProfiles=").append(String.valueOf(this.inspectionProfiles));
         sb.append(", position=").append(String.valueOf(this.position));
         sb.append(", parentResourceId=").append(String.valueOf(this.parentResourceId));
         sb.append(", description=").append(String.valueOf(this.description));
@@ -366,6 +390,7 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
                 && java.util.Objects.equals(this.condition, other.condition)
                 && java.util.Objects.equals(this.action, other.action)
                 && java.util.Objects.equals(this.inspection, other.inspection)
+                && java.util.Objects.equals(this.inspectionProfiles, other.inspectionProfiles)
                 && java.util.Objects.equals(this.position, other.position)
                 && java.util.Objects.equals(this.parentResourceId, other.parentResourceId)
                 && java.util.Objects.equals(this.description, other.description)
@@ -380,6 +405,11 @@ public final class SecurityRule extends com.oracle.bmc.http.client.internal.Expl
         result = (result * PRIME) + (this.condition == null ? 43 : this.condition.hashCode());
         result = (result * PRIME) + (this.action == null ? 43 : this.action.hashCode());
         result = (result * PRIME) + (this.inspection == null ? 43 : this.inspection.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.inspectionProfiles == null
+                                ? 43
+                                : this.inspectionProfiles.hashCode());
         result = (result * PRIME) + (this.position == null ? 43 : this.position.hashCode());
         result =
                 (result * PRIME)

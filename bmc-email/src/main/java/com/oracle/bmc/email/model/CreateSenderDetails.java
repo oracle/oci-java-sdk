@@ -27,6 +27,7 @@ public final class CreateSenderDetails
         "compartmentId",
         "emailAddress",
         "emailIpPoolId",
+        "emailDomainId",
         "freeformTags",
         "definedTags"
     })
@@ -34,12 +35,14 @@ public final class CreateSenderDetails
             String compartmentId,
             String emailAddress,
             String emailIpPoolId,
+            String emailDomainId,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
         this.compartmentId = compartmentId;
         this.emailAddress = emailAddress;
         this.emailIpPoolId = emailIpPoolId;
+        this.emailDomainId = emailDomainId;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
     }
@@ -95,6 +98,25 @@ public final class CreateSenderDetails
         public Builder emailIpPoolId(String emailIpPoolId) {
             this.emailIpPoolId = emailIpPoolId;
             this.__explicitlySet__.add("emailIpPoolId");
+            return this;
+        }
+        /**
+         * The email domain
+         * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("emailDomainId")
+        private String emailDomainId;
+
+        /**
+         * The email domain
+         * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         *
+         * @param emailDomainId the value to set
+         * @return this builder
+         */
+        public Builder emailDomainId(String emailDomainId) {
+            this.emailDomainId = emailDomainId;
+            this.__explicitlySet__.add("emailDomainId");
             return this;
         }
         /**
@@ -158,6 +180,7 @@ public final class CreateSenderDetails
                             this.compartmentId,
                             this.emailAddress,
                             this.emailIpPoolId,
+                            this.emailDomainId,
                             this.freeformTags,
                             this.definedTags);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -176,6 +199,9 @@ public final class CreateSenderDetails
             }
             if (model.wasPropertyExplicitlySet("emailIpPoolId")) {
                 this.emailIpPoolId(model.getEmailIpPoolId());
+            }
+            if (model.wasPropertyExplicitlySet("emailDomainId")) {
+                this.emailDomainId(model.getEmailDomainId());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -242,6 +268,23 @@ public final class CreateSenderDetails
     }
 
     /**
+     * The email domain
+     * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("emailDomainId")
+    private final String emailDomainId;
+
+    /**
+     * The email domain
+     * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     *
+     * @return the value
+     */
+    public String getEmailDomainId() {
+        return emailDomainId;
+    }
+
+    /**
      * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined
      * name, type, or namespace. For more information, see [Resource
      * Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
@@ -305,6 +348,7 @@ public final class CreateSenderDetails
         sb.append("compartmentId=").append(String.valueOf(this.compartmentId));
         sb.append(", emailAddress=").append(String.valueOf(this.emailAddress));
         sb.append(", emailIpPoolId=").append(String.valueOf(this.emailIpPoolId));
+        sb.append(", emailDomainId=").append(String.valueOf(this.emailDomainId));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(")");
@@ -324,6 +368,7 @@ public final class CreateSenderDetails
         return java.util.Objects.equals(this.compartmentId, other.compartmentId)
                 && java.util.Objects.equals(this.emailAddress, other.emailAddress)
                 && java.util.Objects.equals(this.emailIpPoolId, other.emailIpPoolId)
+                && java.util.Objects.equals(this.emailDomainId, other.emailDomainId)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && super.equals(other);
@@ -340,6 +385,9 @@ public final class CreateSenderDetails
         result =
                 (result * PRIME)
                         + (this.emailIpPoolId == null ? 43 : this.emailIpPoolId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.emailDomainId == null ? 43 : this.emailDomainId.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + super.hashCode();

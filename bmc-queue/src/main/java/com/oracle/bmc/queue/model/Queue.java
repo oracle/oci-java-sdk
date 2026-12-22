@@ -34,6 +34,8 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
         "visibilityInSeconds",
         "timeoutInSeconds",
         "deadLetterQueueDeliveryCount",
+        "queueType",
+        "fifoConfig",
         "customEncryptionKeyId",
         "freeformTags",
         "definedTags",
@@ -54,6 +56,8 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
             Integer visibilityInSeconds,
             Integer timeoutInSeconds,
             Integer deadLetterQueueDeliveryCount,
+            QueueType queueType,
+            FifoQueueConfig fifoConfig,
             String customEncryptionKeyId,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
@@ -73,6 +77,8 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
         this.visibilityInSeconds = visibilityInSeconds;
         this.timeoutInSeconds = timeoutInSeconds;
         this.deadLetterQueueDeliveryCount = deadLetterQueueDeliveryCount;
+        this.queueType = queueType;
+        this.fifoConfig = fifoConfig;
         this.customEncryptionKeyId = customEncryptionKeyId;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
@@ -291,6 +297,30 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
             this.__explicitlySet__.add("deadLetterQueueDeliveryCount");
             return this;
         }
+        /** The queue type. Queue type is immutable after creation. */
+        @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+        private QueueType queueType;
+
+        /**
+         * The queue type. Queue type is immutable after creation.
+         *
+         * @param queueType the value to set
+         * @return this builder
+         */
+        public Builder queueType(QueueType queueType) {
+            this.queueType = queueType;
+            this.__explicitlySet__.add("queueType");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+        private FifoQueueConfig fifoConfig;
+
+        public Builder fifoConfig(FifoQueueConfig fifoConfig) {
+            this.fifoConfig = fifoConfig;
+            this.__explicitlySet__.add("fifoConfig");
+            return this;
+        }
         /**
          * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the
          * custom encryption key to be used to encrypt messages content.
@@ -393,12 +423,16 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
             this.__explicitlySet__.add("channelConsumptionLimit");
             return this;
         }
-        /** The list of capabilities enabled on the queue */
+        /**
+         * The list of capabilities enabled on the queue. FIFO queues do not support the
+         * CONSUMER_GROUPS capability.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
         private java.util.List<CapabilityDetails> capabilities;
 
         /**
-         * The list of capabilities enabled on the queue
+         * The list of capabilities enabled on the queue. FIFO queues do not support the
+         * CONSUMER_GROUPS capability.
          *
          * @param capabilities the value to set
          * @return this builder
@@ -427,6 +461,8 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
                             this.visibilityInSeconds,
                             this.timeoutInSeconds,
                             this.deadLetterQueueDeliveryCount,
+                            this.queueType,
+                            this.fifoConfig,
                             this.customEncryptionKeyId,
                             this.freeformTags,
                             this.definedTags,
@@ -476,6 +512,12 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
             }
             if (model.wasPropertyExplicitlySet("deadLetterQueueDeliveryCount")) {
                 this.deadLetterQueueDeliveryCount(model.getDeadLetterQueueDeliveryCount());
+            }
+            if (model.wasPropertyExplicitlySet("queueType")) {
+                this.queueType(model.getQueueType());
+            }
+            if (model.wasPropertyExplicitlySet("fifoConfig")) {
+                this.fifoConfig(model.getFifoConfig());
             }
             if (model.wasPropertyExplicitlySet("customEncryptionKeyId")) {
                 this.customEncryptionKeyId(model.getCustomEncryptionKeyId());
@@ -743,6 +785,26 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
         return deadLetterQueueDeliveryCount;
     }
 
+    /** The queue type. Queue type is immutable after creation. */
+    @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+    private final QueueType queueType;
+
+    /**
+     * The queue type. Queue type is immutable after creation.
+     *
+     * @return the value
+     */
+    public QueueType getQueueType() {
+        return queueType;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+    private final FifoQueueConfig fifoConfig;
+
+    public FifoQueueConfig getFifoConfig() {
+        return fifoConfig;
+    }
+
     /**
      * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the
      * custom encryption key to be used to encrypt messages content.
@@ -832,12 +894,16 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
         return channelConsumptionLimit;
     }
 
-    /** The list of capabilities enabled on the queue */
+    /**
+     * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
     private final java.util.List<CapabilityDetails> capabilities;
 
     /**
-     * The list of capabilities enabled on the queue
+     * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
      *
      * @return the value
      */
@@ -873,6 +939,8 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
         sb.append(", timeoutInSeconds=").append(String.valueOf(this.timeoutInSeconds));
         sb.append(", deadLetterQueueDeliveryCount=")
                 .append(String.valueOf(this.deadLetterQueueDeliveryCount));
+        sb.append(", queueType=").append(String.valueOf(this.queueType));
+        sb.append(", fifoConfig=").append(String.valueOf(this.fifoConfig));
         sb.append(", customEncryptionKeyId=").append(String.valueOf(this.customEncryptionKeyId));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
@@ -907,6 +975,8 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
                 && java.util.Objects.equals(this.timeoutInSeconds, other.timeoutInSeconds)
                 && java.util.Objects.equals(
                         this.deadLetterQueueDeliveryCount, other.deadLetterQueueDeliveryCount)
+                && java.util.Objects.equals(this.queueType, other.queueType)
+                && java.util.Objects.equals(this.fifoConfig, other.fifoConfig)
                 && java.util.Objects.equals(this.customEncryptionKeyId, other.customEncryptionKeyId)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
@@ -955,6 +1025,8 @@ public final class Queue extends com.oracle.bmc.http.client.internal.ExplicitlyS
                         + (this.deadLetterQueueDeliveryCount == null
                                 ? 43
                                 : this.deadLetterQueueDeliveryCount.hashCode());
+        result = (result * PRIME) + (this.queueType == null ? 43 : this.queueType.hashCode());
+        result = (result * PRIME) + (this.fifoConfig == null ? 43 : this.fifoConfig.hashCode());
         result =
                 (result * PRIME)
                         + (this.customEncryptionKeyId == null

@@ -29,10 +29,16 @@ public class DeleteMessagesRequest
     public com.oracle.bmc.queue.model.DeleteMessagesDetails getDeleteMessagesDetails() {
         return deleteMessagesDetails;
     }
-    /** Optional parameter to specify a consumer group. */
+    /**
+     * Optional parameter to specify a consumer group. FIFO queues do not support consumer groups.
+     * Supplying this parameter for a FIFO queue is invalid.
+     */
     private String consumerGroupId;
 
-    /** Optional parameter to specify a consumer group. */
+    /**
+     * Optional parameter to specify a consumer group. FIFO queues do not support consumer groups.
+     * Supplying this parameter for a FIFO queue is invalid.
+     */
     public String getConsumerGroupId() {
         return consumerGroupId;
     }
@@ -96,11 +102,15 @@ public class DeleteMessagesRequest
             return this;
         }
 
-        /** Optional parameter to specify a consumer group. */
+        /**
+         * Optional parameter to specify a consumer group. FIFO queues do not support consumer
+         * groups. Supplying this parameter for a FIFO queue is invalid.
+         */
         private String consumerGroupId = null;
 
         /**
-         * Optional parameter to specify a consumer group.
+         * Optional parameter to specify a consumer group. FIFO queues do not support consumer
+         * groups. Supplying this parameter for a FIFO queue is invalid.
          *
          * @param consumerGroupId the value to set
          * @return this builder instance

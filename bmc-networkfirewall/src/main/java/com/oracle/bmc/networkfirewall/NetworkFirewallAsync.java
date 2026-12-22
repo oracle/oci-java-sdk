@@ -262,6 +262,25 @@ public interface NetworkFirewallAsync extends AutoCloseable {
                             handler);
 
     /**
+     * Creates URL filtering profiles in bulk for the Network Firewall Policy. Each profile in the
+     * uploaded content is subject to the same validation as `CreateUrlFilteringProfileDetails`.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<BulkUploadUrlFilteringProfilesResponse>
+            bulkUploadUrlFilteringProfiles(
+                    BulkUploadUrlFilteringProfilesRequest request,
+                    com.oracle.bmc.responses.AsyncHandler<
+                                    BulkUploadUrlFilteringProfilesRequest,
+                                    BulkUploadUrlFilteringProfilesResponse>
+                            handler);
+
+    /**
      * Creates a new Url Lists at bulk for the Network Firewall Policy.
      *
      * @param request The request object containing the details to send
@@ -333,7 +352,9 @@ public interface NetworkFirewallAsync extends AutoCloseable {
 
     /**
      * Clones a NetworkFirewallPolicy resource from an existing Network Firewall Policy. When
-     * provided, If-Match is checked against ETag values of the resource.
+     * provided, If-Match is checked against ETag values of the resource. Clone requires user to be
+     * authorised for both - reading existing policy and creation of new policy in the target
+     * compartment.
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -557,6 +578,22 @@ public interface NetworkFirewallAsync extends AutoCloseable {
                     handler);
 
     /**
+     * Creates a URL filtering profile for the Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<CreateUrlFilteringProfileResponse> createUrlFilteringProfile(
+            CreateUrlFilteringProfileRequest request,
+            com.oracle.bmc.responses.AsyncHandler<
+                            CreateUrlFilteringProfileRequest, CreateUrlFilteringProfileResponse>
+                    handler);
+
+    /**
      * Creates a new Url List for the Network Firewall Policy.
      *
      * @param request The request object containing the details to send
@@ -777,6 +814,24 @@ public interface NetworkFirewallAsync extends AutoCloseable {
             DeleteTunnelInspectionRuleRequest request,
             com.oracle.bmc.responses.AsyncHandler<
                             DeleteTunnelInspectionRuleRequest, DeleteTunnelInspectionRuleResponse>
+                    handler);
+
+    /**
+     * Deletes a URL filtering profile by name in the context of a Network Firewall Policy. The
+     * service rejects the request with a 409 response when a Security Rule references the profile;
+     * remove all Security Rule references before deleting it.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<DeleteUrlFilteringProfileResponse> deleteUrlFilteringProfile(
+            DeleteUrlFilteringProfileRequest request,
+            com.oracle.bmc.responses.AsyncHandler<
+                            DeleteUrlFilteringProfileRequest, DeleteUrlFilteringProfileResponse>
                     handler);
 
     /**
@@ -1014,6 +1069,22 @@ public interface NetworkFirewallAsync extends AutoCloseable {
                     handler);
 
     /**
+     * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<GetUrlFilteringProfileResponse> getUrlFilteringProfile(
+            GetUrlFilteringProfileRequest request,
+            com.oracle.bmc.responses.AsyncHandler<
+                            GetUrlFilteringProfileRequest, GetUrlFilteringProfileResponse>
+                    handler);
+
+    /**
      * Get Url List by the given name in the context of network firewall policy.
      *
      * @param request The request object containing the details to send
@@ -1248,7 +1319,25 @@ public interface NetworkFirewallAsync extends AutoCloseable {
                     handler);
 
     /**
-     * Returns a list of URL lists for the Network Firewall Policy.
+     * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<ListUrlFilteringProfilesResponse> listUrlFilteringProfiles(
+            ListUrlFilteringProfilesRequest request,
+            com.oracle.bmc.responses.AsyncHandler<
+                            ListUrlFilteringProfilesRequest, ListUrlFilteringProfilesResponse>
+                    handler);
+
+    /**
+     * Returns a list of URL lists for the Network Firewall Policy. By default, returns custom URL
+     * lists. Set urlListType to PREDEFINED to return active, read-only predefined URL categories.
+     * PREDEFINED URL lists do not count toward URL list quotas.
      *
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -1533,6 +1622,22 @@ public interface NetworkFirewallAsync extends AutoCloseable {
             UpdateTunnelInspectionRuleRequest request,
             com.oracle.bmc.responses.AsyncHandler<
                             UpdateTunnelInspectionRuleRequest, UpdateTunnelInspectionRuleResponse>
+                    handler);
+
+    /**
+     * Updates a URL filtering profile by name in the context of a Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was provided. Note,
+     *     if you provide an AsyncHandler and use the Future, some types of responses (like
+     *     java.io.InputStream) may not be able to be read in both places as the underlying stream
+     *     may only be consumed once.
+     */
+    java.util.concurrent.Future<UpdateUrlFilteringProfileResponse> updateUrlFilteringProfile(
+            UpdateUrlFilteringProfileRequest request,
+            com.oracle.bmc.responses.AsyncHandler<
+                            UpdateUrlFilteringProfileRequest, UpdateUrlFilteringProfileResponse>
                     handler);
 
     /**

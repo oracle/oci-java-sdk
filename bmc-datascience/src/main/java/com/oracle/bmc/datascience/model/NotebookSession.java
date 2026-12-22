@@ -32,6 +32,7 @@ public final class NotebookSession
         "notebookSessionConfigurationDetails",
         "notebookSessionConfigDetails",
         "notebookSessionRuntimeConfigDetails",
+        "notebookSessionIngressConfigDetails",
         "notebookSessionStorageMountConfigurationDetailsList",
         "notebookSessionUrl",
         "lifecycleState",
@@ -49,6 +50,7 @@ public final class NotebookSession
             NotebookSessionConfigurationDetails notebookSessionConfigurationDetails,
             NotebookSessionConfigDetails notebookSessionConfigDetails,
             NotebookSessionRuntimeConfigDetails notebookSessionRuntimeConfigDetails,
+            NotebookSessionIngressConfigDetails notebookSessionIngressConfigDetails,
             java.util.List<StorageMountConfigurationDetails>
                     notebookSessionStorageMountConfigurationDetailsList,
             String notebookSessionUrl,
@@ -66,6 +68,7 @@ public final class NotebookSession
         this.notebookSessionConfigurationDetails = notebookSessionConfigurationDetails;
         this.notebookSessionConfigDetails = notebookSessionConfigDetails;
         this.notebookSessionRuntimeConfigDetails = notebookSessionRuntimeConfigDetails;
+        this.notebookSessionIngressConfigDetails = notebookSessionIngressConfigDetails;
         this.notebookSessionStorageMountConfigurationDetailsList =
                 notebookSessionStorageMountConfigurationDetailsList;
         this.notebookSessionUrl = notebookSessionUrl;
@@ -221,6 +224,16 @@ public final class NotebookSession
             this.__explicitlySet__.add("notebookSessionRuntimeConfigDetails");
             return this;
         }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("notebookSessionIngressConfigDetails")
+        private NotebookSessionIngressConfigDetails notebookSessionIngressConfigDetails;
+
+        public Builder notebookSessionIngressConfigDetails(
+                NotebookSessionIngressConfigDetails notebookSessionIngressConfigDetails) {
+            this.notebookSessionIngressConfigDetails = notebookSessionIngressConfigDetails;
+            this.__explicitlySet__.add("notebookSessionIngressConfigDetails");
+            return this;
+        }
         /** Collection of NotebookSessionStorageMountConfigurationDetails. */
         @com.fasterxml.jackson.annotation.JsonProperty(
                 "notebookSessionStorageMountConfigurationDetailsList")
@@ -347,6 +360,7 @@ public final class NotebookSession
                             this.notebookSessionConfigurationDetails,
                             this.notebookSessionConfigDetails,
                             this.notebookSessionRuntimeConfigDetails,
+                            this.notebookSessionIngressConfigDetails,
                             this.notebookSessionStorageMountConfigurationDetailsList,
                             this.notebookSessionUrl,
                             this.lifecycleState,
@@ -389,6 +403,10 @@ public final class NotebookSession
             if (model.wasPropertyExplicitlySet("notebookSessionRuntimeConfigDetails")) {
                 this.notebookSessionRuntimeConfigDetails(
                         model.getNotebookSessionRuntimeConfigDetails());
+            }
+            if (model.wasPropertyExplicitlySet("notebookSessionIngressConfigDetails")) {
+                this.notebookSessionIngressConfigDetails(
+                        model.getNotebookSessionIngressConfigDetails());
             }
             if (model.wasPropertyExplicitlySet(
                     "notebookSessionStorageMountConfigurationDetailsList")) {
@@ -546,6 +564,13 @@ public final class NotebookSession
         return notebookSessionRuntimeConfigDetails;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("notebookSessionIngressConfigDetails")
+    private final NotebookSessionIngressConfigDetails notebookSessionIngressConfigDetails;
+
+    public NotebookSessionIngressConfigDetails getNotebookSessionIngressConfigDetails() {
+        return notebookSessionIngressConfigDetails;
+    }
+
     /** Collection of NotebookSessionStorageMountConfigurationDetails. */
     @com.fasterxml.jackson.annotation.JsonProperty(
             "notebookSessionStorageMountConfigurationDetailsList")
@@ -668,6 +693,8 @@ public final class NotebookSession
                 .append(String.valueOf(this.notebookSessionConfigDetails));
         sb.append(", notebookSessionRuntimeConfigDetails=")
                 .append(String.valueOf(this.notebookSessionRuntimeConfigDetails));
+        sb.append(", notebookSessionIngressConfigDetails=")
+                .append(String.valueOf(this.notebookSessionIngressConfigDetails));
         sb.append(", notebookSessionStorageMountConfigurationDetailsList=")
                 .append(String.valueOf(this.notebookSessionStorageMountConfigurationDetailsList));
         sb.append(", notebookSessionUrl=").append(String.valueOf(this.notebookSessionUrl));
@@ -703,6 +730,9 @@ public final class NotebookSession
                 && java.util.Objects.equals(
                         this.notebookSessionRuntimeConfigDetails,
                         other.notebookSessionRuntimeConfigDetails)
+                && java.util.Objects.equals(
+                        this.notebookSessionIngressConfigDetails,
+                        other.notebookSessionIngressConfigDetails)
                 && java.util.Objects.equals(
                         this.notebookSessionStorageMountConfigurationDetailsList,
                         other.notebookSessionStorageMountConfigurationDetailsList)
@@ -741,6 +771,11 @@ public final class NotebookSession
                         + (this.notebookSessionRuntimeConfigDetails == null
                                 ? 43
                                 : this.notebookSessionRuntimeConfigDetails.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.notebookSessionIngressConfigDetails == null
+                                ? 43
+                                : this.notebookSessionIngressConfigDetails.hashCode());
         result =
                 (result * PRIME)
                         + (this.notebookSessionStorageMountConfigurationDetailsList == null

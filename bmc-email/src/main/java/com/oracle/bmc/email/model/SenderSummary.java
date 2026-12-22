@@ -26,6 +26,7 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
         "emailAddress",
         "id",
         "emailIpPoolId",
+        "emailDomainId",
         "lifecycleState",
         "timeCreated",
         "freeformTags",
@@ -38,6 +39,7 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
             String emailAddress,
             String id,
             String emailIpPoolId,
+            String emailDomainId,
             Sender.LifecycleState lifecycleState,
             java.util.Date timeCreated,
             java.util.Map<String, String> freeformTags,
@@ -49,6 +51,7 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
         this.emailAddress = emailAddress;
         this.id = id;
         this.emailIpPoolId = emailIpPoolId;
+        this.emailDomainId = emailDomainId;
         this.lifecycleState = lifecycleState;
         this.timeCreated = timeCreated;
         this.freeformTags = freeformTags;
@@ -121,6 +124,25 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
         public Builder emailIpPoolId(String emailIpPoolId) {
             this.emailIpPoolId = emailIpPoolId;
             this.__explicitlySet__.add("emailIpPoolId");
+            return this;
+        }
+        /**
+         * The email domain
+         * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("emailDomainId")
+        private String emailDomainId;
+
+        /**
+         * The email domain
+         * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         *
+         * @param emailDomainId the value to set
+         * @return this builder
+         */
+        public Builder emailDomainId(String emailDomainId) {
+            this.emailDomainId = emailDomainId;
+            this.__explicitlySet__.add("emailDomainId");
             return this;
         }
         /** The current status of the approved sender. */
@@ -253,6 +275,7 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
                             this.emailAddress,
                             this.id,
                             this.emailIpPoolId,
+                            this.emailDomainId,
                             this.lifecycleState,
                             this.timeCreated,
                             this.freeformTags,
@@ -278,6 +301,9 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
             }
             if (model.wasPropertyExplicitlySet("emailIpPoolId")) {
                 this.emailIpPoolId(model.getEmailIpPoolId());
+            }
+            if (model.wasPropertyExplicitlySet("emailDomainId")) {
+                this.emailDomainId(model.getEmailDomainId());
             }
             if (model.wasPropertyExplicitlySet("lifecycleState")) {
                 this.lifecycleState(model.getLifecycleState());
@@ -364,6 +390,23 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
      */
     public String getEmailIpPoolId() {
         return emailIpPoolId;
+    }
+
+    /**
+     * The email domain
+     * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("emailDomainId")
+    private final String emailDomainId;
+
+    /**
+     * The email domain
+     * [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     *
+     * @return the value
+     */
+    public String getEmailDomainId() {
+        return emailDomainId;
     }
 
     /** The current status of the approved sender. */
@@ -491,6 +534,7 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
         sb.append(", emailAddress=").append(String.valueOf(this.emailAddress));
         sb.append(", id=").append(String.valueOf(this.id));
         sb.append(", emailIpPoolId=").append(String.valueOf(this.emailIpPoolId));
+        sb.append(", emailDomainId=").append(String.valueOf(this.emailDomainId));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
@@ -515,6 +559,7 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
                 && java.util.Objects.equals(this.emailAddress, other.emailAddress)
                 && java.util.Objects.equals(this.id, other.id)
                 && java.util.Objects.equals(this.emailIpPoolId, other.emailIpPoolId)
+                && java.util.Objects.equals(this.emailDomainId, other.emailDomainId)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
@@ -536,6 +581,9 @@ public final class SenderSummary extends com.oracle.bmc.http.client.internal.Exp
         result =
                 (result * PRIME)
                         + (this.emailIpPoolId == null ? 43 : this.emailIpPoolId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.emailDomainId == null ? 43 : this.emailDomainId.hashCode());
         result =
                 (result * PRIME)
                         + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());

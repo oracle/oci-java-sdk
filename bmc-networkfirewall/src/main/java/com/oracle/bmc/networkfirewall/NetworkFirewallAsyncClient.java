@@ -599,6 +599,51 @@ public class NetworkFirewallAsyncClient extends com.oracle.bmc.http.internal.Bas
     }
 
     @Override
+    public java.util.concurrent.Future<BulkUploadUrlFilteringProfilesResponse>
+            bulkUploadUrlFilteringProfiles(
+                    BulkUploadUrlFilteringProfilesRequest request,
+                    final com.oracle.bmc.responses.AsyncHandler<
+                                    BulkUploadUrlFilteringProfilesRequest,
+                                    BulkUploadUrlFilteringProfilesResponse>
+                            handler) {
+
+        Validate.notBlank(
+                request.getNetworkFirewallPolicyId(), "networkFirewallPolicyId must not be blank");
+        Objects.requireNonNull(
+                request.getBulkUploadUrlFilteringProfilesDetails(),
+                "bulkUploadUrlFilteringProfilesDetails is required");
+
+        return clientCall(request, BulkUploadUrlFilteringProfilesResponse::builder)
+                .logger(LOG, "bulkUploadUrlFilteringProfiles")
+                .serviceDetails(
+                        "NetworkFirewall",
+                        "BulkUploadUrlFilteringProfiles",
+                        "https://docs.oracle.com/iaas/api/#/en/network-firewall/20230501/UrlFilteringProfile/BulkUploadUrlFilteringProfiles")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(BulkUploadUrlFilteringProfilesRequest::builder)
+                .basePath("/20230501")
+                .appendPathParam("networkFirewallPolicies")
+                .appendPathParam(request.getNetworkFirewallPolicyId())
+                .appendPathParam("profiles")
+                .appendPathParam("urlFiltering")
+                .appendPathParam("actions")
+                .appendPathParam("bulkUpload")
+                .accept("application/json")
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("if-match", request.getIfMatch())
+                .hasBinaryRequestBody()
+                .hasBody()
+                .handleResponseHeaderString(
+                        "opc-work-request-id",
+                        BulkUploadUrlFilteringProfilesResponse.Builder::opcWorkRequestId)
+                .handleResponseHeaderString(
+                        "opc-request-id",
+                        BulkUploadUrlFilteringProfilesResponse.Builder::opcRequestId)
+                .callAsync(handler);
+    }
+
+    @Override
     public java.util.concurrent.Future<BulkUploadUrlListsResponse> bulkUploadUrlLists(
             BulkUploadUrlListsRequest request,
             final com.oracle.bmc.responses.AsyncHandler<
@@ -1279,6 +1324,45 @@ public class NetworkFirewallAsyncClient extends com.oracle.bmc.http.internal.Bas
     }
 
     @Override
+    public java.util.concurrent.Future<CreateUrlFilteringProfileResponse> createUrlFilteringProfile(
+            CreateUrlFilteringProfileRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<
+                            CreateUrlFilteringProfileRequest, CreateUrlFilteringProfileResponse>
+                    handler) {
+
+        Validate.notBlank(
+                request.getNetworkFirewallPolicyId(), "networkFirewallPolicyId must not be blank");
+        Objects.requireNonNull(
+                request.getCreateUrlFilteringProfileDetails(),
+                "createUrlFilteringProfileDetails is required");
+
+        return clientCall(request, CreateUrlFilteringProfileResponse::builder)
+                .logger(LOG, "createUrlFilteringProfile")
+                .serviceDetails(
+                        "NetworkFirewall",
+                        "CreateUrlFilteringProfile",
+                        "https://docs.oracle.com/iaas/api/#/en/network-firewall/20230501/UrlFilteringProfile/CreateUrlFilteringProfile")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(CreateUrlFilteringProfileRequest::builder)
+                .basePath("/20230501")
+                .appendPathParam("networkFirewallPolicies")
+                .appendPathParam(request.getNetworkFirewallPolicyId())
+                .appendPathParam("profiles")
+                .appendPathParam("urlFiltering")
+                .accept("application/json")
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.networkfirewall.model.UrlFilteringProfile.class,
+                        CreateUrlFilteringProfileResponse.Builder::urlFilteringProfile)
+                .handleResponseHeaderString("etag", CreateUrlFilteringProfileResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "opc-request-id", CreateUrlFilteringProfileResponse.Builder::opcRequestId)
+                .callAsync(handler);
+    }
+
+    @Override
     public java.util.concurrent.Future<CreateUrlListResponse> createUrlList(
             CreateUrlListRequest request,
             final com.oracle.bmc.responses.AsyncHandler<CreateUrlListRequest, CreateUrlListResponse>
@@ -1743,6 +1827,41 @@ public class NetworkFirewallAsyncClient extends com.oracle.bmc.http.internal.Bas
                 .appendHeader("opc-request-id", request.getOpcRequestId())
                 .handleResponseHeaderString(
                         "opc-request-id", DeleteTunnelInspectionRuleResponse.Builder::opcRequestId)
+                .callAsync(handler);
+    }
+
+    @Override
+    public java.util.concurrent.Future<DeleteUrlFilteringProfileResponse> deleteUrlFilteringProfile(
+            DeleteUrlFilteringProfileRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<
+                            DeleteUrlFilteringProfileRequest, DeleteUrlFilteringProfileResponse>
+                    handler) {
+
+        Validate.notBlank(
+                request.getNetworkFirewallPolicyId(), "networkFirewallPolicyId must not be blank");
+
+        Validate.notBlank(
+                request.getUrlFilteringProfileName(), "urlFilteringProfileName must not be blank");
+
+        return clientCall(request, DeleteUrlFilteringProfileResponse::builder)
+                .logger(LOG, "deleteUrlFilteringProfile")
+                .serviceDetails(
+                        "NetworkFirewall",
+                        "DeleteUrlFilteringProfile",
+                        "https://docs.oracle.com/iaas/api/#/en/network-firewall/20230501/UrlFilteringProfile/DeleteUrlFilteringProfile")
+                .method(com.oracle.bmc.http.client.Method.DELETE)
+                .requestBuilder(DeleteUrlFilteringProfileRequest::builder)
+                .basePath("/20230501")
+                .appendPathParam("networkFirewallPolicies")
+                .appendPathParam(request.getNetworkFirewallPolicyId())
+                .appendPathParam("profiles")
+                .appendPathParam("urlFiltering")
+                .appendPathParam(request.getUrlFilteringProfileName())
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .handleResponseHeaderString(
+                        "opc-request-id", DeleteUrlFilteringProfileResponse.Builder::opcRequestId)
                 .callAsync(handler);
     }
 
@@ -2280,6 +2399,44 @@ public class NetworkFirewallAsyncClient extends com.oracle.bmc.http.internal.Bas
                 .handleResponseHeaderString("etag", GetTunnelInspectionRuleResponse.Builder::etag)
                 .handleResponseHeaderString(
                         "opc-request-id", GetTunnelInspectionRuleResponse.Builder::opcRequestId)
+                .callAsync(handler);
+    }
+
+    @Override
+    public java.util.concurrent.Future<GetUrlFilteringProfileResponse> getUrlFilteringProfile(
+            GetUrlFilteringProfileRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<
+                            GetUrlFilteringProfileRequest, GetUrlFilteringProfileResponse>
+                    handler) {
+
+        Validate.notBlank(
+                request.getNetworkFirewallPolicyId(), "networkFirewallPolicyId must not be blank");
+
+        Validate.notBlank(
+                request.getUrlFilteringProfileName(), "urlFilteringProfileName must not be blank");
+
+        return clientCall(request, GetUrlFilteringProfileResponse::builder)
+                .logger(LOG, "getUrlFilteringProfile")
+                .serviceDetails(
+                        "NetworkFirewall",
+                        "GetUrlFilteringProfile",
+                        "https://docs.oracle.com/iaas/api/#/en/network-firewall/20230501/UrlFilteringProfile/GetUrlFilteringProfile")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(GetUrlFilteringProfileRequest::builder)
+                .basePath("/20230501")
+                .appendPathParam("networkFirewallPolicies")
+                .appendPathParam(request.getNetworkFirewallPolicyId())
+                .appendPathParam("profiles")
+                .appendPathParam("urlFiltering")
+                .appendPathParam(request.getUrlFilteringProfileName())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .handleBody(
+                        com.oracle.bmc.networkfirewall.model.UrlFilteringProfile.class,
+                        GetUrlFilteringProfileResponse.Builder::urlFilteringProfile)
+                .handleResponseHeaderString("etag", GetUrlFilteringProfileResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "opc-request-id", GetUrlFilteringProfileResponse.Builder::opcRequestId)
                 .callAsync(handler);
     }
 
@@ -2952,6 +3109,54 @@ public class NetworkFirewallAsyncClient extends com.oracle.bmc.http.internal.Bas
     }
 
     @Override
+    public java.util.concurrent.Future<ListUrlFilteringProfilesResponse> listUrlFilteringProfiles(
+            ListUrlFilteringProfilesRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<
+                            ListUrlFilteringProfilesRequest, ListUrlFilteringProfilesResponse>
+                    handler) {
+
+        Validate.notBlank(
+                request.getNetworkFirewallPolicyId(), "networkFirewallPolicyId must not be blank");
+
+        return clientCall(request, ListUrlFilteringProfilesResponse::builder)
+                .logger(LOG, "listUrlFilteringProfiles")
+                .serviceDetails(
+                        "NetworkFirewall",
+                        "ListUrlFilteringProfiles",
+                        "https://docs.oracle.com/iaas/api/#/en/network-firewall/20230501/UrlFilteringProfile/ListUrlFilteringProfiles")
+                .method(com.oracle.bmc.http.client.Method.GET)
+                .requestBuilder(ListUrlFilteringProfilesRequest::builder)
+                .basePath("/20230501")
+                .appendPathParam("networkFirewallPolicies")
+                .appendPathParam(request.getNetworkFirewallPolicyId())
+                .appendPathParam("profiles")
+                .appendPathParam("urlFiltering")
+                .appendQueryParam("limit", request.getLimit())
+                .appendQueryParam("page", request.getPage())
+                .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                .appendEnumQueryParam("sortBy", request.getSortBy())
+                .appendQueryParam("displayName", request.getDisplayName())
+                .accept("application/json")
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .handleBody(
+                        com.oracle.bmc.networkfirewall.model.UrlFilteringProfileSummaryCollection
+                                .class,
+                        ListUrlFilteringProfilesResponse.Builder
+                                ::urlFilteringProfileSummaryCollection)
+                .handleResponseHeaderString(
+                        "opc-request-id", ListUrlFilteringProfilesResponse.Builder::opcRequestId)
+                .handleResponseHeaderString(
+                        "opc-next-page", ListUrlFilteringProfilesResponse.Builder::opcNextPage)
+                .handleResponseHeaderString(
+                        "opc-prev-page", ListUrlFilteringProfilesResponse.Builder::opcPrevPage)
+                .handleResponseHeaderString(
+                        "opc-page-count", ListUrlFilteringProfilesResponse.Builder::opcPageCount)
+                .handleResponseHeaderInteger(
+                        "opc-total-items", ListUrlFilteringProfilesResponse.Builder::opcTotalItems)
+                .callAsync(handler);
+    }
+
+    @Override
     public java.util.concurrent.Future<ListUrlListsResponse> listUrlLists(
             ListUrlListsRequest request,
             final com.oracle.bmc.responses.AsyncHandler<ListUrlListsRequest, ListUrlListsResponse>
@@ -2977,6 +3182,7 @@ public class NetworkFirewallAsyncClient extends com.oracle.bmc.http.internal.Bas
                 .appendEnumQueryParam("sortOrder", request.getSortOrder())
                 .appendEnumQueryParam("sortBy", request.getSortBy())
                 .appendQueryParam("displayName", request.getDisplayName())
+                .appendEnumQueryParam("urlListType", request.getUrlListType())
                 .accept("application/json")
                 .appendHeader("opc-request-id", request.getOpcRequestId())
                 .handleBody(
@@ -3690,6 +3896,49 @@ public class NetworkFirewallAsyncClient extends com.oracle.bmc.http.internal.Bas
                         "etag", UpdateTunnelInspectionRuleResponse.Builder::etag)
                 .handleResponseHeaderString(
                         "opc-request-id", UpdateTunnelInspectionRuleResponse.Builder::opcRequestId)
+                .callAsync(handler);
+    }
+
+    @Override
+    public java.util.concurrent.Future<UpdateUrlFilteringProfileResponse> updateUrlFilteringProfile(
+            UpdateUrlFilteringProfileRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<
+                            UpdateUrlFilteringProfileRequest, UpdateUrlFilteringProfileResponse>
+                    handler) {
+
+        Validate.notBlank(
+                request.getNetworkFirewallPolicyId(), "networkFirewallPolicyId must not be blank");
+
+        Validate.notBlank(
+                request.getUrlFilteringProfileName(), "urlFilteringProfileName must not be blank");
+        Objects.requireNonNull(
+                request.getUpdateUrlFilteringProfileDetails(),
+                "updateUrlFilteringProfileDetails is required");
+
+        return clientCall(request, UpdateUrlFilteringProfileResponse::builder)
+                .logger(LOG, "updateUrlFilteringProfile")
+                .serviceDetails(
+                        "NetworkFirewall",
+                        "UpdateUrlFilteringProfile",
+                        "https://docs.oracle.com/iaas/api/#/en/network-firewall/20230501/UrlFilteringProfile/UpdateUrlFilteringProfile")
+                .method(com.oracle.bmc.http.client.Method.PUT)
+                .requestBuilder(UpdateUrlFilteringProfileRequest::builder)
+                .basePath("/20230501")
+                .appendPathParam("networkFirewallPolicies")
+                .appendPathParam(request.getNetworkFirewallPolicyId())
+                .appendPathParam("profiles")
+                .appendPathParam("urlFiltering")
+                .appendPathParam(request.getUrlFilteringProfileName())
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .hasBody()
+                .handleBody(
+                        com.oracle.bmc.networkfirewall.model.UrlFilteringProfile.class,
+                        UpdateUrlFilteringProfileResponse.Builder::urlFilteringProfile)
+                .handleResponseHeaderString("etag", UpdateUrlFilteringProfileResponse.Builder::etag)
+                .handleResponseHeaderString(
+                        "opc-request-id", UpdateUrlFilteringProfileResponse.Builder::opcRequestId)
                 .callAsync(handler);
     }
 

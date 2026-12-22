@@ -23,11 +23,15 @@ package com.oracle.bmc.dif.model;
 public final class AiDataPlatformDetail
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"instanceId", "defaultWorkspaceName"})
-    public AiDataPlatformDetail(String instanceId, String defaultWorkspaceName) {
+    @java.beans.ConstructorProperties({"instanceId", "defaultWorkspaceName", "alhConfiguration"})
+    public AiDataPlatformDetail(
+            String instanceId,
+            String defaultWorkspaceName,
+            AidpAlhConfigurationDetails alhConfiguration) {
         super();
         this.instanceId = instanceId;
         this.defaultWorkspaceName = defaultWorkspaceName;
+        this.alhConfiguration = alhConfiguration;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -63,12 +67,22 @@ public final class AiDataPlatformDetail
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("alhConfiguration")
+        private AidpAlhConfigurationDetails alhConfiguration;
+
+        public Builder alhConfiguration(AidpAlhConfigurationDetails alhConfiguration) {
+            this.alhConfiguration = alhConfiguration;
+            this.__explicitlySet__.add("alhConfiguration");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
         public AiDataPlatformDetail build() {
             AiDataPlatformDetail model =
-                    new AiDataPlatformDetail(this.instanceId, this.defaultWorkspaceName);
+                    new AiDataPlatformDetail(
+                            this.instanceId, this.defaultWorkspaceName, this.alhConfiguration);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -82,6 +96,9 @@ public final class AiDataPlatformDetail
             }
             if (model.wasPropertyExplicitlySet("defaultWorkspaceName")) {
                 this.defaultWorkspaceName(model.getDefaultWorkspaceName());
+            }
+            if (model.wasPropertyExplicitlySet("alhConfiguration")) {
+                this.alhConfiguration(model.getAlhConfiguration());
             }
             return this;
         }
@@ -122,6 +139,13 @@ public final class AiDataPlatformDetail
         return defaultWorkspaceName;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("alhConfiguration")
+    private final AidpAlhConfigurationDetails alhConfiguration;
+
+    public AidpAlhConfigurationDetails getAlhConfiguration() {
+        return alhConfiguration;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -139,6 +163,7 @@ public final class AiDataPlatformDetail
         sb.append("super=").append(super.toString());
         sb.append("instanceId=").append(String.valueOf(this.instanceId));
         sb.append(", defaultWorkspaceName=").append(String.valueOf(this.defaultWorkspaceName));
+        sb.append(", alhConfiguration=").append(String.valueOf(this.alhConfiguration));
         sb.append(")");
         return sb.toString();
     }
@@ -155,6 +180,7 @@ public final class AiDataPlatformDetail
         AiDataPlatformDetail other = (AiDataPlatformDetail) o;
         return java.util.Objects.equals(this.instanceId, other.instanceId)
                 && java.util.Objects.equals(this.defaultWorkspaceName, other.defaultWorkspaceName)
+                && java.util.Objects.equals(this.alhConfiguration, other.alhConfiguration)
                 && super.equals(other);
     }
 
@@ -168,6 +194,9 @@ public final class AiDataPlatformDetail
                         + (this.defaultWorkspaceName == null
                                 ? 43
                                 : this.defaultWorkspaceName.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.alhConfiguration == null ? 43 : this.alhConfiguration.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

@@ -596,6 +596,54 @@ public interface NetworkFirewall extends AutoCloseable {
             BulkUploadTunnelInspectionRulesRequest request);
 
     /**
+     * Creates URL filtering profiles in bulk for the Network Firewall Policy. Each profile in the
+     * uploaded content is subject to the same validation as `CreateUrlFilteringProfileDetails`.
+     *
+     * <p>Note: This operation consumes a stream.
+     *
+     * <p>If the stream supports {@link java.io.InputStream#mark(int)} and {@link
+     * java.io.InputStream#reset()}, when a retry is necessary, the stream is reset so it starts at
+     * the beginning (or whatever the stream's position was at the time this operation is called}.
+     *
+     * <p>Note this means that if the caller has used {@link java.io.InputStream#mark(int)} before,
+     * then the mark will not be the same anymore after this operation, and a subsequent call to
+     * {@link java.io.InputStream#reset()} by the caller will reset the stream not to the caller's
+     * mark, but to the position the stream was in when this operation was called.
+     *
+     * <p>If the stream is a {@link java.io.FileInputStream}, and the stream's {@link
+     * java.nio.channels.FileChannel} position can be changed (like for a regular file), the stream
+     * will be wrapped in such a way that it does provide support for {@link
+     * java.io.InputStream#mark(int)} and {@link java.io.InputStream#reset()}. Then the same
+     * procedure as above is followed. If the stream's {@link java.nio.channels.FileChannel}
+     * position cannot be changed (like for a named pipe), then the stream's contents will be
+     * buffered in memory, as described below.
+     *
+     * <p>If the stream does not support {@link java.io.InputStream#mark(int)} and {@link
+     * java.io.InputStream#reset()}, then the stream is wrapped in a {@link
+     * java.io.BufferedInputStream}, which means the entire contents may be buffered in memory. Then
+     * the same procedure as above is followed.
+     *
+     * <p>The contents of the stream, except when the stream is a {@link java.io.FileInputStream}
+     * whose {@link java.nio.channels.FileChannel} position can be changed, should be less than 2
+     * GiB in size if retries are used. This is because streams 2 GiB in size or larger do no
+     * guarantee that mark-and-reset can be performed. If the stream is larger, do not use built-in
+     * retries and manage retries yourself.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/networkfirewall/BulkUploadUrlFilteringProfilesExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     BulkUploadUrlFilteringProfiles API.
+     */
+    BulkUploadUrlFilteringProfilesResponse bulkUploadUrlFilteringProfiles(
+            BulkUploadUrlFilteringProfilesRequest request);
+
+    /**
      * Creates a new Url Lists at bulk for the Network Firewall Policy.
      *
      * <p>Note: This operation consumes a stream.
@@ -695,7 +743,9 @@ public interface NetworkFirewall extends AutoCloseable {
 
     /**
      * Clones a NetworkFirewallPolicy resource from an existing Network Firewall Policy. When
-     * provided, If-Match is checked against ETag values of the resource.
+     * provided, If-Match is checked against ETag values of the resource. Clone requires user to be
+     * authorised for both - reading existing policy and creation of new policy in the target
+     * compartment.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -922,6 +972,23 @@ public interface NetworkFirewall extends AutoCloseable {
             CreateTunnelInspectionRuleRequest request);
 
     /**
+     * Creates a URL filtering profile for the Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/networkfirewall/CreateUrlFilteringProfileExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     CreateUrlFilteringProfile API.
+     */
+    CreateUrlFilteringProfileResponse createUrlFilteringProfile(
+            CreateUrlFilteringProfileRequest request);
+
+    /**
      * Creates a new Url List for the Network Firewall Policy.
      *
      * @param request The request object containing the details to send
@@ -1145,6 +1212,25 @@ public interface NetworkFirewall extends AutoCloseable {
      */
     DeleteTunnelInspectionRuleResponse deleteTunnelInspectionRule(
             DeleteTunnelInspectionRuleRequest request);
+
+    /**
+     * Deletes a URL filtering profile by name in the context of a Network Firewall Policy. The
+     * service rejects the request with a 409 response when a Security Rule references the profile;
+     * remove all Security Rule references before deleting it.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/networkfirewall/DeleteUrlFilteringProfileExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     DeleteUrlFilteringProfile API.
+     */
+    DeleteUrlFilteringProfileResponse deleteUrlFilteringProfile(
+            DeleteUrlFilteringProfileRequest request);
 
     /**
      * Deletes a Url List resource with the given identifier.
@@ -1383,6 +1469,22 @@ public interface NetworkFirewall extends AutoCloseable {
      *     GetTunnelInspectionRule API.
      */
     GetTunnelInspectionRuleResponse getTunnelInspectionRule(GetTunnelInspectionRuleRequest request);
+
+    /**
+     * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/networkfirewall/GetUrlFilteringProfileExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     GetUrlFilteringProfile API.
+     */
+    GetUrlFilteringProfileResponse getUrlFilteringProfile(GetUrlFilteringProfileRequest request);
 
     /**
      * Get Url List by the given name in the context of network firewall policy.
@@ -1625,7 +1727,26 @@ public interface NetworkFirewall extends AutoCloseable {
             ListTunnelInspectionRulesRequest request);
 
     /**
-     * Returns a list of URL lists for the Network Firewall Policy.
+     * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/networkfirewall/ListUrlFilteringProfilesExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     ListUrlFilteringProfiles API.
+     */
+    ListUrlFilteringProfilesResponse listUrlFilteringProfiles(
+            ListUrlFilteringProfilesRequest request);
+
+    /**
+     * Returns a list of URL lists for the Network Firewall Policy. By default, returns custom URL
+     * lists. Set urlListType to PREDEFINED to return active, read-only predefined URL categories.
+     * PREDEFINED URL lists do not count toward URL list quotas.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -1914,6 +2035,23 @@ public interface NetworkFirewall extends AutoCloseable {
      */
     UpdateTunnelInspectionRuleResponse updateTunnelInspectionRule(
             UpdateTunnelInspectionRuleRequest request);
+
+    /**
+     * Updates a URL filtering profile by name in the context of a Network Firewall Policy.
+     *
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs. This operation uses
+     *     RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is
+     *     provided. The specifics of the default retry strategy are described here
+     *     https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     *     <p><b>Example: </b>Click <a
+     *     href="https://docs.oracle.com/en-us/iaas/tools/java-sdk-examples/latest/networkfirewall/UpdateUrlFilteringProfileExample.java.html"
+     *     target="_blank" rel="noopener noreferrer" >here</a> to see how to use
+     *     UpdateUrlFilteringProfile API.
+     */
+    UpdateUrlFilteringProfileResponse updateUrlFilteringProfile(
+            UpdateUrlFilteringProfileRequest request);
 
     /**
      * Updates the Url list with the given name in the network firewall policy.

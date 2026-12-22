@@ -30,6 +30,8 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
         "lifecycleState",
         "lifecycleDetails",
         "messagesEndpoint",
+        "queueType",
+        "fifoConfig",
         "freeformTags",
         "definedTags",
         "systemTags",
@@ -44,6 +46,8 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
             Queue.LifecycleState lifecycleState,
             String lifecycleDetails,
             String messagesEndpoint,
+            QueueType queueType,
+            FifoQueueConfig fifoConfig,
             java.util.Map<String, String> freeformTags,
             java.util.Map<String, java.util.Map<String, Object>> definedTags,
             java.util.Map<String, java.util.Map<String, Object>> systemTags,
@@ -57,6 +61,8 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
         this.lifecycleState = lifecycleState;
         this.lifecycleDetails = lifecycleDetails;
         this.messagesEndpoint = messagesEndpoint;
+        this.queueType = queueType;
+        this.fifoConfig = fifoConfig;
         this.freeformTags = freeformTags;
         this.definedTags = definedTags;
         this.systemTags = systemTags;
@@ -209,6 +215,30 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
             this.__explicitlySet__.add("messagesEndpoint");
             return this;
         }
+        /** The queue type. */
+        @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+        private QueueType queueType;
+
+        /**
+         * The queue type.
+         *
+         * @param queueType the value to set
+         * @return this builder
+         */
+        public Builder queueType(QueueType queueType) {
+            this.queueType = queueType;
+            this.__explicitlySet__.add("queueType");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+        private FifoQueueConfig fifoConfig;
+
+        public Builder fifoConfig(FifoQueueConfig fifoConfig) {
+            this.fifoConfig = fifoConfig;
+            this.__explicitlySet__.add("fifoConfig");
+            return this;
+        }
         /**
          * Simple key-value pair that is applied without any predefined name, type or scope. Exists
          * for cross-compatibility only. Example: {@code {"bar-key": "value"}}
@@ -267,12 +297,16 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
             this.__explicitlySet__.add("systemTags");
             return this;
         }
-        /** The list of capabilities enabled on the queue */
+        /**
+         * The list of capabilities enabled on the queue. FIFO queues do not support the
+         * CONSUMER_GROUPS capability.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
         private java.util.List<QueueCapability> capabilities;
 
         /**
-         * The list of capabilities enabled on the queue
+         * The list of capabilities enabled on the queue. FIFO queues do not support the
+         * CONSUMER_GROUPS capability.
          *
          * @param capabilities the value to set
          * @return this builder
@@ -297,6 +331,8 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
                             this.lifecycleState,
                             this.lifecycleDetails,
                             this.messagesEndpoint,
+                            this.queueType,
+                            this.fifoConfig,
                             this.freeformTags,
                             this.definedTags,
                             this.systemTags,
@@ -332,6 +368,12 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
             }
             if (model.wasPropertyExplicitlySet("messagesEndpoint")) {
                 this.messagesEndpoint(model.getMessagesEndpoint());
+            }
+            if (model.wasPropertyExplicitlySet("queueType")) {
+                this.queueType(model.getQueueType());
+            }
+            if (model.wasPropertyExplicitlySet("fifoConfig")) {
+                this.fifoConfig(model.getFifoConfig());
             }
             if (model.wasPropertyExplicitlySet("freeformTags")) {
                 this.freeformTags(model.getFreeformTags());
@@ -486,6 +528,26 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
         return messagesEndpoint;
     }
 
+    /** The queue type. */
+    @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+    private final QueueType queueType;
+
+    /**
+     * The queue type.
+     *
+     * @return the value
+     */
+    public QueueType getQueueType() {
+        return queueType;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+    private final FifoQueueConfig fifoConfig;
+
+    public FifoQueueConfig getFifoConfig() {
+        return fifoConfig;
+    }
+
     /**
      * Simple key-value pair that is applied without any predefined name, type or scope. Exists for
      * cross-compatibility only. Example: {@code {"bar-key": "value"}}
@@ -537,12 +599,16 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
         return systemTags;
     }
 
-    /** The list of capabilities enabled on the queue */
+    /**
+     * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
     private final java.util.List<QueueCapability> capabilities;
 
     /**
-     * The list of capabilities enabled on the queue
+     * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
      *
      * @return the value
      */
@@ -573,6 +639,8 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(", lifecycleDetails=").append(String.valueOf(this.lifecycleDetails));
         sb.append(", messagesEndpoint=").append(String.valueOf(this.messagesEndpoint));
+        sb.append(", queueType=").append(String.valueOf(this.queueType));
+        sb.append(", fifoConfig=").append(String.valueOf(this.fifoConfig));
         sb.append(", freeformTags=").append(String.valueOf(this.freeformTags));
         sb.append(", definedTags=").append(String.valueOf(this.definedTags));
         sb.append(", systemTags=").append(String.valueOf(this.systemTags));
@@ -599,6 +667,8 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
                 && java.util.Objects.equals(this.lifecycleDetails, other.lifecycleDetails)
                 && java.util.Objects.equals(this.messagesEndpoint, other.messagesEndpoint)
+                && java.util.Objects.equals(this.queueType, other.queueType)
+                && java.util.Objects.equals(this.fifoConfig, other.fifoConfig)
                 && java.util.Objects.equals(this.freeformTags, other.freeformTags)
                 && java.util.Objects.equals(this.definedTags, other.definedTags)
                 && java.util.Objects.equals(this.systemTags, other.systemTags)
@@ -626,6 +696,8 @@ public final class QueueSummary extends com.oracle.bmc.http.client.internal.Expl
         result =
                 (result * PRIME)
                         + (this.messagesEndpoint == null ? 43 : this.messagesEndpoint.hashCode());
+        result = (result * PRIME) + (this.queueType == null ? 43 : this.queueType.hashCode());
+        result = (result * PRIME) + (this.fifoConfig == null ? 43 : this.fifoConfig.hashCode());
         result = (result * PRIME) + (this.freeformTags == null ? 43 : this.freeformTags.hashCode());
         result = (result * PRIME) + (this.definedTags == null ? 43 : this.definedTags.hashCode());
         result = (result * PRIME) + (this.systemTags == null ? 43 : this.systemTags.hashCode());

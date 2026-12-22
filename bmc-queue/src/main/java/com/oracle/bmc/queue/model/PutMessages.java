@@ -5,7 +5,9 @@
 package com.oracle.bmc.queue.model;
 
 /**
- * A list of the messages published to a queue. <br>
+ * A list of the messages published to a queue. For FIFO queues, a successful batch request can
+ * contain mixed per-message outcomes where some messages are newly inserted and others are
+ * deduplicated. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a

@@ -5,7 +5,8 @@
 package com.oracle.bmc.dif.model;
 
 /**
- * Details to reference an existing Oracle Kubernetes Engine cluster. <br>
+ * Details to reference an existing Oracle Kubernetes Engine cluster or provide details to create a
+ * new OKE cluster. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -21,22 +22,27 @@ package com.oracle.bmc.dif.model;
         com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel.EXPLICITLY_SET_FILTER_NAME)
 public final class OkeDetail extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"instanceId", "clusterId", "namespaceName"})
-    public OkeDetail(String instanceId, String clusterId, String namespaceName) {
+    @java.beans.ConstructorProperties({"instanceId", "clusterId", "namespaceName", "newOkeDetails"})
+    public OkeDetail(
+            String instanceId,
+            String clusterId,
+            String namespaceName,
+            NewOkeDetails newOkeDetails) {
         super();
         this.instanceId = instanceId;
         this.clusterId = clusterId;
         this.namespaceName = namespaceName;
+        this.newOkeDetails = newOkeDetails;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** Unique identifier for an oke instance. */
+        /** Unique identifier for an oke instance. Must not exceed 11 characters. */
         @com.fasterxml.jackson.annotation.JsonProperty("instanceId")
         private String instanceId;
 
         /**
-         * Unique identifier for an oke instance.
+         * Unique identifier for an oke instance. Must not exceed 11 characters.
          *
          * @param instanceId the value to set
          * @return this builder
@@ -46,12 +52,12 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
             this.__explicitlySet__.add("instanceId");
             return this;
         }
-        /** OCID of existing OKE cluster. */
+        /** OCID of existing OKE cluster. Required when newOkeDetails is not provided. */
         @com.fasterxml.jackson.annotation.JsonProperty("clusterId")
         private String clusterId;
 
         /**
-         * OCID of existing OKE cluster.
+         * OCID of existing OKE cluster. Required when newOkeDetails is not provided.
          *
          * @param clusterId the value to set
          * @return this builder
@@ -77,11 +83,25 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("newOkeDetails")
+        private NewOkeDetails newOkeDetails;
+
+        public Builder newOkeDetails(NewOkeDetails newOkeDetails) {
+            this.newOkeDetails = newOkeDetails;
+            this.__explicitlySet__.add("newOkeDetails");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
         public OkeDetail build() {
-            OkeDetail model = new OkeDetail(this.instanceId, this.clusterId, this.namespaceName);
+            OkeDetail model =
+                    new OkeDetail(
+                            this.instanceId,
+                            this.clusterId,
+                            this.namespaceName,
+                            this.newOkeDetails);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -99,6 +119,9 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
             if (model.wasPropertyExplicitlySet("namespaceName")) {
                 this.namespaceName(model.getNamespaceName());
             }
+            if (model.wasPropertyExplicitlySet("newOkeDetails")) {
+                this.newOkeDetails(model.getNewOkeDetails());
+            }
             return this;
         }
     }
@@ -112,12 +135,12 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
         return new Builder().copy(this);
     }
 
-    /** Unique identifier for an oke instance. */
+    /** Unique identifier for an oke instance. Must not exceed 11 characters. */
     @com.fasterxml.jackson.annotation.JsonProperty("instanceId")
     private final String instanceId;
 
     /**
-     * Unique identifier for an oke instance.
+     * Unique identifier for an oke instance. Must not exceed 11 characters.
      *
      * @return the value
      */
@@ -125,12 +148,12 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
         return instanceId;
     }
 
-    /** OCID of existing OKE cluster. */
+    /** OCID of existing OKE cluster. Required when newOkeDetails is not provided. */
     @com.fasterxml.jackson.annotation.JsonProperty("clusterId")
     private final String clusterId;
 
     /**
-     * OCID of existing OKE cluster.
+     * OCID of existing OKE cluster. Required when newOkeDetails is not provided.
      *
      * @return the value
      */
@@ -151,6 +174,13 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
         return namespaceName;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("newOkeDetails")
+    private final NewOkeDetails newOkeDetails;
+
+    public NewOkeDetails getNewOkeDetails() {
+        return newOkeDetails;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -169,6 +199,7 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
         sb.append("instanceId=").append(String.valueOf(this.instanceId));
         sb.append(", clusterId=").append(String.valueOf(this.clusterId));
         sb.append(", namespaceName=").append(String.valueOf(this.namespaceName));
+        sb.append(", newOkeDetails=").append(String.valueOf(this.newOkeDetails));
         sb.append(")");
         return sb.toString();
     }
@@ -186,6 +217,7 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
         return java.util.Objects.equals(this.instanceId, other.instanceId)
                 && java.util.Objects.equals(this.clusterId, other.clusterId)
                 && java.util.Objects.equals(this.namespaceName, other.namespaceName)
+                && java.util.Objects.equals(this.newOkeDetails, other.newOkeDetails)
                 && super.equals(other);
     }
 
@@ -198,6 +230,9 @@ public final class OkeDetail extends com.oracle.bmc.http.client.internal.Explici
         result =
                 (result * PRIME)
                         + (this.namespaceName == null ? 43 : this.namespaceName.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.newOkeDetails == null ? 43 : this.newOkeDetails.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

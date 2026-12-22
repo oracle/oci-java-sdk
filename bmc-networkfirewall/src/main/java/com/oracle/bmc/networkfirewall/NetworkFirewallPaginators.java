@@ -1603,6 +1603,131 @@ public class NetworkFirewallPaginators {
     }
 
     /**
+     * Creates a new iterable which will iterate over the responses received from the
+     * listUrlFilteringProfiles operation. This iterable will fetch more data from the server as
+     * needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the responses
+     *     received from the service.
+     */
+    public Iterable<ListUrlFilteringProfilesResponse> listUrlFilteringProfilesResponseIterator(
+            final ListUrlFilteringProfilesRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseIterable<
+                ListUrlFilteringProfilesRequest.Builder,
+                ListUrlFilteringProfilesRequest,
+                ListUrlFilteringProfilesResponse>(
+                new java.util.function.Supplier<ListUrlFilteringProfilesRequest.Builder>() {
+                    @Override
+                    public ListUrlFilteringProfilesRequest.Builder get() {
+                        return ListUrlFilteringProfilesRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListUrlFilteringProfilesResponse, String>() {
+                    @Override
+                    public String apply(ListUrlFilteringProfilesResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListUrlFilteringProfilesRequest.Builder>,
+                        ListUrlFilteringProfilesRequest>() {
+                    @Override
+                    public ListUrlFilteringProfilesRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListUrlFilteringProfilesRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListUrlFilteringProfilesRequest, ListUrlFilteringProfilesResponse>() {
+                    @Override
+                    public ListUrlFilteringProfilesResponse apply(
+                            ListUrlFilteringProfilesRequest request) {
+                        return client.listUrlFilteringProfiles(request);
+                    }
+                });
+    }
+
+    /**
+     * Creates a new iterable which will iterate over the {@link
+     * com.oracle.bmc.networkfirewall.model.UrlFilteringProfileSummary} objects contained in
+     * responses from the listUrlFilteringProfiles operation. This iterable will fetch more data
+     * from the server as needed.
+     *
+     * @param request a request which can be sent to the service operation
+     * @return an {@link java.lang.Iterable} which can be used to iterate over the {@link
+     *     com.oracle.bmc.networkfirewall.model.UrlFilteringProfileSummary} objects contained in
+     *     responses received from the service.
+     */
+    public Iterable<com.oracle.bmc.networkfirewall.model.UrlFilteringProfileSummary>
+            listUrlFilteringProfilesRecordIterator(final ListUrlFilteringProfilesRequest request) {
+        return new com.oracle.bmc.paginator.internal.ResponseRecordIterable<
+                ListUrlFilteringProfilesRequest.Builder,
+                ListUrlFilteringProfilesRequest,
+                ListUrlFilteringProfilesResponse,
+                com.oracle.bmc.networkfirewall.model.UrlFilteringProfileSummary>(
+                new java.util.function.Supplier<ListUrlFilteringProfilesRequest.Builder>() {
+                    @Override
+                    public ListUrlFilteringProfilesRequest.Builder get() {
+                        return ListUrlFilteringProfilesRequest.builder().copy(request);
+                    }
+                },
+                new java.util.function.Function<ListUrlFilteringProfilesResponse, String>() {
+                    @Override
+                    public String apply(ListUrlFilteringProfilesResponse response) {
+                        return response.getOpcNextPage();
+                    }
+                },
+                new java.util.function.Function<
+                        com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                ListUrlFilteringProfilesRequest.Builder>,
+                        ListUrlFilteringProfilesRequest>() {
+                    @Override
+                    public ListUrlFilteringProfilesRequest apply(
+                            com.oracle.bmc.paginator.internal.RequestBuilderAndToken<
+                                            ListUrlFilteringProfilesRequest.Builder>
+                                    input) {
+                        if (input.getNextPageToken() == null) {
+                            return input.getRequestBuilder().build();
+                        } else {
+                            return input.getRequestBuilder()
+                                    .page(input.getNextPageToken().orElse(null))
+                                    .build();
+                        }
+                    }
+                },
+                new java.util.function.Function<
+                        ListUrlFilteringProfilesRequest, ListUrlFilteringProfilesResponse>() {
+                    @Override
+                    public ListUrlFilteringProfilesResponse apply(
+                            ListUrlFilteringProfilesRequest request) {
+                        return client.listUrlFilteringProfiles(request);
+                    }
+                },
+                new java.util.function.Function<
+                        ListUrlFilteringProfilesResponse,
+                        java.util.List<
+                                com.oracle.bmc.networkfirewall.model
+                                        .UrlFilteringProfileSummary>>() {
+                    @Override
+                    public java.util.List<
+                                    com.oracle.bmc.networkfirewall.model.UrlFilteringProfileSummary>
+                            apply(ListUrlFilteringProfilesResponse response) {
+                        return response.getUrlFilteringProfileSummaryCollection().getItems();
+                    }
+                });
+    }
+
+    /**
      * Creates a new iterable which will iterate over the responses received from the listUrlLists
      * operation. This iterable will fetch more data from the server as needed.
      *

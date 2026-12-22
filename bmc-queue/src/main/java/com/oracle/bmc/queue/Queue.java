@@ -65,7 +65,9 @@ public interface Queue extends AutoCloseable {
     void useRealmSpecificEndpointTemplate(boolean realmSpecificEndpointTemplateEnabled);
 
     /**
-     * Deletes the message represented by the receipt from the queue. You must use the [messages
+     * Deletes the message represented by the receipt from the queue. For FIFO queues, the receipt
+     * identifies the message and its ordering channel; no channel selector is required. You must
+     * use the [messages
      * endpoint](https://docs.oracle.com/iaas/Content/queue/messages.htm#messages__messages-endpoint)
      * to delete messages. The messages endpoint may be different for different queues. Use {@link
      * #getQueue(GetQueueRequest) getQueue} to find the queue's `messagesEndpoint`.
@@ -109,7 +111,23 @@ public interface Queue extends AutoCloseable {
      * accepts optional channelFilter query parameter that can filter source channels of the
      * messages. When channelFilter is present, service will return available messages from the
      * channel which ID exactly matched the filter. When filter is not specified, messages will be
-     * returned from a random non-empty channel within a queue.
+     * returned from a random non-empty channel within a queue. For FIFO queues, channelFilter
+     * selects a single ordering channel by its exact channel ID. If omitted, messages are returned
+     * from a random channel with deliverable messages and no in-flight messages. A FIFO response
+     * contains up to limit messages from one channel in channel order. A channel can have only one
+     * receive batch in flight at a time, including single-message receives. If an explicitly
+     * selected FIFO channel has any in-flight messages, the request immediately returns HTTP 409
+     * with error code ChannelBusy. This applies to both short polling and long polling, regardless
+     * of timeoutInSeconds; the request does not wait or switch to another channel. Checking whether
+     * a FIFO channel is idle and marking the returned messages in flight must be atomic, so
+     * concurrent receives cannot deliver overlapping batches from the same channel. Deleting only
+     * some messages in a batch does not allow another receive from that channel. All messages in
+     * the batch must leave the in-flight state before the channel can deliver another batch.
+     * Without channelFilter, busy FIFO channels are skipped. If no channel can deliver, short
+     * polling returns an empty response and long polling waits up to timeoutInSeconds using the
+     * normal timeout behavior. FIFO guarantees ordered delivery within a channel. Applications
+     * requiring ordered processing must process entries in a returned batch sequentially.
+     * Visibility expiry can cause redelivery. FIFO queues do not support consumer groups.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -164,7 +182,15 @@ public interface Queue extends AutoCloseable {
      * Puts messages into the queue. You must use the [messages
      * endpoint](https://docs.oracle.com/iaas/Content/queue/messages.htm#messages__messages-endpoint)
      * to produce messages. The messages endpoint may be different for different queues. Use {@link
-     * #getQueue(GetQueueRequest) getQueue} to find the queue's `messagesEndpoint`.
+     * #getQueue(GetQueueRequest) getQueue} to find the queue's `messagesEndpoint`. For FIFO queues,
+     * each message entry must include metadata.channelId. The channel ID is the ordering key within
+     * the queue. FIFO queues support batch publishing. All message entries in a single FIFO request
+     * must use the same metadata.channelId; a missing channel ID or a batch containing different
+     * channel IDs is invalid. For FIFO queues, each entry can include messageDeduplicationId.
+     * Deduplication is scoped to the queue and channel and evaluated per message in request order.
+     * A successful FIFO batch request can contain mixed per-message outcomes, where some messages
+     * are newly inserted and others are deduplicated against existing queue messages. FIFO queues
+     * do not support consumer groups.
      *
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -179,7 +205,9 @@ public interface Queue extends AutoCloseable {
     PutMessagesResponse putMessages(PutMessagesRequest request);
 
     /**
-     * Updates the visibility of the message represented by the receipt. You must use the [messages
+     * Updates the visibility of the message represented by the receipt. For FIFO queues, the
+     * receipt identifies the message and its ordering channel; no channel selector is required. You
+     * must use the [messages
      * endpoint](https://docs.oracle.com/iaas/Content/queue/messages.htm#messages__messages-endpoint)
      * to update messages. The messages endpoint may be different for different queues. Use {@link
      * #getQueue(GetQueueRequest) getQueue} to find the queue's `messagesEndpoint`.

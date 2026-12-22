@@ -27,30 +27,48 @@ public final class DeployArtifactsDetails
         "stackTemplates",
         "services",
         "subnetId",
+        "archiveBucketInstanceId",
         "adb",
+        "postgresql",
         "ggcs",
         "dataflow",
         "omk",
-        "oke"
+        "oke",
+        "managedkafka",
+        "dataintegration",
+        "enterpriseai",
+        "aidataplatform"
     })
     public DeployArtifactsDetails(
             java.util.List<StackTemplate> stackTemplates,
             java.util.List<Service> services,
             String subnetId,
+            String archiveBucketInstanceId,
             java.util.List<AdbArtifactsDetail> adb,
+            java.util.List<PostgresqlArtifactsDetail> postgresql,
             java.util.List<GgcsArtifactsDetail> ggcs,
             java.util.List<DataflowArtifactsDetail> dataflow,
             java.util.List<OmkArtifactsDetail> omk,
-            java.util.List<OkeArtifactsDetail> oke) {
+            java.util.List<OkeArtifactsDetail> oke,
+            java.util.List<ManagedKafkaArtifactsDetail> managedkafka,
+            java.util.List<DataIntegrationArtifactsDetail> dataintegration,
+            java.util.List<EnterpriseAiArtifactsDetail> enterpriseai,
+            java.util.List<AidpArtifactsDetail> aidataplatform) {
         super();
         this.stackTemplates = stackTemplates;
         this.services = services;
         this.subnetId = subnetId;
+        this.archiveBucketInstanceId = archiveBucketInstanceId;
         this.adb = adb;
+        this.postgresql = postgresql;
         this.ggcs = ggcs;
         this.dataflow = dataflow;
         this.omk = omk;
         this.oke = oke;
+        this.managedkafka = managedkafka;
+        this.dataintegration = dataintegration;
+        this.enterpriseai = enterpriseai;
+        this.aidataplatform = aidataplatform;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -100,6 +118,21 @@ public final class DeployArtifactsDetails
             this.__explicitlySet__.add("subnetId");
             return this;
         }
+        /** Object Storage bucket instance id for archiving artifacts required for AIDP. */
+        @com.fasterxml.jackson.annotation.JsonProperty("archiveBucketInstanceId")
+        private String archiveBucketInstanceId;
+
+        /**
+         * Object Storage bucket instance id for archiving artifacts required for AIDP.
+         *
+         * @param archiveBucketInstanceId the value to set
+         * @return this builder
+         */
+        public Builder archiveBucketInstanceId(String archiveBucketInstanceId) {
+            this.archiveBucketInstanceId = archiveBucketInstanceId;
+            this.__explicitlySet__.add("archiveBucketInstanceId");
+            return this;
+        }
         /** ADB artifact details if adb is included in the services. */
         @com.fasterxml.jackson.annotation.JsonProperty("adb")
         private java.util.List<AdbArtifactsDetail> adb;
@@ -113,6 +146,21 @@ public final class DeployArtifactsDetails
         public Builder adb(java.util.List<AdbArtifactsDetail> adb) {
             this.adb = adb;
             this.__explicitlySet__.add("adb");
+            return this;
+        }
+        /** PostgreSQL artifact details if postgresql is included in the services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+        private java.util.List<PostgresqlArtifactsDetail> postgresql;
+
+        /**
+         * PostgreSQL artifact details if postgresql is included in the services.
+         *
+         * @param postgresql the value to set
+         * @return this builder
+         */
+        public Builder postgresql(java.util.List<PostgresqlArtifactsDetail> postgresql) {
+            this.postgresql = postgresql;
+            this.__explicitlySet__.add("postgresql");
             return this;
         }
         /** GGCS artifact details if ggcs is included in the services. */
@@ -175,6 +223,67 @@ public final class DeployArtifactsDetails
             this.__explicitlySet__.add("oke");
             return this;
         }
+        /** Managed Kafka artifact details if managed kafka is included in the services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+        private java.util.List<ManagedKafkaArtifactsDetail> managedkafka;
+
+        /**
+         * Managed Kafka artifact details if managed kafka is included in the services.
+         *
+         * @param managedkafka the value to set
+         * @return this builder
+         */
+        public Builder managedkafka(java.util.List<ManagedKafkaArtifactsDetail> managedkafka) {
+            this.managedkafka = managedkafka;
+            this.__explicitlySet__.add("managedkafka");
+            return this;
+        }
+        /** DataIntegration artifact details if DataIntegration is included in the services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("dataintegration")
+        private java.util.List<DataIntegrationArtifactsDetail> dataintegration;
+
+        /**
+         * DataIntegration artifact details if DataIntegration is included in the services.
+         *
+         * @param dataintegration the value to set
+         * @return this builder
+         */
+        public Builder dataintegration(
+                java.util.List<DataIntegrationArtifactsDetail> dataintegration) {
+            this.dataintegration = dataintegration;
+            this.__explicitlySet__.add("dataintegration");
+            return this;
+        }
+        /** Enterprise AI artifact details if enterpriseai is included in the services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+        private java.util.List<EnterpriseAiArtifactsDetail> enterpriseai;
+
+        /**
+         * Enterprise AI artifact details if enterpriseai is included in the services.
+         *
+         * @param enterpriseai the value to set
+         * @return this builder
+         */
+        public Builder enterpriseai(java.util.List<EnterpriseAiArtifactsDetail> enterpriseai) {
+            this.enterpriseai = enterpriseai;
+            this.__explicitlySet__.add("enterpriseai");
+            return this;
+        }
+        /** AIDP artifact details if aidataplatform is included in the services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("aidataplatform")
+        private java.util.List<AidpArtifactsDetail> aidataplatform;
+
+        /**
+         * AIDP artifact details if aidataplatform is included in the services.
+         *
+         * @param aidataplatform the value to set
+         * @return this builder
+         */
+        public Builder aidataplatform(java.util.List<AidpArtifactsDetail> aidataplatform) {
+            this.aidataplatform = aidataplatform;
+            this.__explicitlySet__.add("aidataplatform");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -185,11 +294,17 @@ public final class DeployArtifactsDetails
                             this.stackTemplates,
                             this.services,
                             this.subnetId,
+                            this.archiveBucketInstanceId,
                             this.adb,
+                            this.postgresql,
                             this.ggcs,
                             this.dataflow,
                             this.omk,
-                            this.oke);
+                            this.oke,
+                            this.managedkafka,
+                            this.dataintegration,
+                            this.enterpriseai,
+                            this.aidataplatform);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -207,8 +322,14 @@ public final class DeployArtifactsDetails
             if (model.wasPropertyExplicitlySet("subnetId")) {
                 this.subnetId(model.getSubnetId());
             }
+            if (model.wasPropertyExplicitlySet("archiveBucketInstanceId")) {
+                this.archiveBucketInstanceId(model.getArchiveBucketInstanceId());
+            }
             if (model.wasPropertyExplicitlySet("adb")) {
                 this.adb(model.getAdb());
+            }
+            if (model.wasPropertyExplicitlySet("postgresql")) {
+                this.postgresql(model.getPostgresql());
             }
             if (model.wasPropertyExplicitlySet("ggcs")) {
                 this.ggcs(model.getGgcs());
@@ -221,6 +342,18 @@ public final class DeployArtifactsDetails
             }
             if (model.wasPropertyExplicitlySet("oke")) {
                 this.oke(model.getOke());
+            }
+            if (model.wasPropertyExplicitlySet("managedkafka")) {
+                this.managedkafka(model.getManagedkafka());
+            }
+            if (model.wasPropertyExplicitlySet("dataintegration")) {
+                this.dataintegration(model.getDataintegration());
+            }
+            if (model.wasPropertyExplicitlySet("enterpriseai")) {
+                this.enterpriseai(model.getEnterpriseai());
+            }
+            if (model.wasPropertyExplicitlySet("aidataplatform")) {
+                this.aidataplatform(model.getAidataplatform());
             }
             return this;
         }
@@ -274,6 +407,19 @@ public final class DeployArtifactsDetails
         return subnetId;
     }
 
+    /** Object Storage bucket instance id for archiving artifacts required for AIDP. */
+    @com.fasterxml.jackson.annotation.JsonProperty("archiveBucketInstanceId")
+    private final String archiveBucketInstanceId;
+
+    /**
+     * Object Storage bucket instance id for archiving artifacts required for AIDP.
+     *
+     * @return the value
+     */
+    public String getArchiveBucketInstanceId() {
+        return archiveBucketInstanceId;
+    }
+
     /** ADB artifact details if adb is included in the services. */
     @com.fasterxml.jackson.annotation.JsonProperty("adb")
     private final java.util.List<AdbArtifactsDetail> adb;
@@ -285,6 +431,19 @@ public final class DeployArtifactsDetails
      */
     public java.util.List<AdbArtifactsDetail> getAdb() {
         return adb;
+    }
+
+    /** PostgreSQL artifact details if postgresql is included in the services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+    private final java.util.List<PostgresqlArtifactsDetail> postgresql;
+
+    /**
+     * PostgreSQL artifact details if postgresql is included in the services.
+     *
+     * @return the value
+     */
+    public java.util.List<PostgresqlArtifactsDetail> getPostgresql() {
+        return postgresql;
     }
 
     /** GGCS artifact details if ggcs is included in the services. */
@@ -339,6 +498,58 @@ public final class DeployArtifactsDetails
         return oke;
     }
 
+    /** Managed Kafka artifact details if managed kafka is included in the services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+    private final java.util.List<ManagedKafkaArtifactsDetail> managedkafka;
+
+    /**
+     * Managed Kafka artifact details if managed kafka is included in the services.
+     *
+     * @return the value
+     */
+    public java.util.List<ManagedKafkaArtifactsDetail> getManagedkafka() {
+        return managedkafka;
+    }
+
+    /** DataIntegration artifact details if DataIntegration is included in the services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("dataintegration")
+    private final java.util.List<DataIntegrationArtifactsDetail> dataintegration;
+
+    /**
+     * DataIntegration artifact details if DataIntegration is included in the services.
+     *
+     * @return the value
+     */
+    public java.util.List<DataIntegrationArtifactsDetail> getDataintegration() {
+        return dataintegration;
+    }
+
+    /** Enterprise AI artifact details if enterpriseai is included in the services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+    private final java.util.List<EnterpriseAiArtifactsDetail> enterpriseai;
+
+    /**
+     * Enterprise AI artifact details if enterpriseai is included in the services.
+     *
+     * @return the value
+     */
+    public java.util.List<EnterpriseAiArtifactsDetail> getEnterpriseai() {
+        return enterpriseai;
+    }
+
+    /** AIDP artifact details if aidataplatform is included in the services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("aidataplatform")
+    private final java.util.List<AidpArtifactsDetail> aidataplatform;
+
+    /**
+     * AIDP artifact details if aidataplatform is included in the services.
+     *
+     * @return the value
+     */
+    public java.util.List<AidpArtifactsDetail> getAidataplatform() {
+        return aidataplatform;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -357,11 +568,18 @@ public final class DeployArtifactsDetails
         sb.append("stackTemplates=").append(String.valueOf(this.stackTemplates));
         sb.append(", services=").append(String.valueOf(this.services));
         sb.append(", subnetId=").append(String.valueOf(this.subnetId));
+        sb.append(", archiveBucketInstanceId=")
+                .append(String.valueOf(this.archiveBucketInstanceId));
         sb.append(", adb=").append(String.valueOf(this.adb));
+        sb.append(", postgresql=").append(String.valueOf(this.postgresql));
         sb.append(", ggcs=").append(String.valueOf(this.ggcs));
         sb.append(", dataflow=").append(String.valueOf(this.dataflow));
         sb.append(", omk=").append(String.valueOf(this.omk));
         sb.append(", oke=").append(String.valueOf(this.oke));
+        sb.append(", managedkafka=").append(String.valueOf(this.managedkafka));
+        sb.append(", dataintegration=").append(String.valueOf(this.dataintegration));
+        sb.append(", enterpriseai=").append(String.valueOf(this.enterpriseai));
+        sb.append(", aidataplatform=").append(String.valueOf(this.aidataplatform));
         sb.append(")");
         return sb.toString();
     }
@@ -379,11 +597,18 @@ public final class DeployArtifactsDetails
         return java.util.Objects.equals(this.stackTemplates, other.stackTemplates)
                 && java.util.Objects.equals(this.services, other.services)
                 && java.util.Objects.equals(this.subnetId, other.subnetId)
+                && java.util.Objects.equals(
+                        this.archiveBucketInstanceId, other.archiveBucketInstanceId)
                 && java.util.Objects.equals(this.adb, other.adb)
+                && java.util.Objects.equals(this.postgresql, other.postgresql)
                 && java.util.Objects.equals(this.ggcs, other.ggcs)
                 && java.util.Objects.equals(this.dataflow, other.dataflow)
                 && java.util.Objects.equals(this.omk, other.omk)
                 && java.util.Objects.equals(this.oke, other.oke)
+                && java.util.Objects.equals(this.managedkafka, other.managedkafka)
+                && java.util.Objects.equals(this.dataintegration, other.dataintegration)
+                && java.util.Objects.equals(this.enterpriseai, other.enterpriseai)
+                && java.util.Objects.equals(this.aidataplatform, other.aidataplatform)
                 && super.equals(other);
     }
 
@@ -396,11 +621,25 @@ public final class DeployArtifactsDetails
                         + (this.stackTemplates == null ? 43 : this.stackTemplates.hashCode());
         result = (result * PRIME) + (this.services == null ? 43 : this.services.hashCode());
         result = (result * PRIME) + (this.subnetId == null ? 43 : this.subnetId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.archiveBucketInstanceId == null
+                                ? 43
+                                : this.archiveBucketInstanceId.hashCode());
         result = (result * PRIME) + (this.adb == null ? 43 : this.adb.hashCode());
+        result = (result * PRIME) + (this.postgresql == null ? 43 : this.postgresql.hashCode());
         result = (result * PRIME) + (this.ggcs == null ? 43 : this.ggcs.hashCode());
         result = (result * PRIME) + (this.dataflow == null ? 43 : this.dataflow.hashCode());
         result = (result * PRIME) + (this.omk == null ? 43 : this.omk.hashCode());
         result = (result * PRIME) + (this.oke == null ? 43 : this.oke.hashCode());
+        result = (result * PRIME) + (this.managedkafka == null ? 43 : this.managedkafka.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.dataintegration == null ? 43 : this.dataintegration.hashCode());
+        result = (result * PRIME) + (this.enterpriseai == null ? 43 : this.enterpriseai.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.aidataplatform == null ? 43 : this.aidataplatform.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

@@ -20,10 +20,16 @@ public class ListChannelsRequest extends com.oracle.bmc.requests.BmcRequest<java
     public String getQueueId() {
         return queueId;
     }
-    /** Optional parameter to specify a consumer group. */
+    /**
+     * Optional parameter to specify a consumer group. FIFO queues do not support consumer groups.
+     * Supplying this parameter for a FIFO queue is invalid.
+     */
     private String consumerGroupId;
 
-    /** Optional parameter to specify a consumer group. */
+    /**
+     * Optional parameter to specify a consumer group. FIFO queues do not support consumer groups.
+     * Supplying this parameter for a FIFO queue is invalid.
+     */
     public String getConsumerGroupId() {
         return consumerGroupId;
     }
@@ -70,10 +76,18 @@ public class ListChannelsRequest extends com.oracle.bmc.requests.BmcRequest<java
     public String getPage() {
         return page;
     }
-    /** Optional parameter to filter the channels. */
+    /**
+     * Optional parameter to filter the channels. For FIFO GetMessages, this value selects exactly
+     * one channel by its channel ID. If omitted, the service selects a random channel with
+     * deliverable messages and no in-flight messages.
+     */
     private String channelFilter;
 
-    /** Optional parameter to filter the channels. */
+    /**
+     * Optional parameter to filter the channels. For FIFO GetMessages, this value selects exactly
+     * one channel by its channel ID. If omitted, the service selects a random channel with
+     * deliverable messages and no in-flight messages.
+     */
     public String getChannelFilter() {
         return channelFilter;
     }
@@ -98,11 +112,15 @@ public class ListChannelsRequest extends com.oracle.bmc.requests.BmcRequest<java
             return this;
         }
 
-        /** Optional parameter to specify a consumer group. */
+        /**
+         * Optional parameter to specify a consumer group. FIFO queues do not support consumer
+         * groups. Supplying this parameter for a FIFO queue is invalid.
+         */
         private String consumerGroupId = null;
 
         /**
-         * Optional parameter to specify a consumer group.
+         * Optional parameter to specify a consumer group. FIFO queues do not support consumer
+         * groups. Supplying this parameter for a FIFO queue is invalid.
          *
          * @param consumerGroupId the value to set
          * @return this builder instance
@@ -170,11 +188,17 @@ public class ListChannelsRequest extends com.oracle.bmc.requests.BmcRequest<java
             return this;
         }
 
-        /** Optional parameter to filter the channels. */
+        /**
+         * Optional parameter to filter the channels. For FIFO GetMessages, this value selects
+         * exactly one channel by its channel ID. If omitted, the service selects a random channel
+         * with deliverable messages and no in-flight messages.
+         */
         private String channelFilter = null;
 
         /**
-         * Optional parameter to filter the channels.
+         * Optional parameter to filter the channels. For FIFO GetMessages, this value selects
+         * exactly one channel by its channel ID. If omitted, the service selects a random channel
+         * with deliverable messages and no in-flight messages.
          *
          * @param channelFilter the value to set
          * @return this builder instance

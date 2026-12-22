@@ -5,7 +5,9 @@
 package com.oracle.bmc.queue.model;
 
 /**
- * The information to be updated. <br>
+ * The information to be updated. FIFO configuration is immutable after creation. Supplied fields
+ * must match the existing values; identical partial or complete values are accepted without
+ * changing the policy. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -25,6 +27,8 @@ public final class UpdateQueueDetails
     @Deprecated
     @java.beans.ConstructorProperties({
         "displayName",
+        "queueType",
+        "fifoConfig",
         "visibilityInSeconds",
         "timeoutInSeconds",
         "channelConsumptionLimit",
@@ -36,6 +40,8 @@ public final class UpdateQueueDetails
     })
     public UpdateQueueDetails(
             String displayName,
+            QueueType queueType,
+            FifoQueueConfig fifoConfig,
             Integer visibilityInSeconds,
             Integer timeoutInSeconds,
             Integer channelConsumptionLimit,
@@ -46,6 +52,8 @@ public final class UpdateQueueDetails
             java.util.Map<String, java.util.Map<String, Object>> definedTags) {
         super();
         this.displayName = displayName;
+        this.queueType = queueType;
+        this.fifoConfig = fifoConfig;
         this.visibilityInSeconds = visibilityInSeconds;
         this.timeoutInSeconds = timeoutInSeconds;
         this.channelConsumptionLimit = channelConsumptionLimit;
@@ -75,6 +83,30 @@ public final class UpdateQueueDetails
         public Builder displayName(String displayName) {
             this.displayName = displayName;
             this.__explicitlySet__.add("displayName");
+            return this;
+        }
+        /** The queue type. Queue type is immutable after creation. */
+        @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+        private QueueType queueType;
+
+        /**
+         * The queue type. Queue type is immutable after creation.
+         *
+         * @param queueType the value to set
+         * @return this builder
+         */
+        public Builder queueType(QueueType queueType) {
+            this.queueType = queueType;
+            this.__explicitlySet__.add("queueType");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+        private FifoQueueConfig fifoConfig;
+
+        public Builder fifoConfig(FifoQueueConfig fifoConfig) {
+            this.fifoConfig = fifoConfig;
+            this.__explicitlySet__.add("fifoConfig");
             return this;
         }
         /** The default visibility timeout of the messages consumed from the queue, in seconds. */
@@ -176,12 +208,16 @@ public final class UpdateQueueDetails
             this.__explicitlySet__.add("customEncryptionKeyId");
             return this;
         }
-        /** The list of capabilities enabled on the queue */
+        /**
+         * The list of capabilities enabled on the queue. FIFO queues do not support the
+         * CONSUMER_GROUPS capability.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
         private java.util.List<CapabilityDetails> capabilities;
 
         /**
-         * The list of capabilities enabled on the queue
+         * The list of capabilities enabled on the queue. FIFO queues do not support the
+         * CONSUMER_GROUPS capability.
          *
          * @param capabilities the value to set
          * @return this builder
@@ -238,6 +274,8 @@ public final class UpdateQueueDetails
             UpdateQueueDetails model =
                     new UpdateQueueDetails(
                             this.displayName,
+                            this.queueType,
+                            this.fifoConfig,
                             this.visibilityInSeconds,
                             this.timeoutInSeconds,
                             this.channelConsumptionLimit,
@@ -256,6 +294,12 @@ public final class UpdateQueueDetails
         public Builder copy(UpdateQueueDetails model) {
             if (model.wasPropertyExplicitlySet("displayName")) {
                 this.displayName(model.getDisplayName());
+            }
+            if (model.wasPropertyExplicitlySet("queueType")) {
+                this.queueType(model.getQueueType());
+            }
+            if (model.wasPropertyExplicitlySet("fifoConfig")) {
+                this.fifoConfig(model.getFifoConfig());
             }
             if (model.wasPropertyExplicitlySet("visibilityInSeconds")) {
                 this.visibilityInSeconds(model.getVisibilityInSeconds());
@@ -309,6 +353,26 @@ public final class UpdateQueueDetails
      */
     public String getDisplayName() {
         return displayName;
+    }
+
+    /** The queue type. Queue type is immutable after creation. */
+    @com.fasterxml.jackson.annotation.JsonProperty("queueType")
+    private final QueueType queueType;
+
+    /**
+     * The queue type. Queue type is immutable after creation.
+     *
+     * @return the value
+     */
+    public QueueType getQueueType() {
+        return queueType;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("fifoConfig")
+    private final FifoQueueConfig fifoConfig;
+
+    public FifoQueueConfig getFifoConfig() {
+        return fifoConfig;
     }
 
     /** The default visibility timeout of the messages consumed from the queue, in seconds. */
@@ -396,12 +460,16 @@ public final class UpdateQueueDetails
         return customEncryptionKeyId;
     }
 
-    /** The list of capabilities enabled on the queue */
+    /**
+     * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("capabilities")
     private final java.util.List<CapabilityDetails> capabilities;
 
     /**
-     * The list of capabilities enabled on the queue
+     * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS
+     * capability.
      *
      * @return the value
      */
@@ -459,6 +527,8 @@ public final class UpdateQueueDetails
         sb.append("UpdateQueueDetails(");
         sb.append("super=").append(super.toString());
         sb.append("displayName=").append(String.valueOf(this.displayName));
+        sb.append(", queueType=").append(String.valueOf(this.queueType));
+        sb.append(", fifoConfig=").append(String.valueOf(this.fifoConfig));
         sb.append(", visibilityInSeconds=").append(String.valueOf(this.visibilityInSeconds));
         sb.append(", timeoutInSeconds=").append(String.valueOf(this.timeoutInSeconds));
         sb.append(", channelConsumptionLimit=")
@@ -484,6 +554,8 @@ public final class UpdateQueueDetails
 
         UpdateQueueDetails other = (UpdateQueueDetails) o;
         return java.util.Objects.equals(this.displayName, other.displayName)
+                && java.util.Objects.equals(this.queueType, other.queueType)
+                && java.util.Objects.equals(this.fifoConfig, other.fifoConfig)
                 && java.util.Objects.equals(this.visibilityInSeconds, other.visibilityInSeconds)
                 && java.util.Objects.equals(this.timeoutInSeconds, other.timeoutInSeconds)
                 && java.util.Objects.equals(
@@ -502,6 +574,8 @@ public final class UpdateQueueDetails
         final int PRIME = 59;
         int result = 1;
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
+        result = (result * PRIME) + (this.queueType == null ? 43 : this.queueType.hashCode());
+        result = (result * PRIME) + (this.fifoConfig == null ? 43 : this.fifoConfig.hashCode());
         result =
                 (result * PRIME)
                         + (this.visibilityInSeconds == null
