@@ -48,14 +48,18 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
         return sortOrder;
     }
     /**
-     * The field to sort by. Only one sort order may be provided. Default order for timeCreated is
-     * descending. Default order for displayName is ascending.
+     * The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by
+     * default. For PREDEFINED, only displayName is supported and is used when sortBy is omitted,
+     * with ascending order by default. Sorting by displayName uses ascending order by default for
+     * either list type.
      */
     private SortBy sortBy;
 
     /**
-     * The field to sort by. Only one sort order may be provided. Default order for timeCreated is
-     * descending. Default order for displayName is ascending.
+     * The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by
+     * default. For PREDEFINED, only displayName is supported and is used when sortBy is omitted,
+     * with ascending order by default. Sorting by displayName uses ascending order by default for
+     * either list type.
      */
     public enum SortBy implements com.oracle.bmc.http.internal.BmcEnum {
         TimeCreated("timeCreated"),
@@ -91,8 +95,10 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
     };
 
     /**
-     * The field to sort by. Only one sort order may be provided. Default order for timeCreated is
-     * descending. Default order for displayName is ascending.
+     * The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by
+     * default. For PREDEFINED, only displayName is supported and is used when sortBy is omitted,
+     * with ascending order by default. Sorting by displayName uses ascending order by default for
+     * either list type.
      */
     public SortBy getSortBy() {
         return sortBy;
@@ -110,6 +116,21 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
     /** A filter to return only resources that match the entire display name given. */
     public String getDisplayName() {
         return displayName;
+    }
+    /**
+     * The type of entries to return. CUSTOM returns customer-managed URL lists in the policy.
+     * PREDEFINED returns the currently active, read-only predefined URL category catalog in the
+     * context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+     */
+    private com.oracle.bmc.networkfirewall.model.UrlListType urlListType;
+
+    /**
+     * The type of entries to return. CUSTOM returns customer-managed URL lists in the policy.
+     * PREDEFINED returns the currently active, read-only predefined URL category catalog in the
+     * context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+     */
+    public com.oracle.bmc.networkfirewall.model.UrlListType getUrlListType() {
+        return urlListType;
     }
 
     public static class Builder
@@ -181,14 +202,18 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
         }
 
         /**
-         * The field to sort by. Only one sort order may be provided. Default order for timeCreated
-         * is descending. Default order for displayName is ascending.
+         * The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order
+         * by default. For PREDEFINED, only displayName is supported and is used when sortBy is
+         * omitted, with ascending order by default. Sorting by displayName uses ascending order by
+         * default for either list type.
          */
         private SortBy sortBy = null;
 
         /**
-         * The field to sort by. Only one sort order may be provided. Default order for timeCreated
-         * is descending. Default order for displayName is ascending.
+         * The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order
+         * by default. For PREDEFINED, only displayName is supported and is used when sortBy is
+         * omitted, with ascending order by default. Sorting by displayName uses ascending order by
+         * default for either list type.
          *
          * @param sortBy the value to set
          * @return this builder instance
@@ -223,6 +248,28 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
+            return this;
+        }
+
+        /**
+         * The type of entries to return. CUSTOM returns customer-managed URL lists in the policy.
+         * PREDEFINED returns the currently active, read-only predefined URL category catalog in the
+         * context of the policy. Omitting this parameter retains the existing custom URL list
+         * behavior.
+         */
+        private com.oracle.bmc.networkfirewall.model.UrlListType urlListType = null;
+
+        /**
+         * The type of entries to return. CUSTOM returns customer-managed URL lists in the policy.
+         * PREDEFINED returns the currently active, read-only predefined URL category catalog in the
+         * context of the policy. Omitting this parameter retains the existing custom URL list
+         * behavior.
+         *
+         * @param urlListType the value to set
+         * @return this builder instance
+         */
+        public Builder urlListType(com.oracle.bmc.networkfirewall.model.UrlListType urlListType) {
+            this.urlListType = urlListType;
             return this;
         }
 
@@ -263,6 +310,7 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
             sortBy(o.getSortBy());
             opcRequestId(o.getOpcRequestId());
             displayName(o.getDisplayName());
+            urlListType(o.getUrlListType());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -304,9 +352,10 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
             request.sortBy = sortBy;
             request.opcRequestId = opcRequestId;
             request.displayName = displayName;
+            request.urlListType = urlListType;
             return request;
             // new ListUrlListsRequest(networkFirewallPolicyId, limit, page, sortOrder, sortBy,
-            // opcRequestId, displayName);
+            // opcRequestId, displayName, urlListType);
         }
     }
 
@@ -323,7 +372,8 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
                 .sortOrder(sortOrder)
                 .sortBy(sortBy)
                 .opcRequestId(opcRequestId)
-                .displayName(displayName);
+                .displayName(displayName)
+                .urlListType(urlListType);
     }
 
     /**
@@ -347,6 +397,7 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
         sb.append(",sortBy=").append(String.valueOf(this.sortBy));
         sb.append(",opcRequestId=").append(String.valueOf(this.opcRequestId));
         sb.append(",displayName=").append(String.valueOf(this.displayName));
+        sb.append(",urlListType=").append(String.valueOf(this.urlListType));
         sb.append(")");
         return sb.toString();
     }
@@ -369,7 +420,8 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
                 && java.util.Objects.equals(this.sortOrder, other.sortOrder)
                 && java.util.Objects.equals(this.sortBy, other.sortBy)
                 && java.util.Objects.equals(this.opcRequestId, other.opcRequestId)
-                && java.util.Objects.equals(this.displayName, other.displayName);
+                && java.util.Objects.equals(this.displayName, other.displayName)
+                && java.util.Objects.equals(this.urlListType, other.urlListType);
     }
 
     @Override
@@ -387,6 +439,7 @@ public class ListUrlListsRequest extends com.oracle.bmc.requests.BmcRequest<java
         result = (result * PRIME) + (this.sortBy == null ? 43 : this.sortBy.hashCode());
         result = (result * PRIME) + (this.opcRequestId == null ? 43 : this.opcRequestId.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
+        result = (result * PRIME) + (this.urlListType == null ? 43 : this.urlListType.hashCode());
         return result;
     }
 }

@@ -5,7 +5,8 @@
 package com.oracle.bmc.queue.model;
 
 /**
- * The details of a PutMessages request. <br>
+ * The details of a PutMessages request. For FIFO queues, batch publishing is supported and all
+ * message entries in a single request must specify the same metadata.channelId. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -31,12 +32,16 @@ public final class PutMessagesDetails
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** The array of messages to put into a queue. */
+        /**
+         * The array of messages to put into a queue. For FIFO queues, every entry must include
+         * metadata.channelId, and all entries must use the same channel ID.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("messages")
         private java.util.List<PutMessagesDetailsEntry> messages;
 
         /**
-         * The array of messages to put into a queue.
+         * The array of messages to put into a queue. For FIFO queues, every entry must include
+         * metadata.channelId, and all entries must use the same channel ID.
          *
          * @param messages the value to set
          * @return this builder
@@ -76,12 +81,16 @@ public final class PutMessagesDetails
         return new Builder().copy(this);
     }
 
-    /** The array of messages to put into a queue. */
+    /**
+     * The array of messages to put into a queue. For FIFO queues, every entry must include
+     * metadata.channelId, and all entries must use the same channel ID.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("messages")
     private final java.util.List<PutMessagesDetailsEntry> messages;
 
     /**
-     * The array of messages to put into a queue.
+     * The array of messages to put into a queue. For FIFO queues, every entry must include
+     * metadata.channelId, and all entries must use the same channel ID.
      *
      * @return the value
      */

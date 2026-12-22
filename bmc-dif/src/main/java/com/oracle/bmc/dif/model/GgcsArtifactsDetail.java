@@ -46,12 +46,12 @@ public final class GgcsArtifactsDetail
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** Instance id of the exisitng GGCS instance. */
+        /** Instance id of the existing GGCS instance. */
         @com.fasterxml.jackson.annotation.JsonProperty("instanceId")
         private String instanceId;
 
         /**
-         * Instance id of the exisitng GGCS instance.
+         * Instance id of the existing GGCS instance.
          *
          * @param instanceId the value to set
          * @return this builder
@@ -169,12 +169,12 @@ public final class GgcsArtifactsDetail
         return new Builder().copy(this);
     }
 
-    /** Instance id of the exisitng GGCS instance. */
+    /** Instance id of the existing GGCS instance. */
     @com.fasterxml.jackson.annotation.JsonProperty("instanceId")
     private final String instanceId;
 
     /**
-     * Instance id of the exisitng GGCS instance.
+     * Instance id of the existing GGCS instance.
      *
      * @return the value
      */

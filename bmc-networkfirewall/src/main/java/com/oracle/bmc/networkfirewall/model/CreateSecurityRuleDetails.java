@@ -30,6 +30,7 @@ public final class CreateSecurityRuleDetails
         "condition",
         "action",
         "inspection",
+        "inspectionProfiles",
         "position",
         "description"
     })
@@ -38,6 +39,7 @@ public final class CreateSecurityRuleDetails
             SecurityRuleMatchCriteria condition,
             TrafficActionType action,
             TrafficInspectionType inspection,
+            SecurityRuleInspectionProfiles inspectionProfiles,
             RulePosition position,
             String description) {
         super();
@@ -45,6 +47,7 @@ public final class CreateSecurityRuleDetails
         this.condition = condition;
         this.action = action;
         this.inspection = inspection;
+        this.inspectionProfiles = inspectionProfiles;
         this.position = position;
         this.description = description;
     }
@@ -130,6 +133,15 @@ public final class CreateSecurityRuleDetails
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("inspectionProfiles")
+        private SecurityRuleInspectionProfiles inspectionProfiles;
+
+        public Builder inspectionProfiles(SecurityRuleInspectionProfiles inspectionProfiles) {
+            this.inspectionProfiles = inspectionProfiles;
+            this.__explicitlySet__.add("inspectionProfiles");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonProperty("position")
         private RulePosition position;
 
@@ -164,6 +176,7 @@ public final class CreateSecurityRuleDetails
                             this.condition,
                             this.action,
                             this.inspection,
+                            this.inspectionProfiles,
                             this.position,
                             this.description);
             for (String explicitlySetProperty : this.__explicitlySet__) {
@@ -185,6 +198,9 @@ public final class CreateSecurityRuleDetails
             }
             if (model.wasPropertyExplicitlySet("inspection")) {
                 this.inspection(model.getInspection());
+            }
+            if (model.wasPropertyExplicitlySet("inspectionProfiles")) {
+                this.inspectionProfiles(model.getInspectionProfiles());
             }
             if (model.wasPropertyExplicitlySet("position")) {
                 this.position(model.getPosition());
@@ -273,6 +289,13 @@ public final class CreateSecurityRuleDetails
         return inspection;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("inspectionProfiles")
+    private final SecurityRuleInspectionProfiles inspectionProfiles;
+
+    public SecurityRuleInspectionProfiles getInspectionProfiles() {
+        return inspectionProfiles;
+    }
+
     @com.fasterxml.jackson.annotation.JsonProperty("position")
     private final RulePosition position;
 
@@ -312,6 +335,7 @@ public final class CreateSecurityRuleDetails
         sb.append(", condition=").append(String.valueOf(this.condition));
         sb.append(", action=").append(String.valueOf(this.action));
         sb.append(", inspection=").append(String.valueOf(this.inspection));
+        sb.append(", inspectionProfiles=").append(String.valueOf(this.inspectionProfiles));
         sb.append(", position=").append(String.valueOf(this.position));
         sb.append(", description=").append(String.valueOf(this.description));
         sb.append(")");
@@ -332,6 +356,7 @@ public final class CreateSecurityRuleDetails
                 && java.util.Objects.equals(this.condition, other.condition)
                 && java.util.Objects.equals(this.action, other.action)
                 && java.util.Objects.equals(this.inspection, other.inspection)
+                && java.util.Objects.equals(this.inspectionProfiles, other.inspectionProfiles)
                 && java.util.Objects.equals(this.position, other.position)
                 && java.util.Objects.equals(this.description, other.description)
                 && super.equals(other);
@@ -345,6 +370,11 @@ public final class CreateSecurityRuleDetails
         result = (result * PRIME) + (this.condition == null ? 43 : this.condition.hashCode());
         result = (result * PRIME) + (this.action == null ? 43 : this.action.hashCode());
         result = (result * PRIME) + (this.inspection == null ? 43 : this.inspection.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.inspectionProfiles == null
+                                ? 43
+                                : this.inspectionProfiles.hashCode());
         result = (result * PRIME) + (this.position == null ? 43 : this.position.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
         result = (result * PRIME) + super.hashCode();

@@ -24,6 +24,7 @@ public final class ComputeHpcIslandSummary
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
     @java.beans.ConstructorProperties({
+        "fabricDetails",
         "computeCapacityTopologyId",
         "id",
         "lifecycleState",
@@ -32,6 +33,7 @@ public final class ComputeHpcIslandSummary
         "totalComputeBareMetalHostCount"
     })
     public ComputeHpcIslandSummary(
+            ComputeHpcIslandFabricDetails fabricDetails,
             String computeCapacityTopologyId,
             String id,
             ComputeHpcIsland.LifecycleState lifecycleState,
@@ -39,6 +41,7 @@ public final class ComputeHpcIslandSummary
             java.util.Date timeUpdated,
             Long totalComputeBareMetalHostCount) {
         super();
+        this.fabricDetails = fabricDetails;
         this.computeCapacityTopologyId = computeCapacityTopologyId;
         this.id = id;
         this.lifecycleState = lifecycleState;
@@ -49,6 +52,15 @@ public final class ComputeHpcIslandSummary
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
+
+        @com.fasterxml.jackson.annotation.JsonProperty("fabricDetails")
+        private ComputeHpcIslandFabricDetails fabricDetails;
+
+        public Builder fabricDetails(ComputeHpcIslandFabricDetails fabricDetails) {
+            this.fabricDetails = fabricDetails;
+            this.__explicitlySet__.add("fabricDetails");
+            return this;
+        }
         /**
          * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the
          * compute capacity topology.
@@ -170,6 +182,7 @@ public final class ComputeHpcIslandSummary
         public ComputeHpcIslandSummary build() {
             ComputeHpcIslandSummary model =
                     new ComputeHpcIslandSummary(
+                            this.fabricDetails,
                             this.computeCapacityTopologyId,
                             this.id,
                             this.lifecycleState,
@@ -184,6 +197,9 @@ public final class ComputeHpcIslandSummary
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(ComputeHpcIslandSummary model) {
+            if (model.wasPropertyExplicitlySet("fabricDetails")) {
+                this.fabricDetails(model.getFabricDetails());
+            }
             if (model.wasPropertyExplicitlySet("computeCapacityTopologyId")) {
                 this.computeCapacityTopologyId(model.getComputeCapacityTopologyId());
             }
@@ -213,6 +229,13 @@ public final class ComputeHpcIslandSummary
 
     public Builder toBuilder() {
         return new Builder().copy(this);
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("fabricDetails")
+    private final ComputeHpcIslandFabricDetails fabricDetails;
+
+    public ComputeHpcIslandFabricDetails getFabricDetails() {
+        return fabricDetails;
     }
 
     /**
@@ -332,7 +355,8 @@ public final class ComputeHpcIslandSummary
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("ComputeHpcIslandSummary(");
         sb.append("super=").append(super.toString());
-        sb.append("computeCapacityTopologyId=")
+        sb.append("fabricDetails=").append(String.valueOf(this.fabricDetails));
+        sb.append(", computeCapacityTopologyId=")
                 .append(String.valueOf(this.computeCapacityTopologyId));
         sb.append(", id=").append(String.valueOf(this.id));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
@@ -354,7 +378,8 @@ public final class ComputeHpcIslandSummary
         }
 
         ComputeHpcIslandSummary other = (ComputeHpcIslandSummary) o;
-        return java.util.Objects.equals(
+        return java.util.Objects.equals(this.fabricDetails, other.fabricDetails)
+                && java.util.Objects.equals(
                         this.computeCapacityTopologyId, other.computeCapacityTopologyId)
                 && java.util.Objects.equals(this.id, other.id)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
@@ -369,6 +394,9 @@ public final class ComputeHpcIslandSummary
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result =
+                (result * PRIME)
+                        + (this.fabricDetails == null ? 43 : this.fabricDetails.hashCode());
         result =
                 (result * PRIME)
                         + (this.computeCapacityTopologyId == null

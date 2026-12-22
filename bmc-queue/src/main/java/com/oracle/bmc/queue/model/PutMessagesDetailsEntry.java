@@ -5,7 +5,9 @@
 package com.oracle.bmc.queue.model;
 
 /**
- * Object that represents a message to publish into a queue. <br>
+ * Object that represents a message to publish into a queue. For FIFO queues, metadata and
+ * metadata.channelId are required. The channel ID is the ordering key within the queue. For
+ * Standard queues, channel metadata remains optional and identifies a fair subqueue. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -23,10 +25,12 @@ package com.oracle.bmc.queue.model;
 public final class PutMessagesDetailsEntry
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"content", "metadata"})
-    public PutMessagesDetailsEntry(String content, MessageMetadata metadata) {
+    @java.beans.ConstructorProperties({"content", "messageDeduplicationId", "metadata"})
+    public PutMessagesDetailsEntry(
+            String content, String messageDeduplicationId, MessageMetadata metadata) {
         super();
         this.content = content;
+        this.messageDeduplicationId = messageDeduplicationId;
         this.metadata = metadata;
     }
 
@@ -47,6 +51,31 @@ public final class PutMessagesDetailsEntry
             this.__explicitlySet__.add("content");
             return this;
         }
+        /**
+         * For FIFO queues, identifies a message for deduplication within the configured window.
+         * Deduplication is scoped to the queue and channel; the same ID in different channels
+         * identifies independent messages. Messages are evaluated in request order. Required when
+         * content-based deduplication is disabled. When enabled, an omitted ID uses the message
+         * body; an explicit ID takes precedence.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("messageDeduplicationId")
+        private String messageDeduplicationId;
+
+        /**
+         * For FIFO queues, identifies a message for deduplication within the configured window.
+         * Deduplication is scoped to the queue and channel; the same ID in different channels
+         * identifies independent messages. Messages are evaluated in request order. Required when
+         * content-based deduplication is disabled. When enabled, an omitted ID uses the message
+         * body; an explicit ID takes precedence.
+         *
+         * @param messageDeduplicationId the value to set
+         * @return this builder
+         */
+        public Builder messageDeduplicationId(String messageDeduplicationId) {
+            this.messageDeduplicationId = messageDeduplicationId;
+            this.__explicitlySet__.add("messageDeduplicationId");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonProperty("metadata")
         private MessageMetadata metadata;
@@ -62,7 +91,8 @@ public final class PutMessagesDetailsEntry
 
         public PutMessagesDetailsEntry build() {
             PutMessagesDetailsEntry model =
-                    new PutMessagesDetailsEntry(this.content, this.metadata);
+                    new PutMessagesDetailsEntry(
+                            this.content, this.messageDeduplicationId, this.metadata);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -73,6 +103,9 @@ public final class PutMessagesDetailsEntry
         public Builder copy(PutMessagesDetailsEntry model) {
             if (model.wasPropertyExplicitlySet("content")) {
                 this.content(model.getContent());
+            }
+            if (model.wasPropertyExplicitlySet("messageDeduplicationId")) {
+                this.messageDeduplicationId(model.getMessageDeduplicationId());
             }
             if (model.wasPropertyExplicitlySet("metadata")) {
                 this.metadata(model.getMetadata());
@@ -103,6 +136,29 @@ public final class PutMessagesDetailsEntry
         return content;
     }
 
+    /**
+     * For FIFO queues, identifies a message for deduplication within the configured window.
+     * Deduplication is scoped to the queue and channel; the same ID in different channels
+     * identifies independent messages. Messages are evaluated in request order. Required when
+     * content-based deduplication is disabled. When enabled, an omitted ID uses the message body;
+     * an explicit ID takes precedence.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("messageDeduplicationId")
+    private final String messageDeduplicationId;
+
+    /**
+     * For FIFO queues, identifies a message for deduplication within the configured window.
+     * Deduplication is scoped to the queue and channel; the same ID in different channels
+     * identifies independent messages. Messages are evaluated in request order. Required when
+     * content-based deduplication is disabled. When enabled, an omitted ID uses the message body;
+     * an explicit ID takes precedence.
+     *
+     * @return the value
+     */
+    public String getMessageDeduplicationId() {
+        return messageDeduplicationId;
+    }
+
     @com.fasterxml.jackson.annotation.JsonProperty("metadata")
     private final MessageMetadata metadata;
 
@@ -126,6 +182,7 @@ public final class PutMessagesDetailsEntry
         sb.append("PutMessagesDetailsEntry(");
         sb.append("super=").append(super.toString());
         sb.append("content=").append(String.valueOf(this.content));
+        sb.append(", messageDeduplicationId=").append(String.valueOf(this.messageDeduplicationId));
         sb.append(", metadata=").append(String.valueOf(this.metadata));
         sb.append(")");
         return sb.toString();
@@ -142,6 +199,8 @@ public final class PutMessagesDetailsEntry
 
         PutMessagesDetailsEntry other = (PutMessagesDetailsEntry) o;
         return java.util.Objects.equals(this.content, other.content)
+                && java.util.Objects.equals(
+                        this.messageDeduplicationId, other.messageDeduplicationId)
                 && java.util.Objects.equals(this.metadata, other.metadata)
                 && super.equals(other);
     }
@@ -151,6 +210,11 @@ public final class PutMessagesDetailsEntry
         final int PRIME = 59;
         int result = 1;
         result = (result * PRIME) + (this.content == null ? 43 : this.content.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.messageDeduplicationId == null
+                                ? 43
+                                : this.messageDeduplicationId.hashCode());
         result = (result * PRIME) + (this.metadata == null ? 43 : this.metadata.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;

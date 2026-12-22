@@ -27,6 +27,13 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
     public String getOpcRequestId() {
         return opcRequestId;
     }
+    /** A filter to only return resources that match the given email domain resource exactly. */
+    private String emailDomainId;
+
+    /** A filter to only return resources that match the given email domain resource exactly. */
+    public String getEmailDomainId() {
+        return emailDomainId;
+    }
     /** The current state of a sender. */
     private com.oracle.bmc.email.model.Sender.LifecycleState lifecycleState;
 
@@ -179,6 +186,20 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
          */
         public Builder opcRequestId(String opcRequestId) {
             this.opcRequestId = opcRequestId;
+            return this;
+        }
+
+        /** A filter to only return resources that match the given email domain resource exactly. */
+        private String emailDomainId = null;
+
+        /**
+         * A filter to only return resources that match the given email domain resource exactly.
+         *
+         * @param emailDomainId the value to set
+         * @return this builder instance
+         */
+        public Builder emailDomainId(String emailDomainId) {
+            this.emailDomainId = emailDomainId;
             return this;
         }
 
@@ -349,6 +370,7 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
         public Builder copy(ListSendersRequest o) {
             compartmentId(o.getCompartmentId());
             opcRequestId(o.getOpcRequestId());
+            emailDomainId(o.getEmailDomainId());
             lifecycleState(o.getLifecycleState());
             domain(o.getDomain());
             emailAddress(o.getEmailAddress());
@@ -393,6 +415,7 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
             ListSendersRequest request = new ListSendersRequest();
             request.compartmentId = compartmentId;
             request.opcRequestId = opcRequestId;
+            request.emailDomainId = emailDomainId;
             request.lifecycleState = lifecycleState;
             request.domain = domain;
             request.emailAddress = emailAddress;
@@ -402,8 +425,8 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
             request.sortBy = sortBy;
             request.sortOrder = sortOrder;
             return request;
-            // new ListSendersRequest(compartmentId, opcRequestId, lifecycleState, domain,
-            // emailAddress, emailIpPoolId, page, limit, sortBy, sortOrder);
+            // new ListSendersRequest(compartmentId, opcRequestId, emailDomainId, lifecycleState,
+            // domain, emailAddress, emailIpPoolId, page, limit, sortBy, sortOrder);
         }
     }
 
@@ -416,6 +439,7 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
         return new Builder()
                 .compartmentId(compartmentId)
                 .opcRequestId(opcRequestId)
+                .emailDomainId(emailDomainId)
                 .lifecycleState(lifecycleState)
                 .domain(domain)
                 .emailAddress(emailAddress)
@@ -442,6 +466,7 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
         sb.append("super=").append(super.toString());
         sb.append(",compartmentId=").append(String.valueOf(this.compartmentId));
         sb.append(",opcRequestId=").append(String.valueOf(this.opcRequestId));
+        sb.append(",emailDomainId=").append(String.valueOf(this.emailDomainId));
         sb.append(",lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(",domain=").append(String.valueOf(this.domain));
         sb.append(",emailAddress=").append(String.valueOf(this.emailAddress));
@@ -467,6 +492,7 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
         return super.equals(o)
                 && java.util.Objects.equals(this.compartmentId, other.compartmentId)
                 && java.util.Objects.equals(this.opcRequestId, other.opcRequestId)
+                && java.util.Objects.equals(this.emailDomainId, other.emailDomainId)
                 && java.util.Objects.equals(this.lifecycleState, other.lifecycleState)
                 && java.util.Objects.equals(this.domain, other.domain)
                 && java.util.Objects.equals(this.emailAddress, other.emailAddress)
@@ -485,6 +511,9 @@ public class ListSendersRequest extends com.oracle.bmc.requests.BmcRequest<java.
                 (result * PRIME)
                         + (this.compartmentId == null ? 43 : this.compartmentId.hashCode());
         result = (result * PRIME) + (this.opcRequestId == null ? 43 : this.opcRequestId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.emailDomainId == null ? 43 : this.emailDomainId.hashCode());
         result =
                 (result * PRIME)
                         + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());

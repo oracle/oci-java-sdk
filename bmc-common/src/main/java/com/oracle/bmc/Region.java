@@ -157,6 +157,7 @@ public final class Region implements Serializable, Comparable<Region> {
     public static final Region EU_TURIN_1 = register("eu-turin-1", Realm.OC1, "nrq");
     public static final Region AP_KULAI_2 = register("ap-kulai-2", Realm.OC1, "jbp");
     public static final Region AF_CASABLANCA_1 = register("af-casablanca-1", Realm.OC1, "lej");
+    public static final Region AF_NAIROBI_1 = register("af-nairobi-1", Realm.OC1, "kxt");
 
     // OC2
     public static final Region US_LANGLEY_1 = register("us-langley-1", Realm.OC2, "lfi");

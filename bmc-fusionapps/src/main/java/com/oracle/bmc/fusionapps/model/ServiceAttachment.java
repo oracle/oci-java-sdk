@@ -402,6 +402,8 @@ public final class ServiceAttachment
         IntegrationCloud("INTEGRATION_CLOUD"),
         AnalyticsWarehouse("ANALYTICS_WAREHOUSE"),
         FusionDataIntelligence("FUSION_DATA_INTELLIGENCE"),
+        Epm("EPM"),
+        EpmAppman("EPM_APPMAN"),
         Vbcs("VBCS"),
         VisualBuilderStudio("VISUAL_BUILDER_STUDIO"),
 

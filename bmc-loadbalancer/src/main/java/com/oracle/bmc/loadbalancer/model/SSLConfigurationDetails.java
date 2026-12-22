@@ -27,187 +27,40 @@ public final class SSLConfigurationDetails
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
     @java.beans.ConstructorProperties({
-        "verifyDepth",
-        "verifyPeerCertificate",
-        "hasSessionResumption",
-        "trustedCertificateAuthorityIds",
-        "certificateIds",
-        "certificateName",
         "protocols",
         "cipherSuiteName",
-        "serverOrderPreference"
+        "serverOrderPreference",
+        "certificateName",
+        "certificateIds",
+        "trustedCertificateAuthorityIds",
+        "hasSessionResumption",
+        "verifyPeerCertificate",
+        "verifyDepth"
     })
     public SSLConfigurationDetails(
-            Integer verifyDepth,
-            Boolean verifyPeerCertificate,
-            Boolean hasSessionResumption,
-            java.util.List<String> trustedCertificateAuthorityIds,
-            java.util.List<String> certificateIds,
-            String certificateName,
             java.util.List<String> protocols,
             String cipherSuiteName,
-            ServerOrderPreference serverOrderPreference) {
+            ServerOrderPreference serverOrderPreference,
+            String certificateName,
+            java.util.List<String> certificateIds,
+            java.util.List<String> trustedCertificateAuthorityIds,
+            Boolean hasSessionResumption,
+            Boolean verifyPeerCertificate,
+            Integer verifyDepth) {
         super();
-        this.verifyDepth = verifyDepth;
-        this.verifyPeerCertificate = verifyPeerCertificate;
-        this.hasSessionResumption = hasSessionResumption;
-        this.trustedCertificateAuthorityIds = trustedCertificateAuthorityIds;
-        this.certificateIds = certificateIds;
-        this.certificateName = certificateName;
         this.protocols = protocols;
         this.cipherSuiteName = cipherSuiteName;
         this.serverOrderPreference = serverOrderPreference;
+        this.certificateName = certificateName;
+        this.certificateIds = certificateIds;
+        this.trustedCertificateAuthorityIds = trustedCertificateAuthorityIds;
+        this.hasSessionResumption = hasSessionResumption;
+        this.verifyPeerCertificate = verifyPeerCertificate;
+        this.verifyDepth = verifyDepth;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /**
-         * The maximum depth for peer certificate chain verification.
-         *
-         * <p>Example: {@code 3}
-         */
-        @com.fasterxml.jackson.annotation.JsonProperty("verifyDepth")
-        private Integer verifyDepth;
-
-        /**
-         * The maximum depth for peer certificate chain verification.
-         *
-         * <p>Example: {@code 3}
-         *
-         * @param verifyDepth the value to set
-         * @return this builder
-         */
-        public Builder verifyDepth(Integer verifyDepth) {
-            this.verifyDepth = verifyDepth;
-            this.__explicitlySet__.add("verifyDepth");
-            return this;
-        }
-        /**
-         * Whether the load balancer listener should verify peer certificates.
-         *
-         * <p>Example: {@code true}
-         */
-        @com.fasterxml.jackson.annotation.JsonProperty("verifyPeerCertificate")
-        private Boolean verifyPeerCertificate;
-
-        /**
-         * Whether the load balancer listener should verify peer certificates.
-         *
-         * <p>Example: {@code true}
-         *
-         * @param verifyPeerCertificate the value to set
-         * @return this builder
-         */
-        public Builder verifyPeerCertificate(Boolean verifyPeerCertificate) {
-            this.verifyPeerCertificate = verifyPeerCertificate;
-            this.__explicitlySet__.add("verifyPeerCertificate");
-            return this;
-        }
-        /**
-         * Whether the load balancer listener should resume an encrypted session by reusing the
-         * cryptographic parameters of a previous TLS session, without having to perform a full
-         * handshake again. If "true", the service resumes the previous TLS encrypted session. If
-         * "false", the service starts a new TLS encrypted session. Enabling session resumption
-         * improves performance but provides a lower level of security. Disabling session resumption
-         * improves security but reduces performance.
-         *
-         * <p>Example: {@code true}
-         */
-        @com.fasterxml.jackson.annotation.JsonProperty("hasSessionResumption")
-        private Boolean hasSessionResumption;
-
-        /**
-         * Whether the load balancer listener should resume an encrypted session by reusing the
-         * cryptographic parameters of a previous TLS session, without having to perform a full
-         * handshake again. If "true", the service resumes the previous TLS encrypted session. If
-         * "false", the service starts a new TLS encrypted session. Enabling session resumption
-         * improves performance but provides a lower level of security. Disabling session resumption
-         * improves security but reduces performance.
-         *
-         * <p>Example: {@code true}
-         *
-         * @param hasSessionResumption the value to set
-         * @return this builder
-         */
-        public Builder hasSessionResumption(Boolean hasSessionResumption) {
-            this.hasSessionResumption = hasSessionResumption;
-            this.__explicitlySet__.add("hasSessionResumption");
-            return this;
-        }
-        /**
-         * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
-         *
-         * <p>Example: {@code
-         * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
-         */
-        @com.fasterxml.jackson.annotation.JsonProperty("trustedCertificateAuthorityIds")
-        private java.util.List<String> trustedCertificateAuthorityIds;
-
-        /**
-         * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
-         *
-         * <p>Example: {@code
-         * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
-         *
-         * @param trustedCertificateAuthorityIds the value to set
-         * @return this builder
-         */
-        public Builder trustedCertificateAuthorityIds(
-                java.util.List<String> trustedCertificateAuthorityIds) {
-            this.trustedCertificateAuthorityIds = trustedCertificateAuthorityIds;
-            this.__explicitlySet__.add("trustedCertificateAuthorityIds");
-            return this;
-        }
-        /**
-         * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
-         *
-         * <p>Example: {@code
-         * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
-         */
-        @com.fasterxml.jackson.annotation.JsonProperty("certificateIds")
-        private java.util.List<String> certificateIds;
-
-        /**
-         * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
-         *
-         * <p>Example: {@code
-         * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
-         *
-         * @param certificateIds the value to set
-         * @return this builder
-         */
-        public Builder certificateIds(java.util.List<String> certificateIds) {
-            this.certificateIds = certificateIds;
-            this.__explicitlySet__.add("certificateIds");
-            return this;
-        }
-        /**
-         * A friendly name for the certificate bundle. It must be unique and it cannot be changed.
-         * Valid certificate bundle names include only alphanumeric characters, dashes, and
-         * underscores. Certificate bundle names cannot contain spaces. Avoid entering confidential
-         * information.
-         *
-         * <p>Example: {@code example_certificate_bundle}
-         */
-        @com.fasterxml.jackson.annotation.JsonProperty("certificateName")
-        private String certificateName;
-
-        /**
-         * A friendly name for the certificate bundle. It must be unique and it cannot be changed.
-         * Valid certificate bundle names include only alphanumeric characters, dashes, and
-         * underscores. Certificate bundle names cannot contain spaces. Avoid entering confidential
-         * information.
-         *
-         * <p>Example: {@code example_certificate_bundle}
-         *
-         * @param certificateName the value to set
-         * @return this builder
-         */
-        public Builder certificateName(String certificateName) {
-            this.certificateName = certificateName;
-            this.__explicitlySet__.add("certificateName");
-            return this;
-        }
         /**
          * A list of SSL protocols the load balancer must support for HTTPS or SSL connections.
          *
@@ -367,6 +220,153 @@ public final class SSLConfigurationDetails
             this.__explicitlySet__.add("serverOrderPreference");
             return this;
         }
+        /**
+         * A friendly name for the certificate bundle. It must be unique and it cannot be changed.
+         * Valid certificate bundle names include only alphanumeric characters, dashes, and
+         * underscores. Certificate bundle names cannot contain spaces. Avoid entering confidential
+         * information.
+         *
+         * <p>Example: {@code example_certificate_bundle}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("certificateName")
+        private String certificateName;
+
+        /**
+         * A friendly name for the certificate bundle. It must be unique and it cannot be changed.
+         * Valid certificate bundle names include only alphanumeric characters, dashes, and
+         * underscores. Certificate bundle names cannot contain spaces. Avoid entering confidential
+         * information.
+         *
+         * <p>Example: {@code example_certificate_bundle}
+         *
+         * @param certificateName the value to set
+         * @return this builder
+         */
+        public Builder certificateName(String certificateName) {
+            this.certificateName = certificateName;
+            this.__explicitlySet__.add("certificateName");
+            return this;
+        }
+        /**
+         * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
+         *
+         * <p>Example: {@code
+         * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("certificateIds")
+        private java.util.List<String> certificateIds;
+
+        /**
+         * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
+         *
+         * <p>Example: {@code
+         * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
+         *
+         * @param certificateIds the value to set
+         * @return this builder
+         */
+        public Builder certificateIds(java.util.List<String> certificateIds) {
+            this.certificateIds = certificateIds;
+            this.__explicitlySet__.add("certificateIds");
+            return this;
+        }
+        /**
+         * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
+         *
+         * <p>Example: {@code
+         * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("trustedCertificateAuthorityIds")
+        private java.util.List<String> trustedCertificateAuthorityIds;
+
+        /**
+         * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
+         *
+         * <p>Example: {@code
+         * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
+         *
+         * @param trustedCertificateAuthorityIds the value to set
+         * @return this builder
+         */
+        public Builder trustedCertificateAuthorityIds(
+                java.util.List<String> trustedCertificateAuthorityIds) {
+            this.trustedCertificateAuthorityIds = trustedCertificateAuthorityIds;
+            this.__explicitlySet__.add("trustedCertificateAuthorityIds");
+            return this;
+        }
+        /**
+         * Whether the load balancer listener should resume an encrypted session by reusing the
+         * cryptographic parameters of a previous TLS session, without having to perform a full
+         * handshake again. If "true", the service resumes the previous TLS encrypted session. If
+         * "false", the service starts a new TLS encrypted session. Enabling session resumption
+         * improves performance but provides a lower level of security. Disabling session resumption
+         * improves security but reduces performance.
+         *
+         * <p>Example: {@code true}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("hasSessionResumption")
+        private Boolean hasSessionResumption;
+
+        /**
+         * Whether the load balancer listener should resume an encrypted session by reusing the
+         * cryptographic parameters of a previous TLS session, without having to perform a full
+         * handshake again. If "true", the service resumes the previous TLS encrypted session. If
+         * "false", the service starts a new TLS encrypted session. Enabling session resumption
+         * improves performance but provides a lower level of security. Disabling session resumption
+         * improves security but reduces performance.
+         *
+         * <p>Example: {@code true}
+         *
+         * @param hasSessionResumption the value to set
+         * @return this builder
+         */
+        public Builder hasSessionResumption(Boolean hasSessionResumption) {
+            this.hasSessionResumption = hasSessionResumption;
+            this.__explicitlySet__.add("hasSessionResumption");
+            return this;
+        }
+        /**
+         * Whether the load balancer listener should verify peer certificates.
+         *
+         * <p>Example: {@code true}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("verifyPeerCertificate")
+        private Boolean verifyPeerCertificate;
+
+        /**
+         * Whether the load balancer listener should verify peer certificates.
+         *
+         * <p>Example: {@code true}
+         *
+         * @param verifyPeerCertificate the value to set
+         * @return this builder
+         */
+        public Builder verifyPeerCertificate(Boolean verifyPeerCertificate) {
+            this.verifyPeerCertificate = verifyPeerCertificate;
+            this.__explicitlySet__.add("verifyPeerCertificate");
+            return this;
+        }
+        /**
+         * The maximum depth for peer certificate chain verification.
+         *
+         * <p>Example: {@code 3}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("verifyDepth")
+        private Integer verifyDepth;
+
+        /**
+         * The maximum depth for peer certificate chain verification.
+         *
+         * <p>Example: {@code 3}
+         *
+         * @param verifyDepth the value to set
+         * @return this builder
+         */
+        public Builder verifyDepth(Integer verifyDepth) {
+            this.verifyDepth = verifyDepth;
+            this.__explicitlySet__.add("verifyDepth");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -374,15 +374,15 @@ public final class SSLConfigurationDetails
         public SSLConfigurationDetails build() {
             SSLConfigurationDetails model =
                     new SSLConfigurationDetails(
-                            this.verifyDepth,
-                            this.verifyPeerCertificate,
-                            this.hasSessionResumption,
-                            this.trustedCertificateAuthorityIds,
-                            this.certificateIds,
-                            this.certificateName,
                             this.protocols,
                             this.cipherSuiteName,
-                            this.serverOrderPreference);
+                            this.serverOrderPreference,
+                            this.certificateName,
+                            this.certificateIds,
+                            this.trustedCertificateAuthorityIds,
+                            this.hasSessionResumption,
+                            this.verifyPeerCertificate,
+                            this.verifyDepth);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -391,24 +391,6 @@ public final class SSLConfigurationDetails
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(SSLConfigurationDetails model) {
-            if (model.wasPropertyExplicitlySet("verifyDepth")) {
-                this.verifyDepth(model.getVerifyDepth());
-            }
-            if (model.wasPropertyExplicitlySet("verifyPeerCertificate")) {
-                this.verifyPeerCertificate(model.getVerifyPeerCertificate());
-            }
-            if (model.wasPropertyExplicitlySet("hasSessionResumption")) {
-                this.hasSessionResumption(model.getHasSessionResumption());
-            }
-            if (model.wasPropertyExplicitlySet("trustedCertificateAuthorityIds")) {
-                this.trustedCertificateAuthorityIds(model.getTrustedCertificateAuthorityIds());
-            }
-            if (model.wasPropertyExplicitlySet("certificateIds")) {
-                this.certificateIds(model.getCertificateIds());
-            }
-            if (model.wasPropertyExplicitlySet("certificateName")) {
-                this.certificateName(model.getCertificateName());
-            }
             if (model.wasPropertyExplicitlySet("protocols")) {
                 this.protocols(model.getProtocols());
             }
@@ -417,6 +399,24 @@ public final class SSLConfigurationDetails
             }
             if (model.wasPropertyExplicitlySet("serverOrderPreference")) {
                 this.serverOrderPreference(model.getServerOrderPreference());
+            }
+            if (model.wasPropertyExplicitlySet("certificateName")) {
+                this.certificateName(model.getCertificateName());
+            }
+            if (model.wasPropertyExplicitlySet("certificateIds")) {
+                this.certificateIds(model.getCertificateIds());
+            }
+            if (model.wasPropertyExplicitlySet("trustedCertificateAuthorityIds")) {
+                this.trustedCertificateAuthorityIds(model.getTrustedCertificateAuthorityIds());
+            }
+            if (model.wasPropertyExplicitlySet("hasSessionResumption")) {
+                this.hasSessionResumption(model.getHasSessionResumption());
+            }
+            if (model.wasPropertyExplicitlySet("verifyPeerCertificate")) {
+                this.verifyPeerCertificate(model.getVerifyPeerCertificate());
+            }
+            if (model.wasPropertyExplicitlySet("verifyDepth")) {
+                this.verifyDepth(model.getVerifyDepth());
             }
             return this;
         }
@@ -429,138 +429,6 @@ public final class SSLConfigurationDetails
 
     public Builder toBuilder() {
         return new Builder().copy(this);
-    }
-
-    /**
-     * The maximum depth for peer certificate chain verification.
-     *
-     * <p>Example: {@code 3}
-     */
-    @com.fasterxml.jackson.annotation.JsonProperty("verifyDepth")
-    private final Integer verifyDepth;
-
-    /**
-     * The maximum depth for peer certificate chain verification.
-     *
-     * <p>Example: {@code 3}
-     *
-     * @return the value
-     */
-    public Integer getVerifyDepth() {
-        return verifyDepth;
-    }
-
-    /**
-     * Whether the load balancer listener should verify peer certificates.
-     *
-     * <p>Example: {@code true}
-     */
-    @com.fasterxml.jackson.annotation.JsonProperty("verifyPeerCertificate")
-    private final Boolean verifyPeerCertificate;
-
-    /**
-     * Whether the load balancer listener should verify peer certificates.
-     *
-     * <p>Example: {@code true}
-     *
-     * @return the value
-     */
-    public Boolean getVerifyPeerCertificate() {
-        return verifyPeerCertificate;
-    }
-
-    /**
-     * Whether the load balancer listener should resume an encrypted session by reusing the
-     * cryptographic parameters of a previous TLS session, without having to perform a full
-     * handshake again. If "true", the service resumes the previous TLS encrypted session. If
-     * "false", the service starts a new TLS encrypted session. Enabling session resumption improves
-     * performance but provides a lower level of security. Disabling session resumption improves
-     * security but reduces performance.
-     *
-     * <p>Example: {@code true}
-     */
-    @com.fasterxml.jackson.annotation.JsonProperty("hasSessionResumption")
-    private final Boolean hasSessionResumption;
-
-    /**
-     * Whether the load balancer listener should resume an encrypted session by reusing the
-     * cryptographic parameters of a previous TLS session, without having to perform a full
-     * handshake again. If "true", the service resumes the previous TLS encrypted session. If
-     * "false", the service starts a new TLS encrypted session. Enabling session resumption improves
-     * performance but provides a lower level of security. Disabling session resumption improves
-     * security but reduces performance.
-     *
-     * <p>Example: {@code true}
-     *
-     * @return the value
-     */
-    public Boolean getHasSessionResumption() {
-        return hasSessionResumption;
-    }
-
-    /**
-     * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
-     *
-     * <p>Example: {@code
-     * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
-     */
-    @com.fasterxml.jackson.annotation.JsonProperty("trustedCertificateAuthorityIds")
-    private final java.util.List<String> trustedCertificateAuthorityIds;
-
-    /**
-     * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
-     *
-     * <p>Example: {@code
-     * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
-     *
-     * @return the value
-     */
-    public java.util.List<String> getTrustedCertificateAuthorityIds() {
-        return trustedCertificateAuthorityIds;
-    }
-
-    /**
-     * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
-     *
-     * <p>Example: {@code
-     * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
-     */
-    @com.fasterxml.jackson.annotation.JsonProperty("certificateIds")
-    private final java.util.List<String> certificateIds;
-
-    /**
-     * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
-     *
-     * <p>Example: {@code
-     * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
-     *
-     * @return the value
-     */
-    public java.util.List<String> getCertificateIds() {
-        return certificateIds;
-    }
-
-    /**
-     * A friendly name for the certificate bundle. It must be unique and it cannot be changed. Valid
-     * certificate bundle names include only alphanumeric characters, dashes, and underscores.
-     * Certificate bundle names cannot contain spaces. Avoid entering confidential information.
-     *
-     * <p>Example: {@code example_certificate_bundle}
-     */
-    @com.fasterxml.jackson.annotation.JsonProperty("certificateName")
-    private final String certificateName;
-
-    /**
-     * A friendly name for the certificate bundle. It must be unique and it cannot be changed. Valid
-     * certificate bundle names include only alphanumeric characters, dashes, and underscores.
-     * Certificate bundle names cannot contain spaces. Avoid entering confidential information.
-     *
-     * <p>Example: {@code example_certificate_bundle}
-     *
-     * @return the value
-     */
-    public String getCertificateName() {
-        return certificateName;
     }
 
     /**
@@ -752,6 +620,138 @@ public final class SSLConfigurationDetails
         return serverOrderPreference;
     }
 
+    /**
+     * A friendly name for the certificate bundle. It must be unique and it cannot be changed. Valid
+     * certificate bundle names include only alphanumeric characters, dashes, and underscores.
+     * Certificate bundle names cannot contain spaces. Avoid entering confidential information.
+     *
+     * <p>Example: {@code example_certificate_bundle}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("certificateName")
+    private final String certificateName;
+
+    /**
+     * A friendly name for the certificate bundle. It must be unique and it cannot be changed. Valid
+     * certificate bundle names include only alphanumeric characters, dashes, and underscores.
+     * Certificate bundle names cannot contain spaces. Avoid entering confidential information.
+     *
+     * <p>Example: {@code example_certificate_bundle}
+     *
+     * @return the value
+     */
+    public String getCertificateName() {
+        return certificateName;
+    }
+
+    /**
+     * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
+     *
+     * <p>Example: {@code
+     * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("certificateIds")
+    private final java.util.List<String> certificateIds;
+
+    /**
+     * Ids for OCI certificates service certificates. Currently only a single Id may be passed.
+     *
+     * <p>Example: {@code
+     * [ocid1.certificate.oc1.us-ashburn-1.amaaaaaaav3bgsaa5o2q7rh5nfmkkukfkogasqhk6af2opufhjlqg7m6jqzq]}
+     *
+     * @return the value
+     */
+    public java.util.List<String> getCertificateIds() {
+        return certificateIds;
+    }
+
+    /**
+     * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
+     *
+     * <p>Example: {@code
+     * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("trustedCertificateAuthorityIds")
+    private final java.util.List<String> trustedCertificateAuthorityIds;
+
+    /**
+     * Ids for OCI certificates service CA or CA bundles for the load balancer to trust.
+     *
+     * <p>Example: {@code
+     * [ocid1.cabundle.oc1.us-ashburn-1.amaaaaaaav3bgsaagl4zzyqdop5i2vuwoqewdvauuw34llqa74otq2jdsfyq]}
+     *
+     * @return the value
+     */
+    public java.util.List<String> getTrustedCertificateAuthorityIds() {
+        return trustedCertificateAuthorityIds;
+    }
+
+    /**
+     * Whether the load balancer listener should resume an encrypted session by reusing the
+     * cryptographic parameters of a previous TLS session, without having to perform a full
+     * handshake again. If "true", the service resumes the previous TLS encrypted session. If
+     * "false", the service starts a new TLS encrypted session. Enabling session resumption improves
+     * performance but provides a lower level of security. Disabling session resumption improves
+     * security but reduces performance.
+     *
+     * <p>Example: {@code true}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("hasSessionResumption")
+    private final Boolean hasSessionResumption;
+
+    /**
+     * Whether the load balancer listener should resume an encrypted session by reusing the
+     * cryptographic parameters of a previous TLS session, without having to perform a full
+     * handshake again. If "true", the service resumes the previous TLS encrypted session. If
+     * "false", the service starts a new TLS encrypted session. Enabling session resumption improves
+     * performance but provides a lower level of security. Disabling session resumption improves
+     * security but reduces performance.
+     *
+     * <p>Example: {@code true}
+     *
+     * @return the value
+     */
+    public Boolean getHasSessionResumption() {
+        return hasSessionResumption;
+    }
+
+    /**
+     * Whether the load balancer listener should verify peer certificates.
+     *
+     * <p>Example: {@code true}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("verifyPeerCertificate")
+    private final Boolean verifyPeerCertificate;
+
+    /**
+     * Whether the load balancer listener should verify peer certificates.
+     *
+     * <p>Example: {@code true}
+     *
+     * @return the value
+     */
+    public Boolean getVerifyPeerCertificate() {
+        return verifyPeerCertificate;
+    }
+
+    /**
+     * The maximum depth for peer certificate chain verification.
+     *
+     * <p>Example: {@code 3}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("verifyDepth")
+    private final Integer verifyDepth;
+
+    /**
+     * The maximum depth for peer certificate chain verification.
+     *
+     * <p>Example: {@code 3}
+     *
+     * @return the value
+     */
+    public Integer getVerifyDepth() {
+        return verifyDepth;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -767,16 +767,16 @@ public final class SSLConfigurationDetails
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("SSLConfigurationDetails(");
         sb.append("super=").append(super.toString());
-        sb.append("verifyDepth=").append(String.valueOf(this.verifyDepth));
-        sb.append(", verifyPeerCertificate=").append(String.valueOf(this.verifyPeerCertificate));
-        sb.append(", hasSessionResumption=").append(String.valueOf(this.hasSessionResumption));
-        sb.append(", trustedCertificateAuthorityIds=")
-                .append(String.valueOf(this.trustedCertificateAuthorityIds));
-        sb.append(", certificateIds=").append(String.valueOf(this.certificateIds));
-        sb.append(", certificateName=").append(String.valueOf(this.certificateName));
-        sb.append(", protocols=").append(String.valueOf(this.protocols));
+        sb.append("protocols=").append(String.valueOf(this.protocols));
         sb.append(", cipherSuiteName=").append(String.valueOf(this.cipherSuiteName));
         sb.append(", serverOrderPreference=").append(String.valueOf(this.serverOrderPreference));
+        sb.append(", certificateName=").append(String.valueOf(this.certificateName));
+        sb.append(", certificateIds=").append(String.valueOf(this.certificateIds));
+        sb.append(", trustedCertificateAuthorityIds=")
+                .append(String.valueOf(this.trustedCertificateAuthorityIds));
+        sb.append(", hasSessionResumption=").append(String.valueOf(this.hasSessionResumption));
+        sb.append(", verifyPeerCertificate=").append(String.valueOf(this.verifyPeerCertificate));
+        sb.append(", verifyDepth=").append(String.valueOf(this.verifyDepth));
         sb.append(")");
         return sb.toString();
     }
@@ -791,16 +791,16 @@ public final class SSLConfigurationDetails
         }
 
         SSLConfigurationDetails other = (SSLConfigurationDetails) o;
-        return java.util.Objects.equals(this.verifyDepth, other.verifyDepth)
-                && java.util.Objects.equals(this.verifyPeerCertificate, other.verifyPeerCertificate)
-                && java.util.Objects.equals(this.hasSessionResumption, other.hasSessionResumption)
-                && java.util.Objects.equals(
-                        this.trustedCertificateAuthorityIds, other.trustedCertificateAuthorityIds)
-                && java.util.Objects.equals(this.certificateIds, other.certificateIds)
-                && java.util.Objects.equals(this.certificateName, other.certificateName)
-                && java.util.Objects.equals(this.protocols, other.protocols)
+        return java.util.Objects.equals(this.protocols, other.protocols)
                 && java.util.Objects.equals(this.cipherSuiteName, other.cipherSuiteName)
                 && java.util.Objects.equals(this.serverOrderPreference, other.serverOrderPreference)
+                && java.util.Objects.equals(this.certificateName, other.certificateName)
+                && java.util.Objects.equals(this.certificateIds, other.certificateIds)
+                && java.util.Objects.equals(
+                        this.trustedCertificateAuthorityIds, other.trustedCertificateAuthorityIds)
+                && java.util.Objects.equals(this.hasSessionResumption, other.hasSessionResumption)
+                && java.util.Objects.equals(this.verifyPeerCertificate, other.verifyPeerCertificate)
+                && java.util.Objects.equals(this.verifyDepth, other.verifyDepth)
                 && super.equals(other);
     }
 
@@ -808,28 +808,6 @@ public final class SSLConfigurationDetails
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
-        result = (result * PRIME) + (this.verifyDepth == null ? 43 : this.verifyDepth.hashCode());
-        result =
-                (result * PRIME)
-                        + (this.verifyPeerCertificate == null
-                                ? 43
-                                : this.verifyPeerCertificate.hashCode());
-        result =
-                (result * PRIME)
-                        + (this.hasSessionResumption == null
-                                ? 43
-                                : this.hasSessionResumption.hashCode());
-        result =
-                (result * PRIME)
-                        + (this.trustedCertificateAuthorityIds == null
-                                ? 43
-                                : this.trustedCertificateAuthorityIds.hashCode());
-        result =
-                (result * PRIME)
-                        + (this.certificateIds == null ? 43 : this.certificateIds.hashCode());
-        result =
-                (result * PRIME)
-                        + (this.certificateName == null ? 43 : this.certificateName.hashCode());
         result = (result * PRIME) + (this.protocols == null ? 43 : this.protocols.hashCode());
         result =
                 (result * PRIME)
@@ -839,6 +817,28 @@ public final class SSLConfigurationDetails
                         + (this.serverOrderPreference == null
                                 ? 43
                                 : this.serverOrderPreference.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.certificateName == null ? 43 : this.certificateName.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.certificateIds == null ? 43 : this.certificateIds.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.trustedCertificateAuthorityIds == null
+                                ? 43
+                                : this.trustedCertificateAuthorityIds.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.hasSessionResumption == null
+                                ? 43
+                                : this.hasSessionResumption.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.verifyPeerCertificate == null
+                                ? 43
+                                : this.verifyPeerCertificate.hashCode());
+        result = (result * PRIME) + (this.verifyDepth == null ? 43 : this.verifyDepth.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

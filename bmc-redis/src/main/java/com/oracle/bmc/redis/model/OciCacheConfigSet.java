@@ -561,6 +561,7 @@ public final class OciCacheConfigSet
         Redis70("REDIS_7_0"),
         Valkey72("VALKEY_7_2"),
         Valkey81("VALKEY_8_1"),
+        Valkey92("VALKEY_9_2"),
 
         /**
          * This value is used if a service returns a value for this enum that is not recognized by

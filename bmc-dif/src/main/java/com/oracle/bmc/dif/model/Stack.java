@@ -38,10 +38,16 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
         "ggcs",
         "dataflow",
         "objectstorage",
+        "dataintegration",
         "genai",
         "aidataplatform",
         "omk",
         "oke",
+        "managedkafka",
+        "enterpriseai",
+        "opensearch",
+        "postgresql",
+        "cache",
         "serviceDetails",
         "timeCreated",
         "timeUpdated",
@@ -62,10 +68,16 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
             java.util.List<GgcsDetail> ggcs,
             java.util.List<DataflowDetail> dataflow,
             java.util.List<ObjectStorageDetail> objectstorage,
+            java.util.List<DataIntegrationDetail> dataintegration,
             java.util.List<GenAiDetail> genai,
             java.util.List<AiDataPlatformDetail> aidataplatform,
             java.util.List<OmkDetail> omk,
             java.util.List<OkeDetail> oke,
+            java.util.List<ManagedKafkaDetail> managedkafka,
+            java.util.List<EnterpriseAiDetail> enterpriseai,
+            java.util.List<OpenSearchDetail> opensearch,
+            java.util.List<PostgreSqlDbSystemDetail> postgresql,
+            java.util.List<CacheServiceDetail> cache,
             java.util.List<ServiceDetailResponse> serviceDetails,
             java.util.Date timeCreated,
             java.util.Date timeUpdated,
@@ -85,10 +97,16 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
         this.ggcs = ggcs;
         this.dataflow = dataflow;
         this.objectstorage = objectstorage;
+        this.dataintegration = dataintegration;
         this.genai = genai;
         this.aidataplatform = aidataplatform;
         this.omk = omk;
         this.oke = oke;
+        this.managedkafka = managedkafka;
+        this.enterpriseai = enterpriseai;
+        this.opensearch = opensearch;
+        this.postgresql = postgresql;
+        this.cache = cache;
         this.serviceDetails = serviceDetails;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
@@ -259,6 +277,21 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
             this.__explicitlySet__.add("objectstorage");
             return this;
         }
+        /** DataIntegration Details if DataIntegration is included in services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("dataintegration")
+        private java.util.List<DataIntegrationDetail> dataintegration;
+
+        /**
+         * DataIntegration Details if DataIntegration is included in services.
+         *
+         * @param dataintegration the value to set
+         * @return this builder
+         */
+        public Builder dataintegration(java.util.List<DataIntegrationDetail> dataintegration) {
+            this.dataintegration = dataintegration;
+            this.__explicitlySet__.add("dataintegration");
+            return this;
+        }
         /** GenAI Details if genai is included in services. */
         @com.fasterxml.jackson.annotation.JsonProperty("genai")
         private java.util.List<GenAiDetail> genai;
@@ -317,6 +350,81 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
         public Builder oke(java.util.List<OkeDetail> oke) {
             this.oke = oke;
             this.__explicitlySet__.add("oke");
+            return this;
+        }
+        /** Managed Kafka cluster details if managedkafka is included in the services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+        private java.util.List<ManagedKafkaDetail> managedkafka;
+
+        /**
+         * Managed Kafka cluster details if managedkafka is included in the services.
+         *
+         * @param managedkafka the value to set
+         * @return this builder
+         */
+        public Builder managedkafka(java.util.List<ManagedKafkaDetail> managedkafka) {
+            this.managedkafka = managedkafka;
+            this.__explicitlySet__.add("managedkafka");
+            return this;
+        }
+        /** Enterprise AI application details if enterpriseai is included in services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+        private java.util.List<EnterpriseAiDetail> enterpriseai;
+
+        /**
+         * Enterprise AI application details if enterpriseai is included in services.
+         *
+         * @param enterpriseai the value to set
+         * @return this builder
+         */
+        public Builder enterpriseai(java.util.List<EnterpriseAiDetail> enterpriseai) {
+            this.enterpriseai = enterpriseai;
+            this.__explicitlySet__.add("enterpriseai");
+            return this;
+        }
+        /** OpenSearch cluster details if opensearch is included in services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("opensearch")
+        private java.util.List<OpenSearchDetail> opensearch;
+
+        /**
+         * OpenSearch cluster details if opensearch is included in services.
+         *
+         * @param opensearch the value to set
+         * @return this builder
+         */
+        public Builder opensearch(java.util.List<OpenSearchDetail> opensearch) {
+            this.opensearch = opensearch;
+            this.__explicitlySet__.add("opensearch");
+            return this;
+        }
+        /** PostgreSql DB System details if postgresql is included in the services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+        private java.util.List<PostgreSqlDbSystemDetail> postgresql;
+
+        /**
+         * PostgreSql DB System details if postgresql is included in the services.
+         *
+         * @param postgresql the value to set
+         * @return this builder
+         */
+        public Builder postgresql(java.util.List<PostgreSqlDbSystemDetail> postgresql) {
+            this.postgresql = postgresql;
+            this.__explicitlySet__.add("postgresql");
+            return this;
+        }
+        /** OCI Cache details if CACHE is included in services. */
+        @com.fasterxml.jackson.annotation.JsonProperty("cache")
+        private java.util.List<CacheServiceDetail> cache;
+
+        /**
+         * OCI Cache details if CACHE is included in services.
+         *
+         * @param cache the value to set
+         * @return this builder
+         */
+        public Builder cache(java.util.List<CacheServiceDetail> cache) {
+            this.cache = cache;
+            this.__explicitlySet__.add("cache");
             return this;
         }
         /** Details of the service onboarded for the data intelligence stack. */
@@ -503,10 +611,16 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
                             this.ggcs,
                             this.dataflow,
                             this.objectstorage,
+                            this.dataintegration,
                             this.genai,
                             this.aidataplatform,
                             this.omk,
                             this.oke,
+                            this.managedkafka,
+                            this.enterpriseai,
+                            this.opensearch,
+                            this.postgresql,
+                            this.cache,
                             this.serviceDetails,
                             this.timeCreated,
                             this.timeUpdated,
@@ -553,6 +667,9 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
             if (model.wasPropertyExplicitlySet("objectstorage")) {
                 this.objectstorage(model.getObjectstorage());
             }
+            if (model.wasPropertyExplicitlySet("dataintegration")) {
+                this.dataintegration(model.getDataintegration());
+            }
             if (model.wasPropertyExplicitlySet("genai")) {
                 this.genai(model.getGenai());
             }
@@ -564,6 +681,21 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
             }
             if (model.wasPropertyExplicitlySet("oke")) {
                 this.oke(model.getOke());
+            }
+            if (model.wasPropertyExplicitlySet("managedkafka")) {
+                this.managedkafka(model.getManagedkafka());
+            }
+            if (model.wasPropertyExplicitlySet("enterpriseai")) {
+                this.enterpriseai(model.getEnterpriseai());
+            }
+            if (model.wasPropertyExplicitlySet("opensearch")) {
+                this.opensearch(model.getOpensearch());
+            }
+            if (model.wasPropertyExplicitlySet("postgresql")) {
+                this.postgresql(model.getPostgresql());
+            }
+            if (model.wasPropertyExplicitlySet("cache")) {
+                this.cache(model.getCache());
             }
             if (model.wasPropertyExplicitlySet("serviceDetails")) {
                 this.serviceDetails(model.getServiceDetails());
@@ -740,6 +872,19 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
         return objectstorage;
     }
 
+    /** DataIntegration Details if DataIntegration is included in services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("dataintegration")
+    private final java.util.List<DataIntegrationDetail> dataintegration;
+
+    /**
+     * DataIntegration Details if DataIntegration is included in services.
+     *
+     * @return the value
+     */
+    public java.util.List<DataIntegrationDetail> getDataintegration() {
+        return dataintegration;
+    }
+
     /** GenAI Details if genai is included in services. */
     @com.fasterxml.jackson.annotation.JsonProperty("genai")
     private final java.util.List<GenAiDetail> genai;
@@ -790,6 +935,71 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
      */
     public java.util.List<OkeDetail> getOke() {
         return oke;
+    }
+
+    /** Managed Kafka cluster details if managedkafka is included in the services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("managedkafka")
+    private final java.util.List<ManagedKafkaDetail> managedkafka;
+
+    /**
+     * Managed Kafka cluster details if managedkafka is included in the services.
+     *
+     * @return the value
+     */
+    public java.util.List<ManagedKafkaDetail> getManagedkafka() {
+        return managedkafka;
+    }
+
+    /** Enterprise AI application details if enterpriseai is included in services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("enterpriseai")
+    private final java.util.List<EnterpriseAiDetail> enterpriseai;
+
+    /**
+     * Enterprise AI application details if enterpriseai is included in services.
+     *
+     * @return the value
+     */
+    public java.util.List<EnterpriseAiDetail> getEnterpriseai() {
+        return enterpriseai;
+    }
+
+    /** OpenSearch cluster details if opensearch is included in services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("opensearch")
+    private final java.util.List<OpenSearchDetail> opensearch;
+
+    /**
+     * OpenSearch cluster details if opensearch is included in services.
+     *
+     * @return the value
+     */
+    public java.util.List<OpenSearchDetail> getOpensearch() {
+        return opensearch;
+    }
+
+    /** PostgreSql DB System details if postgresql is included in the services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("postgresql")
+    private final java.util.List<PostgreSqlDbSystemDetail> postgresql;
+
+    /**
+     * PostgreSql DB System details if postgresql is included in the services.
+     *
+     * @return the value
+     */
+    public java.util.List<PostgreSqlDbSystemDetail> getPostgresql() {
+        return postgresql;
+    }
+
+    /** OCI Cache details if CACHE is included in services. */
+    @com.fasterxml.jackson.annotation.JsonProperty("cache")
+    private final java.util.List<CacheServiceDetail> cache;
+
+    /**
+     * OCI Cache details if CACHE is included in services.
+     *
+     * @return the value
+     */
+    public java.util.List<CacheServiceDetail> getCache() {
+        return cache;
     }
 
     /** Details of the service onboarded for the data intelligence stack. */
@@ -1018,10 +1228,16 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
         sb.append(", ggcs=").append(String.valueOf(this.ggcs));
         sb.append(", dataflow=").append(String.valueOf(this.dataflow));
         sb.append(", objectstorage=").append(String.valueOf(this.objectstorage));
+        sb.append(", dataintegration=").append(String.valueOf(this.dataintegration));
         sb.append(", genai=").append(String.valueOf(this.genai));
         sb.append(", aidataplatform=").append(String.valueOf(this.aidataplatform));
         sb.append(", omk=").append(String.valueOf(this.omk));
         sb.append(", oke=").append(String.valueOf(this.oke));
+        sb.append(", managedkafka=").append(String.valueOf(this.managedkafka));
+        sb.append(", enterpriseai=").append(String.valueOf(this.enterpriseai));
+        sb.append(", opensearch=").append(String.valueOf(this.opensearch));
+        sb.append(", postgresql=").append(String.valueOf(this.postgresql));
+        sb.append(", cache=").append(String.valueOf(this.cache));
         sb.append(", serviceDetails=").append(String.valueOf(this.serviceDetails));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
@@ -1054,10 +1270,16 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
                 && java.util.Objects.equals(this.ggcs, other.ggcs)
                 && java.util.Objects.equals(this.dataflow, other.dataflow)
                 && java.util.Objects.equals(this.objectstorage, other.objectstorage)
+                && java.util.Objects.equals(this.dataintegration, other.dataintegration)
                 && java.util.Objects.equals(this.genai, other.genai)
                 && java.util.Objects.equals(this.aidataplatform, other.aidataplatform)
                 && java.util.Objects.equals(this.omk, other.omk)
                 && java.util.Objects.equals(this.oke, other.oke)
+                && java.util.Objects.equals(this.managedkafka, other.managedkafka)
+                && java.util.Objects.equals(this.enterpriseai, other.enterpriseai)
+                && java.util.Objects.equals(this.opensearch, other.opensearch)
+                && java.util.Objects.equals(this.postgresql, other.postgresql)
+                && java.util.Objects.equals(this.cache, other.cache)
                 && java.util.Objects.equals(this.serviceDetails, other.serviceDetails)
                 && java.util.Objects.equals(this.timeCreated, other.timeCreated)
                 && java.util.Objects.equals(this.timeUpdated, other.timeUpdated)
@@ -1091,12 +1313,20 @@ public final class Stack extends com.oracle.bmc.http.client.internal.ExplicitlyS
         result =
                 (result * PRIME)
                         + (this.objectstorage == null ? 43 : this.objectstorage.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.dataintegration == null ? 43 : this.dataintegration.hashCode());
         result = (result * PRIME) + (this.genai == null ? 43 : this.genai.hashCode());
         result =
                 (result * PRIME)
                         + (this.aidataplatform == null ? 43 : this.aidataplatform.hashCode());
         result = (result * PRIME) + (this.omk == null ? 43 : this.omk.hashCode());
         result = (result * PRIME) + (this.oke == null ? 43 : this.oke.hashCode());
+        result = (result * PRIME) + (this.managedkafka == null ? 43 : this.managedkafka.hashCode());
+        result = (result * PRIME) + (this.enterpriseai == null ? 43 : this.enterpriseai.hashCode());
+        result = (result * PRIME) + (this.opensearch == null ? 43 : this.opensearch.hashCode());
+        result = (result * PRIME) + (this.postgresql == null ? 43 : this.postgresql.hashCode());
+        result = (result * PRIME) + (this.cache == null ? 43 : this.cache.hashCode());
         result =
                 (result * PRIME)
                         + (this.serviceDetails == null ? 43 : this.serviceDetails.hashCode());

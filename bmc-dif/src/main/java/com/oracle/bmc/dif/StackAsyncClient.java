@@ -466,6 +466,35 @@ public class StackAsyncClient extends com.oracle.bmc.http.internal.BaseAsyncClie
     }
 
     @Override
+    public java.util.concurrent.Future<RetryStackResponse> retryStack(
+            RetryStackRequest request,
+            final com.oracle.bmc.responses.AsyncHandler<RetryStackRequest, RetryStackResponse>
+                    handler) {
+
+        Validate.notBlank(request.getStackId(), "stackId must not be blank");
+
+        return clientCall(request, RetryStackResponse::builder)
+                .logger(LOG, "retryStack")
+                .serviceDetails("Stack", "RetryStack", "")
+                .method(com.oracle.bmc.http.client.Method.POST)
+                .requestBuilder(RetryStackRequest::builder)
+                .basePath("/20250830")
+                .appendPathParam("stacks")
+                .appendPathParam(request.getStackId())
+                .appendPathParam("actions")
+                .appendPathParam("retry")
+                .accept("application/json")
+                .appendHeader("if-match", request.getIfMatch())
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                .handleResponseHeaderString(
+                        "opc-work-request-id", RetryStackResponse.Builder::opcWorkRequestId)
+                .handleResponseHeaderString(
+                        "opc-request-id", RetryStackResponse.Builder::opcRequestId)
+                .callAsync(handler);
+    }
+
+    @Override
     public java.util.concurrent.Future<UpdateStackResponse> updateStack(
             UpdateStackRequest request,
             final com.oracle.bmc.responses.AsyncHandler<UpdateStackRequest, UpdateStackResponse>

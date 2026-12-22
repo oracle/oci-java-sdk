@@ -15,6 +15,12 @@ public enum Service implements com.oracle.bmc.http.internal.BmcEnum {
     Aidataplatform("AIDATAPLATFORM"),
     Omk("OMK"),
     Oke("OKE"),
+    Managedkafka("MANAGEDKAFKA"),
+    Cache("CACHE"),
+    Dataintegration("DATAINTEGRATION"),
+    Enterpriseai("ENTERPRISEAI"),
+    Opensearch("OPENSEARCH"),
+    Postgresql("POSTGRESQL"),
 
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

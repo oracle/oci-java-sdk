@@ -30,8 +30,17 @@ public final class AdditionalDetails
         "ociRegion",
         "endpointDetails",
         "privateEndpointId",
+        "enterpriseAiPrivateEndpointId",
+        "vectorStoreId",
+        "projectId",
         "clusterId",
-        "namespaceName"
+        "namespaceName",
+        "nodePools",
+        "helmReleases",
+        "kafkaClusterConfigId",
+        "managedBy",
+        "configSet",
+        "usersAttached"
     })
     public AdditionalDetails(
             java.util.List<AssignedConnectionDetails> assignedConnections,
@@ -40,8 +49,17 @@ public final class AdditionalDetails
             String ociRegion,
             java.util.List<EndpointAdditional> endpointDetails,
             String privateEndpointId,
+            String enterpriseAiPrivateEndpointId,
+            String vectorStoreId,
+            String projectId,
             String clusterId,
-            String namespaceName) {
+            String namespaceName,
+            java.util.List<OkeNodePoolAdditionalDetails> nodePools,
+            java.util.List<HelmReleaseDetails> helmReleases,
+            String kafkaClusterConfigId,
+            String managedBy,
+            CacheConfigSetAdditionalDetails configSet,
+            java.util.List<CacheUserAttachmentDetails> usersAttached) {
         super();
         this.assignedConnections = assignedConnections;
         this.modelId = modelId;
@@ -49,8 +67,17 @@ public final class AdditionalDetails
         this.ociRegion = ociRegion;
         this.endpointDetails = endpointDetails;
         this.privateEndpointId = privateEndpointId;
+        this.enterpriseAiPrivateEndpointId = enterpriseAiPrivateEndpointId;
+        this.vectorStoreId = vectorStoreId;
+        this.projectId = projectId;
         this.clusterId = clusterId;
         this.namespaceName = namespaceName;
+        this.nodePools = nodePools;
+        this.helmReleases = helmReleases;
+        this.kafkaClusterConfigId = kafkaClusterConfigId;
+        this.managedBy = managedBy;
+        this.configSet = configSet;
+        this.usersAttached = usersAttached;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -146,6 +173,55 @@ public final class AdditionalDetails
             this.__explicitlySet__.add("privateEndpointId");
             return this;
         }
+        /** OCID of Enterprise AI private endpoint. */
+        @com.fasterxml.jackson.annotation.JsonProperty("enterpriseAiPrivateEndpointId")
+        private String enterpriseAiPrivateEndpointId;
+
+        /**
+         * OCID of Enterprise AI private endpoint.
+         *
+         * @param enterpriseAiPrivateEndpointId the value to set
+         * @return this builder
+         */
+        public Builder enterpriseAiPrivateEndpointId(String enterpriseAiPrivateEndpointId) {
+            this.enterpriseAiPrivateEndpointId = enterpriseAiPrivateEndpointId;
+            this.__explicitlySet__.add("enterpriseAiPrivateEndpointId");
+            return this;
+        }
+        /**
+         * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and
+         * unstructured vector stores use vs_* identifiers.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("vectorStoreId")
+        private String vectorStoreId;
+
+        /**
+         * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and
+         * unstructured vector stores use vs_* identifiers.
+         *
+         * @param vectorStoreId the value to set
+         * @return this builder
+         */
+        public Builder vectorStoreId(String vectorStoreId) {
+            this.vectorStoreId = vectorStoreId;
+            this.__explicitlySet__.add("vectorStoreId");
+            return this;
+        }
+        /** OCID of Enterprise AI project. */
+        @com.fasterxml.jackson.annotation.JsonProperty("projectId")
+        private String projectId;
+
+        /**
+         * OCID of Enterprise AI project.
+         *
+         * @param projectId the value to set
+         * @return this builder
+         */
+        public Builder projectId(String projectId) {
+            this.projectId = projectId;
+            this.__explicitlySet__.add("projectId");
+            return this;
+        }
         /** OCID of cluster assigned to OMK cluster-namespace. */
         @com.fasterxml.jackson.annotation.JsonProperty("clusterId")
         private String clusterId;
@@ -176,6 +252,90 @@ public final class AdditionalDetails
             this.__explicitlySet__.add("namespaceName");
             return this;
         }
+        /** OKE node pools created for the cluster. */
+        @com.fasterxml.jackson.annotation.JsonProperty("nodePools")
+        private java.util.List<OkeNodePoolAdditionalDetails> nodePools;
+
+        /**
+         * OKE node pools created for the cluster.
+         *
+         * @param nodePools the value to set
+         * @return this builder
+         */
+        public Builder nodePools(java.util.List<OkeNodePoolAdditionalDetails> nodePools) {
+            this.nodePools = nodePools;
+            this.__explicitlySet__.add("nodePools");
+            return this;
+        }
+        /** Helm releases deployed to the OKE cluster. */
+        @com.fasterxml.jackson.annotation.JsonProperty("helmReleases")
+        private java.util.List<HelmReleaseDetails> helmReleases;
+
+        /**
+         * Helm releases deployed to the OKE cluster.
+         *
+         * @param helmReleases the value to set
+         * @return this builder
+         */
+        public Builder helmReleases(java.util.List<HelmReleaseDetails> helmReleases) {
+            this.helmReleases = helmReleases;
+            this.__explicitlySet__.add("helmReleases");
+            return this;
+        }
+        /** OCID of Cluster Config for the Kafka Cluster */
+        @com.fasterxml.jackson.annotation.JsonProperty("kafkaClusterConfigId")
+        private String kafkaClusterConfigId;
+
+        /**
+         * OCID of Cluster Config for the Kafka Cluster
+         *
+         * @param kafkaClusterConfigId the value to set
+         * @return this builder
+         */
+        public Builder kafkaClusterConfigId(String kafkaClusterConfigId) {
+            this.kafkaClusterConfigId = kafkaClusterConfigId;
+            this.__explicitlySet__.add("kafkaClusterConfigId");
+            return this;
+        }
+        /** Owner of the lifecycle management. */
+        @com.fasterxml.jackson.annotation.JsonProperty("managedBy")
+        private String managedBy;
+
+        /**
+         * Owner of the lifecycle management.
+         *
+         * @param managedBy the value to set
+         * @return this builder
+         */
+        public Builder managedBy(String managedBy) {
+            this.managedBy = managedBy;
+            this.__explicitlySet__.add("managedBy");
+            return this;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonProperty("configSet")
+        private CacheConfigSetAdditionalDetails configSet;
+
+        public Builder configSet(CacheConfigSetAdditionalDetails configSet) {
+            this.configSet = configSet;
+            this.__explicitlySet__.add("configSet");
+            return this;
+        }
+        /** OCI Cache Users attached to the Cache Cluster. */
+        @com.fasterxml.jackson.annotation.JsonProperty("usersAttached")
+        private java.util.List<CacheUserAttachmentDetails> usersAttached;
+
+        /**
+         * OCI Cache Users attached to the Cache Cluster.
+         *
+         * @param usersAttached the value to set
+         * @return this builder
+         */
+        public Builder usersAttached(java.util.List<CacheUserAttachmentDetails> usersAttached) {
+            this.usersAttached = usersAttached;
+            this.__explicitlySet__.add("usersAttached");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
@@ -189,8 +349,17 @@ public final class AdditionalDetails
                             this.ociRegion,
                             this.endpointDetails,
                             this.privateEndpointId,
+                            this.enterpriseAiPrivateEndpointId,
+                            this.vectorStoreId,
+                            this.projectId,
                             this.clusterId,
-                            this.namespaceName);
+                            this.namespaceName,
+                            this.nodePools,
+                            this.helmReleases,
+                            this.kafkaClusterConfigId,
+                            this.managedBy,
+                            this.configSet,
+                            this.usersAttached);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -217,11 +386,38 @@ public final class AdditionalDetails
             if (model.wasPropertyExplicitlySet("privateEndpointId")) {
                 this.privateEndpointId(model.getPrivateEndpointId());
             }
+            if (model.wasPropertyExplicitlySet("enterpriseAiPrivateEndpointId")) {
+                this.enterpriseAiPrivateEndpointId(model.getEnterpriseAiPrivateEndpointId());
+            }
+            if (model.wasPropertyExplicitlySet("vectorStoreId")) {
+                this.vectorStoreId(model.getVectorStoreId());
+            }
+            if (model.wasPropertyExplicitlySet("projectId")) {
+                this.projectId(model.getProjectId());
+            }
             if (model.wasPropertyExplicitlySet("clusterId")) {
                 this.clusterId(model.getClusterId());
             }
             if (model.wasPropertyExplicitlySet("namespaceName")) {
                 this.namespaceName(model.getNamespaceName());
+            }
+            if (model.wasPropertyExplicitlySet("nodePools")) {
+                this.nodePools(model.getNodePools());
+            }
+            if (model.wasPropertyExplicitlySet("helmReleases")) {
+                this.helmReleases(model.getHelmReleases());
+            }
+            if (model.wasPropertyExplicitlySet("kafkaClusterConfigId")) {
+                this.kafkaClusterConfigId(model.getKafkaClusterConfigId());
+            }
+            if (model.wasPropertyExplicitlySet("managedBy")) {
+                this.managedBy(model.getManagedBy());
+            }
+            if (model.wasPropertyExplicitlySet("configSet")) {
+                this.configSet(model.getConfigSet());
+            }
+            if (model.wasPropertyExplicitlySet("usersAttached")) {
+                this.usersAttached(model.getUsersAttached());
             }
             return this;
         }
@@ -314,6 +510,49 @@ public final class AdditionalDetails
         return privateEndpointId;
     }
 
+    /** OCID of Enterprise AI private endpoint. */
+    @com.fasterxml.jackson.annotation.JsonProperty("enterpriseAiPrivateEndpointId")
+    private final String enterpriseAiPrivateEndpointId;
+
+    /**
+     * OCID of Enterprise AI private endpoint.
+     *
+     * @return the value
+     */
+    public String getEnterpriseAiPrivateEndpointId() {
+        return enterpriseAiPrivateEndpointId;
+    }
+
+    /**
+     * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured
+     * vector stores use vs_* identifiers.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("vectorStoreId")
+    private final String vectorStoreId;
+
+    /**
+     * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured
+     * vector stores use vs_* identifiers.
+     *
+     * @return the value
+     */
+    public String getVectorStoreId() {
+        return vectorStoreId;
+    }
+
+    /** OCID of Enterprise AI project. */
+    @com.fasterxml.jackson.annotation.JsonProperty("projectId")
+    private final String projectId;
+
+    /**
+     * OCID of Enterprise AI project.
+     *
+     * @return the value
+     */
+    public String getProjectId() {
+        return projectId;
+    }
+
     /** OCID of cluster assigned to OMK cluster-namespace. */
     @com.fasterxml.jackson.annotation.JsonProperty("clusterId")
     private final String clusterId;
@@ -340,6 +579,78 @@ public final class AdditionalDetails
         return namespaceName;
     }
 
+    /** OKE node pools created for the cluster. */
+    @com.fasterxml.jackson.annotation.JsonProperty("nodePools")
+    private final java.util.List<OkeNodePoolAdditionalDetails> nodePools;
+
+    /**
+     * OKE node pools created for the cluster.
+     *
+     * @return the value
+     */
+    public java.util.List<OkeNodePoolAdditionalDetails> getNodePools() {
+        return nodePools;
+    }
+
+    /** Helm releases deployed to the OKE cluster. */
+    @com.fasterxml.jackson.annotation.JsonProperty("helmReleases")
+    private final java.util.List<HelmReleaseDetails> helmReleases;
+
+    /**
+     * Helm releases deployed to the OKE cluster.
+     *
+     * @return the value
+     */
+    public java.util.List<HelmReleaseDetails> getHelmReleases() {
+        return helmReleases;
+    }
+
+    /** OCID of Cluster Config for the Kafka Cluster */
+    @com.fasterxml.jackson.annotation.JsonProperty("kafkaClusterConfigId")
+    private final String kafkaClusterConfigId;
+
+    /**
+     * OCID of Cluster Config for the Kafka Cluster
+     *
+     * @return the value
+     */
+    public String getKafkaClusterConfigId() {
+        return kafkaClusterConfigId;
+    }
+
+    /** Owner of the lifecycle management. */
+    @com.fasterxml.jackson.annotation.JsonProperty("managedBy")
+    private final String managedBy;
+
+    /**
+     * Owner of the lifecycle management.
+     *
+     * @return the value
+     */
+    public String getManagedBy() {
+        return managedBy;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("configSet")
+    private final CacheConfigSetAdditionalDetails configSet;
+
+    public CacheConfigSetAdditionalDetails getConfigSet() {
+        return configSet;
+    }
+
+    /** OCI Cache Users attached to the Cache Cluster. */
+    @com.fasterxml.jackson.annotation.JsonProperty("usersAttached")
+    private final java.util.List<CacheUserAttachmentDetails> usersAttached;
+
+    /**
+     * OCI Cache Users attached to the Cache Cluster.
+     *
+     * @return the value
+     */
+    public java.util.List<CacheUserAttachmentDetails> getUsersAttached() {
+        return usersAttached;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -361,8 +672,18 @@ public final class AdditionalDetails
         sb.append(", ociRegion=").append(String.valueOf(this.ociRegion));
         sb.append(", endpointDetails=").append(String.valueOf(this.endpointDetails));
         sb.append(", privateEndpointId=").append(String.valueOf(this.privateEndpointId));
+        sb.append(", enterpriseAiPrivateEndpointId=")
+                .append(String.valueOf(this.enterpriseAiPrivateEndpointId));
+        sb.append(", vectorStoreId=").append(String.valueOf(this.vectorStoreId));
+        sb.append(", projectId=").append(String.valueOf(this.projectId));
         sb.append(", clusterId=").append(String.valueOf(this.clusterId));
         sb.append(", namespaceName=").append(String.valueOf(this.namespaceName));
+        sb.append(", nodePools=").append(String.valueOf(this.nodePools));
+        sb.append(", helmReleases=").append(String.valueOf(this.helmReleases));
+        sb.append(", kafkaClusterConfigId=").append(String.valueOf(this.kafkaClusterConfigId));
+        sb.append(", managedBy=").append(String.valueOf(this.managedBy));
+        sb.append(", configSet=").append(String.valueOf(this.configSet));
+        sb.append(", usersAttached=").append(String.valueOf(this.usersAttached));
         sb.append(")");
         return sb.toString();
     }
@@ -383,8 +704,18 @@ public final class AdditionalDetails
                 && java.util.Objects.equals(this.ociRegion, other.ociRegion)
                 && java.util.Objects.equals(this.endpointDetails, other.endpointDetails)
                 && java.util.Objects.equals(this.privateEndpointId, other.privateEndpointId)
+                && java.util.Objects.equals(
+                        this.enterpriseAiPrivateEndpointId, other.enterpriseAiPrivateEndpointId)
+                && java.util.Objects.equals(this.vectorStoreId, other.vectorStoreId)
+                && java.util.Objects.equals(this.projectId, other.projectId)
                 && java.util.Objects.equals(this.clusterId, other.clusterId)
                 && java.util.Objects.equals(this.namespaceName, other.namespaceName)
+                && java.util.Objects.equals(this.nodePools, other.nodePools)
+                && java.util.Objects.equals(this.helmReleases, other.helmReleases)
+                && java.util.Objects.equals(this.kafkaClusterConfigId, other.kafkaClusterConfigId)
+                && java.util.Objects.equals(this.managedBy, other.managedBy)
+                && java.util.Objects.equals(this.configSet, other.configSet)
+                && java.util.Objects.equals(this.usersAttached, other.usersAttached)
                 && super.equals(other);
     }
 
@@ -406,10 +737,31 @@ public final class AdditionalDetails
         result =
                 (result * PRIME)
                         + (this.privateEndpointId == null ? 43 : this.privateEndpointId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.enterpriseAiPrivateEndpointId == null
+                                ? 43
+                                : this.enterpriseAiPrivateEndpointId.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.vectorStoreId == null ? 43 : this.vectorStoreId.hashCode());
+        result = (result * PRIME) + (this.projectId == null ? 43 : this.projectId.hashCode());
         result = (result * PRIME) + (this.clusterId == null ? 43 : this.clusterId.hashCode());
         result =
                 (result * PRIME)
                         + (this.namespaceName == null ? 43 : this.namespaceName.hashCode());
+        result = (result * PRIME) + (this.nodePools == null ? 43 : this.nodePools.hashCode());
+        result = (result * PRIME) + (this.helmReleases == null ? 43 : this.helmReleases.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.kafkaClusterConfigId == null
+                                ? 43
+                                : this.kafkaClusterConfigId.hashCode());
+        result = (result * PRIME) + (this.managedBy == null ? 43 : this.managedBy.hashCode());
+        result = (result * PRIME) + (this.configSet == null ? 43 : this.configSet.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.usersAttached == null ? 43 : this.usersAttached.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

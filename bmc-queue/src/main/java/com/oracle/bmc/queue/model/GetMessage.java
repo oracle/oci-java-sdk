@@ -29,6 +29,7 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
         "visibleAfter",
         "expireAfter",
         "createdAt",
+        "sequenceNumber",
         "metadata"
     })
     public GetMessage(
@@ -39,6 +40,7 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
             java.util.Date visibleAfter,
             java.util.Date expireAfter,
             java.util.Date createdAt,
+            Long sequenceNumber,
             MessageMetadata metadata) {
         super();
         this.id = id;
@@ -48,6 +50,7 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
         this.visibleAfter = visibleAfter;
         this.expireAfter = expireAfter;
         this.createdAt = createdAt;
+        this.sequenceNumber = sequenceNumber;
         this.metadata = metadata;
     }
 
@@ -188,6 +191,29 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
             this.__explicitlySet__.add("createdAt");
             return this;
         }
+        /**
+         * For FIFO queues, the sequence number assigned to this message within its channel. The
+         * sequence number is stable for the lifetime of the message. Sequence numbers can be
+         * compared only within the same queue and channel; they do not define an order across
+         * channels.
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("sequenceNumber")
+        private Long sequenceNumber;
+
+        /**
+         * For FIFO queues, the sequence number assigned to this message within its channel. The
+         * sequence number is stable for the lifetime of the message. Sequence numbers can be
+         * compared only within the same queue and channel; they do not define an order across
+         * channels.
+         *
+         * @param sequenceNumber the value to set
+         * @return this builder
+         */
+        public Builder sequenceNumber(Long sequenceNumber) {
+            this.sequenceNumber = sequenceNumber;
+            this.__explicitlySet__.add("sequenceNumber");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonProperty("metadata")
         private MessageMetadata metadata;
@@ -211,6 +237,7 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
                             this.visibleAfter,
                             this.expireAfter,
                             this.createdAt,
+                            this.sequenceNumber,
                             this.metadata);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
@@ -240,6 +267,9 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
             }
             if (model.wasPropertyExplicitlySet("createdAt")) {
                 this.createdAt(model.getCreatedAt());
+            }
+            if (model.wasPropertyExplicitlySet("sequenceNumber")) {
+                this.sequenceNumber(model.getSequenceNumber());
             }
             if (model.wasPropertyExplicitlySet("metadata")) {
                 this.metadata(model.getMetadata());
@@ -378,6 +408,25 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
         return createdAt;
     }
 
+    /**
+     * For FIFO queues, the sequence number assigned to this message within its channel. The
+     * sequence number is stable for the lifetime of the message. Sequence numbers can be compared
+     * only within the same queue and channel; they do not define an order across channels.
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("sequenceNumber")
+    private final Long sequenceNumber;
+
+    /**
+     * For FIFO queues, the sequence number assigned to this message within its channel. The
+     * sequence number is stable for the lifetime of the message. Sequence numbers can be compared
+     * only within the same queue and channel; they do not define an order across channels.
+     *
+     * @return the value
+     */
+    public Long getSequenceNumber() {
+        return sequenceNumber;
+    }
+
     @com.fasterxml.jackson.annotation.JsonProperty("metadata")
     private final MessageMetadata metadata;
 
@@ -407,6 +456,7 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
         sb.append(", visibleAfter=").append(String.valueOf(this.visibleAfter));
         sb.append(", expireAfter=").append(String.valueOf(this.expireAfter));
         sb.append(", createdAt=").append(String.valueOf(this.createdAt));
+        sb.append(", sequenceNumber=").append(String.valueOf(this.sequenceNumber));
         sb.append(", metadata=").append(String.valueOf(this.metadata));
         sb.append(")");
         return sb.toString();
@@ -429,6 +479,7 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
                 && java.util.Objects.equals(this.visibleAfter, other.visibleAfter)
                 && java.util.Objects.equals(this.expireAfter, other.expireAfter)
                 && java.util.Objects.equals(this.createdAt, other.createdAt)
+                && java.util.Objects.equals(this.sequenceNumber, other.sequenceNumber)
                 && java.util.Objects.equals(this.metadata, other.metadata)
                 && super.equals(other);
     }
@@ -446,6 +497,9 @@ public final class GetMessage extends com.oracle.bmc.http.client.internal.Explic
         result = (result * PRIME) + (this.visibleAfter == null ? 43 : this.visibleAfter.hashCode());
         result = (result * PRIME) + (this.expireAfter == null ? 43 : this.expireAfter.hashCode());
         result = (result * PRIME) + (this.createdAt == null ? 43 : this.createdAt.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.sequenceNumber == null ? 43 : this.sequenceNumber.hashCode());
         result = (result * PRIME) + (this.metadata == null ? 43 : this.metadata.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;

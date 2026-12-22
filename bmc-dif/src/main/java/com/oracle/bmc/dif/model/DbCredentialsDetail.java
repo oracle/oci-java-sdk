@@ -5,7 +5,7 @@
 package com.oracle.bmc.dif.model;
 
 /**
- * DB credentials for ADB connection. <br>
+ * Database credentials for ADB and PostgreSQL artifact deployment connections. <br>
  * Note: Objects should always be created or deserialized using the {@link Builder}. This model
  * distinguishes fields that are {@code null} because they are unset from fields that are explicitly
  * set to {@code null}. This is done in the setter methods of the {@link Builder}, which maintain a
@@ -33,12 +33,12 @@ public final class DbCredentialsDetail
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** Username for ADB to be created or updated. */
+        /** Database username associated with the Vault secret. */
         @com.fasterxml.jackson.annotation.JsonProperty("userName")
         private String userName;
 
         /**
-         * Username for ADB to be created or updated.
+         * Database username associated with the Vault secret.
          *
          * @param userName the value to set
          * @return this builder
@@ -115,12 +115,12 @@ public final class DbCredentialsDetail
         return new Builder().copy(this);
     }
 
-    /** Username for ADB to be created or updated. */
+    /** Database username associated with the Vault secret. */
     @com.fasterxml.jackson.annotation.JsonProperty("userName")
     private final String userName;
 
     /**
-     * Username for ADB to be created or updated.
+     * Database username associated with the Vault secret.
      *
      * @return the value
      */

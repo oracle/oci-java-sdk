@@ -125,58 +125,15 @@ package com.oracle.bmc.loadbalancer.model;
 public final class SSLCipherSuite
         extends com.oracle.bmc.http.client.internal.ExplicitlySetBmcModel {
     @Deprecated
-    @java.beans.ConstructorProperties({"name", "ciphers"})
-    public SSLCipherSuite(String name, java.util.List<String> ciphers) {
+    @java.beans.ConstructorProperties({"ciphers", "name"})
+    public SSLCipherSuite(java.util.List<String> ciphers, String name) {
         super();
-        this.name = name;
         this.ciphers = ciphers;
+        this.name = name;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /**
-         * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
-         *
-         * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
-         * Oracle's predefined or reserved SSL cipher suite names:
-         *
-         * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
-         * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
-         * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
-         * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
-         * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 *
-         * oci-tls-13-recommended-ssl-cipher-suite-v1 * oci-tls-12-13-wider-ssl-cipher-suite-v1 *
-         * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
-         *
-         * <p>example: {@code example_cipher_suite}
-         */
-        @com.fasterxml.jackson.annotation.JsonProperty("name")
-        private String name;
-
-        /**
-         * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
-         *
-         * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
-         * Oracle's predefined or reserved SSL cipher suite names:
-         *
-         * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
-         * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
-         * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
-         * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
-         * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 *
-         * oci-tls-13-recommended-ssl-cipher-suite-v1 * oci-tls-12-13-wider-ssl-cipher-suite-v1 *
-         * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
-         *
-         * <p>example: {@code example_cipher_suite}
-         *
-         * @param name the value to set
-         * @return this builder
-         */
-        public Builder name(String name) {
-            this.name = name;
-            this.__explicitlySet__.add("name");
-            return this;
-        }
         /**
          * A list of SSL ciphers the load balancer must support for HTTPS or SSL connections.
          *
@@ -282,12 +239,55 @@ public final class SSLCipherSuite
             this.__explicitlySet__.add("ciphers");
             return this;
         }
+        /**
+         * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
+         *
+         * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
+         * Oracle's predefined or reserved SSL cipher suite names:
+         *
+         * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
+         * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
+         * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
+         * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
+         * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 *
+         * oci-tls-13-recommended-ssl-cipher-suite-v1 * oci-tls-12-13-wider-ssl-cipher-suite-v1 *
+         * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
+         *
+         * <p>example: {@code example_cipher_suite}
+         */
+        @com.fasterxml.jackson.annotation.JsonProperty("name")
+        private String name;
+
+        /**
+         * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
+         *
+         * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
+         * Oracle's predefined or reserved SSL cipher suite names:
+         *
+         * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
+         * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
+         * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
+         * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
+         * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 *
+         * oci-tls-13-recommended-ssl-cipher-suite-v1 * oci-tls-12-13-wider-ssl-cipher-suite-v1 *
+         * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
+         *
+         * <p>example: {@code example_cipher_suite}
+         *
+         * @param name the value to set
+         * @return this builder
+         */
+        public Builder name(String name) {
+            this.name = name;
+            this.__explicitlySet__.add("name");
+            return this;
+        }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
         public SSLCipherSuite build() {
-            SSLCipherSuite model = new SSLCipherSuite(this.name, this.ciphers);
+            SSLCipherSuite model = new SSLCipherSuite(this.ciphers, this.name);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -296,11 +296,11 @@ public final class SSLCipherSuite
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(SSLCipherSuite model) {
-            if (model.wasPropertyExplicitlySet("name")) {
-                this.name(model.getName());
-            }
             if (model.wasPropertyExplicitlySet("ciphers")) {
                 this.ciphers(model.getCiphers());
+            }
+            if (model.wasPropertyExplicitlySet("name")) {
+                this.name(model.getName());
             }
             return this;
         }
@@ -313,45 +313,6 @@ public final class SSLCipherSuite
 
     public Builder toBuilder() {
         return new Builder().copy(this);
-    }
-
-    /**
-     * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
-     *
-     * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
-     * Oracle's predefined or reserved SSL cipher suite names:
-     *
-     * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
-     * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
-     * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
-     * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
-     * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 * oci-tls-13-recommended-ssl-cipher-suite-v1
-     * * oci-tls-12-13-wider-ssl-cipher-suite-v1 * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
-     *
-     * <p>example: {@code example_cipher_suite}
-     */
-    @com.fasterxml.jackson.annotation.JsonProperty("name")
-    private final String name;
-
-    /**
-     * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
-     *
-     * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
-     * Oracle's predefined or reserved SSL cipher suite names:
-     *
-     * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
-     * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
-     * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
-     * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
-     * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 * oci-tls-13-recommended-ssl-cipher-suite-v1
-     * * oci-tls-12-13-wider-ssl-cipher-suite-v1 * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
-     *
-     * <p>example: {@code example_cipher_suite}
-     *
-     * @return the value
-     */
-    public String getName() {
-        return name;
     }
 
     /**
@@ -455,6 +416,45 @@ public final class SSLCipherSuite
         return ciphers;
     }
 
+    /**
+     * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
+     *
+     * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
+     * Oracle's predefined or reserved SSL cipher suite names:
+     *
+     * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
+     * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
+     * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
+     * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
+     * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 * oci-tls-13-recommended-ssl-cipher-suite-v1
+     * * oci-tls-12-13-wider-ssl-cipher-suite-v1 * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
+     *
+     * <p>example: {@code example_cipher_suite}
+     */
+    @com.fasterxml.jackson.annotation.JsonProperty("name")
+    private final String name;
+
+    /**
+     * A friendly name for the SSL cipher suite. It must be unique and it cannot be changed.
+     *
+     * <p>*Note:** The name of your user-defined cipher suite must not be the same as any of
+     * Oracle's predefined or reserved SSL cipher suite names:
+     *
+     * <p>oci-default-ssl-cipher-suite-v1 * oci-modern-ssl-cipher-suite-v1 *
+     * oci-compatible-ssl-cipher-suite-v1 * oci-wider-compatible-ssl-cipher-suite-v1 *
+     * oci-customized-ssl-cipher-suite * oci-default-http2-ssl-cipher-suite-v1 *
+     * oci-default-http2-tls-13-ssl-cipher-suite-v1 *
+     * oci-default-http2-tls-12-13-ssl-cipher-suite-v1 * oci-tls-13-recommended-ssl-cipher-suite-v1
+     * * oci-tls-12-13-wider-ssl-cipher-suite-v1 * oci-tls-11-12-13-wider-ssl-cipher-suite-v1
+     *
+     * <p>example: {@code example_cipher_suite}
+     *
+     * @return the value
+     */
+    public String getName() {
+        return name;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -470,8 +470,8 @@ public final class SSLCipherSuite
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("SSLCipherSuite(");
         sb.append("super=").append(super.toString());
-        sb.append("name=").append(String.valueOf(this.name));
-        sb.append(", ciphers=").append(String.valueOf(this.ciphers));
+        sb.append("ciphers=").append(String.valueOf(this.ciphers));
+        sb.append(", name=").append(String.valueOf(this.name));
         sb.append(")");
         return sb.toString();
     }
@@ -486,8 +486,8 @@ public final class SSLCipherSuite
         }
 
         SSLCipherSuite other = (SSLCipherSuite) o;
-        return java.util.Objects.equals(this.name, other.name)
-                && java.util.Objects.equals(this.ciphers, other.ciphers)
+        return java.util.Objects.equals(this.ciphers, other.ciphers)
+                && java.util.Objects.equals(this.name, other.name)
                 && super.equals(other);
     }
 
@@ -495,8 +495,8 @@ public final class SSLCipherSuite
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
-        result = (result * PRIME) + (this.name == null ? 43 : this.name.hashCode());
         result = (result * PRIME) + (this.ciphers == null ? 43 : this.ciphers.hashCode());
+        result = (result * PRIME) + (this.name == null ? 43 : this.name.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }

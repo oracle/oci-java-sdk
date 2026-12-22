@@ -1222,6 +1222,7 @@ public class EmailAsyncClient extends com.oracle.bmc.http.internal.BaseAsyncClie
                 .basePath("/20170907")
                 .appendPathParam("senders")
                 .appendQueryParam("compartmentId", request.getCompartmentId())
+                .appendQueryParam("emailDomainId", request.getEmailDomainId())
                 .appendEnumQueryParam("lifecycleState", request.getLifecycleState())
                 .appendQueryParam("domain", request.getDomain())
                 .appendQueryParam("emailAddress", request.getEmailAddress())

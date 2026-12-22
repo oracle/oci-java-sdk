@@ -31,12 +31,20 @@ public final class MessageMetadata
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-        /** The channel ID which specifies the channel to publish or retrieve messages. */
+        /**
+         * The channel ID which specifies the channel to publish or retrieve messages. For Standard
+         * queues, a channel is a fair subqueue. For FIFO queues, this ID is the ordering key within
+         * the queue and must be supplied when publishing. All entries in a FIFO publish batch must
+         * use the same channel ID.
+         */
         @com.fasterxml.jackson.annotation.JsonProperty("channelId")
         private String channelId;
 
         /**
-         * The channel ID which specifies the channel to publish or retrieve messages.
+         * The channel ID which specifies the channel to publish or retrieve messages. For Standard
+         * queues, a channel is a fair subqueue. For FIFO queues, this ID is the ordering key within
+         * the queue and must be supplied when publishing. All entries in a FIFO publish batch must
+         * use the same channel ID.
          *
          * @param channelId the value to set
          * @return this builder
@@ -94,12 +102,20 @@ public final class MessageMetadata
         return new Builder().copy(this);
     }
 
-    /** The channel ID which specifies the channel to publish or retrieve messages. */
+    /**
+     * The channel ID which specifies the channel to publish or retrieve messages. For Standard
+     * queues, a channel is a fair subqueue. For FIFO queues, this ID is the ordering key within the
+     * queue and must be supplied when publishing. All entries in a FIFO publish batch must use the
+     * same channel ID.
+     */
     @com.fasterxml.jackson.annotation.JsonProperty("channelId")
     private final String channelId;
 
     /**
-     * The channel ID which specifies the channel to publish or retrieve messages.
+     * The channel ID which specifies the channel to publish or retrieve messages. For Standard
+     * queues, a channel is a fair subqueue. For FIFO queues, this ID is the ordering key within the
+     * queue and must be supplied when publishing. All entries in a FIFO publish batch must use the
+     * same channel ID.
      *
      * @return the value
      */

@@ -31,7 +31,8 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
         "subnetId",
         "dbVersion",
         "toolsPublicAccess",
-        "isPublic"
+        "isPublic",
+        "externalDataLake"
     })
     public AdbDetail(
             String instanceId,
@@ -43,7 +44,8 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
             String subnetId,
             String dbVersion,
             String toolsPublicAccess,
-            Boolean isPublic) {
+            Boolean isPublic,
+            AdbReference externalDataLake) {
         super();
         this.instanceId = instanceId;
         this.dbWorkload = dbWorkload;
@@ -55,6 +57,7 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
         this.dbVersion = dbVersion;
         this.toolsPublicAccess = toolsPublicAccess;
         this.isPublic = isPublic;
+        this.externalDataLake = externalDataLake;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -222,6 +225,15 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
             return this;
         }
 
+        @com.fasterxml.jackson.annotation.JsonProperty("externalDataLake")
+        private AdbReference externalDataLake;
+
+        public Builder externalDataLake(AdbReference externalDataLake) {
+            this.externalDataLake = externalDataLake;
+            this.__explicitlySet__.add("externalDataLake");
+            return this;
+        }
+
         @com.fasterxml.jackson.annotation.JsonIgnore
         private final java.util.Set<String> __explicitlySet__ = new java.util.HashSet<String>();
 
@@ -237,7 +249,8 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
                             this.subnetId,
                             this.dbVersion,
                             this.toolsPublicAccess,
-                            this.isPublic);
+                            this.isPublic,
+                            this.externalDataLake);
             for (String explicitlySetProperty : this.__explicitlySet__) {
                 model.markPropertyAsExplicitlySet(explicitlySetProperty);
             }
@@ -275,6 +288,9 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
             }
             if (model.wasPropertyExplicitlySet("isPublic")) {
                 this.isPublic(model.getIsPublic());
+            }
+            if (model.wasPropertyExplicitlySet("externalDataLake")) {
+                this.externalDataLake(model.getExternalDataLake());
             }
             return this;
         }
@@ -427,6 +443,13 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
         return isPublic;
     }
 
+    @com.fasterxml.jackson.annotation.JsonProperty("externalDataLake")
+    private final AdbReference externalDataLake;
+
+    public AdbReference getExternalDataLake() {
+        return externalDataLake;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -453,6 +476,7 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
         sb.append(", dbVersion=").append(String.valueOf(this.dbVersion));
         sb.append(", toolsPublicAccess=").append(String.valueOf(this.toolsPublicAccess));
         sb.append(", isPublic=").append(String.valueOf(this.isPublic));
+        sb.append(", externalDataLake=").append(String.valueOf(this.externalDataLake));
         sb.append(")");
         return sb.toString();
     }
@@ -478,6 +502,7 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
                 && java.util.Objects.equals(this.dbVersion, other.dbVersion)
                 && java.util.Objects.equals(this.toolsPublicAccess, other.toolsPublicAccess)
                 && java.util.Objects.equals(this.isPublic, other.isPublic)
+                && java.util.Objects.equals(this.externalDataLake, other.externalDataLake)
                 && super.equals(other);
     }
 
@@ -507,6 +532,9 @@ public final class AdbDetail extends com.oracle.bmc.http.client.internal.Explici
                 (result * PRIME)
                         + (this.toolsPublicAccess == null ? 43 : this.toolsPublicAccess.hashCode());
         result = (result * PRIME) + (this.isPublic == null ? 43 : this.isPublic.hashCode());
+        result =
+                (result * PRIME)
+                        + (this.externalDataLake == null ? 43 : this.externalDataLake.hashCode());
         result = (result * PRIME) + super.hashCode();
         return result;
     }
